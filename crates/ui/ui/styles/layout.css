@@ -1,0 +1,363 @@
+/*
+  The grid: the two columns, the panels, the groups and the tiles every control stands in.
+
+  Everything reads `--s`, `--T` and `--p` from the root. A border is the one length that does not
+  scale, and it is never added into a scaled number (see `tokens.css`).
+
+  implements: CAP.UI.LAYOUT
+*/
+
+/* A group of controls that does nothing until something else is on, dimmed and unreachable rather
+   than only dimmed: a control that looks disabled and still answers a click is worse than one that
+   does neither. */
+.group.idle > .tiles > .tile:not(.always) {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.group.idle > .tiles > .tiles-into > * {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Every tile clips what it holds, on purpose: a control that overflows its tile is a fault, and
+   clipping shows it. A tile that opens something over the screen (the settings menu, the Presets
+   grid) has to let it out, and so does every box between it and the screen. */
+.tile.spills,
+.tile.spread > .cell.spills {
+  overflow: visible;
+}
+.tile.spread:has(> .cell.spills) {
+  overflow: visible;
+}
+
+/* The two columns, twelve tiles and four, filling the height between the title bar and the status
+   bar. Nothing scrolls: the window is a fixed size and the Patch panel's columns are six tile rows
+   each, exactly what is left. The overflow is `visible` rather than `hidden` deliberately, so that
+   anything that does not fit spills over the status bar where a screenshot shows it, rather than
+   disappearing; what says the screen fits is a test of the page's scrolling height. */
+.body {
+  display: flex;
+  gap: calc(8px * var(--s));
+  align-items: stretch;
+  padding: calc(8px * var(--s));
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--s));
+  min-height: 0;
+}
+.column.sound {
+  width: calc(12 * var(--T) + 16px * var(--s) + 2px);
+  flex: 0 0 auto;
+}
+.column.side {
+  width: calc(4 * var(--T) + 16px * var(--s) + 2px);
+  flex: 0 0 auto;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: calc(4px * var(--s));
+  padding: calc(8px * var(--s));
+  display: flex;
+  flex-direction: column;
+  gap: calc(4px * var(--s));
+  min-height: 0;
+}
+/* A heading, wherever one is: a panel's, the settings menu's and the bank manager's. */
+.panel h2,
+#cog-menu > .menu-head > h2,
+#bank-manager h2 {
+  margin: 0 0 calc(1px * var(--s));
+  font-size: calc(12px * var(--s));
+  color: var(--bright);
+  font-weight: 600;
+  letter-spacing: calc(0.3px * var(--s));
+}
+/* A group's name sits on the rule across its top, 16 pixels in: the rule starts seven pixels in and
+   the name's background five before its lettering, so any nearer and the name would cover the
+   rule's first pixels. */
+.group > .name {
+  position: absolute;
+  top: calc(-7px * var(--s));
+  left: calc(16px * var(--s));
+  background: var(--panel);
+  padding: 0 calc(5px * var(--s));
+  font-size: calc(9.5px * var(--s));
+  color: var(--quiet);
+  letter-spacing: calc(0.5px * var(--s));
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.tile {
+  padding: var(--p);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1px * var(--s));
+  min-width: 0;
+  overflow: hidden;
+}
+.tile.w2 {
+  grid-column: span 2;
+}
+.tile.w3 {
+  grid-column: span 3;
+}
+.tile.w4 {
+  grid-column: span 4;
+}
+.tile.h2 {
+  grid-row: span 2;
+}
+.tile.h3 {
+  grid-row: span 3;
+}
+/* A row of cells laid across the tiles it spans and centred in them; without it a spread tile is a
+   column and stacks its cells. */
+.tile.spread {
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  padding: 0;
+  gap: 0;
+}
+/* A cell in a spread row is the same box as a dial the page builds, so the two kinds of row content
+   come out the same size. */
+.tile.spread > .cell {
+  width: var(--T);
+  padding: var(--p);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1px * var(--s));
+  min-width: 0;
+  overflow: hidden;
+}
+.tile.spread > .cell.w2 {
+  width: calc(2 * var(--T));
+}
+.tile.spread > .cell.w3 {
+  width: calc(3 * var(--T));
+}
+.tile.spread > .cell.capped > .bgroup {
+  flex: 1;
+  min-height: 0;
+}
+.tile.capped > .bgroup.icons,
+.tile.capped > .bgroup.square {
+  flex: 0 0 auto;
+  height: auto;
+}
+.tile.spread > .cell.capped {
+  justify-content: center;
+}
+.tile.spread > .cell.capped > .bgroup.icons {
+  flex: 0 0 auto;
+  height: auto;
+}
+/* A tile holding a run of buttons has no padding across. The gap between two buttons comes out of
+   the buttons, so four half-tile buttons occupy exactly two tiles; a tile's own padding would leave
+   too little and the fourth would wrap. The buttons are drawn at seven tenths of their cell, which
+   keeps them off the border. */
+.tile.buttons {
+  padding-left: 0;
+  padding-right: 0;
+}
+.tile.buttons > .bgroup {
+  width: 100%;
+}
+/* A run two rows deep fills the tile's height less its padding; left to itself it takes the height
+   its rows report while the rows fill their parent, and the two resolve to nothing. */
+.tile > .bgroup.two {
+  height: calc(var(--T) - 2 * var(--p));
+  flex: 0 0 auto;
+}
+/* Two rows of picture buttons fill their tile with no padding, which is what makes each button
+   square: a half tile wide, as tall as its row, then drawn at seven tenths. */
+.tile.snug {
+  padding: 0;
+}
+.tile.snug > .bgroup.two {
+  height: var(--T);
+}
+/* Under a caption, the run takes what the caption leaves, which the flex column works out; a fixed
+   allowance for the caption would make the block a pixel taller than its tile. */
+.tile.capped > .bgroup.two {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+/* A container the page fills with dials passes its children up to the grid: `display: contents`
+   takes its own box out of the layout, so a run of dials the code fills by name is a run of tiles
+   without the code knowing. Its children are styled through it, because the grid is their layout
+   parent and not their selector parent. */
+.tiles-into {
+  display: contents;
+}
+/* No margin: the column is exactly twelve tiles plus this panel's padding and border, and a margin
+   would push the Patch panel below the bottom of the window. */
+#instrument-panel {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+/* A group is drawn as two rules, across its top and down its right, each stopping short of the
+   corners, rather than as a box.
+
+   The box's border is kept and made transparent rather than removed: a group is `n * var(--T) + 2px`
+   wide in border-box, so the two pixels are its borders, and removing them would move every tile two
+   pixels off the grid. The two visible rules are drawn over the transparent border, inset from both
+   ends by `--rule-gap`. */
+.group {
+  border: 1px solid transparent;
+  border-radius: calc(4px * var(--s));
+  padding: calc(7px * var(--s)) 0 calc(4px * var(--s));
+  margin-top: calc(8px * var(--s));
+  margin-left: -1px;
+  margin-right: -1px;
+  position: relative;
+  flex: 0 0 auto;
+  --rule-gap: calc(7px * var(--s));
+}
+.group::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: -1px;
+  left: var(--rule-gap);
+  right: var(--rule-gap);
+  border-top: 1px solid var(--line);
+}
+/* Neighbouring groups overlap by a pixel through the negative side margins, so this rule is the line
+   between a group and the next, drawn once, by the left of the two. */
+.group::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  right: -1px;
+  top: var(--rule-gap);
+  bottom: var(--rule-gap);
+  border-right: 1px solid var(--line);
+}
+/* The last group across a panel has no rule down its right. Two selectors, because the Instrument
+   panel lays its groups straight into the band, while the Patch panel and the settings menu lay
+   theirs into columns. */
+.band > .group:last-child::after,
+.band > .stack:last-child > .group::after {
+  display: none;
+}
+.tiles {
+  display: grid;
+  grid-auto-flow: row dense;
+  grid-template-columns: repeat(var(--cols, 4), var(--T));
+  grid-auto-rows: var(--T);
+}
+.band,
+#cog-menu .band {
+  display: flex;
+  gap: 0;
+  align-items: flex-start;
+}
+
+/* How many tiles across a run is, and how wide a group is, as classes and never as an inline style:
+   the content-security policy drops a `style` attribute without a word, so `style="--cols: 5"` would
+   leave the run at four columns. Both scales run to eight tiles, the widest run there is a class
+   for, and each is kept whole, the sizes no group uses now included: a run of the screen tests
+   narrows a group by one column, to a size no group has. */
+.tiles.cols-1 {
+  --cols: 1;
+}
+.tiles.cols-2 {
+  --cols: 2;
+}
+.tiles.cols-3 {
+  --cols: 3;
+}
+.tiles.cols-4 {
+  --cols: 4;
+}
+.tiles.cols-5 {
+  --cols: 5;
+}
+.tiles.cols-6 {
+  --cols: 6;
+}
+.tiles.cols-7 {
+  --cols: 7;
+}
+.tiles.cols-8 {
+  --cols: 8;
+}
+.group.wide-2 {
+  width: calc(2 * var(--T) + 2px);
+}
+.group.wide-3 {
+  width: calc(3 * var(--T) + 2px);
+}
+.group.wide-4 {
+  width: calc(4 * var(--T) + 2px);
+}
+.group.wide-5 {
+  width: calc(5 * var(--T) + 2px);
+}
+.group.wide-6 {
+  width: calc(6 * var(--T) + 2px);
+}
+.group.wide-7 {
+  width: calc(7 * var(--T) + 2px);
+}
+.group.wide-8 {
+  width: calc(8 * var(--T) + 2px);
+}
+
+/* The Patch panel: three columns of groups, four tiles each, with no gap between them, since a gap
+   would make three four-tile columns more than twelve tiles and the third would hang off the panel.
+   A tile's padding is the only spacing there is. */
+#patch-panel {
+  flex: 0 0 auto;
+  margin: 0;
+}
+/* Ratio and Fixed are twice the tile padding apart, the distance any two neighbouring controls
+   keep. */
+#patch-panel .chips {
+  padding: 0;
+  gap: calc(12px * var(--s));
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+}
+#patch-panel .band {
+  gap: 0;
+  align-items: flex-start;
+}
+/* The Waveform group's cells are placed explicitly, because wrapping would choose the layout itself
+   and could put a dial where the window cuts it off. The pitch control takes the first two tiles of
+   both rows. The four waveform controls read two by two, Departure and Bearing on top, Tilt and Knot
+   below, roughly in order of how soon each is heard, with the Greek letters in that reading order. */
+.pitch-cell {
+  grid-area: 1 / 1 / span 2 / span 2;
+  align-self: center;
+}
+.shape-departure {
+  grid-area: 1 / 3;
+}
+.shape-bearing {
+  grid-area: 1 / 4;
+}
+.shape-tilt {
+  grid-area: 2 / 3;
+}
+.shape-knot {
+  grid-area: 2 / 4;
+}

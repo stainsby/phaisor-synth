@@ -1,0 +1,19 @@
+{
+  "//": "TypeScript's checker over the page's JavaScript, reading the types from its documentation comments. Nothing is compiled or emitted, and nothing here is shipped.",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "target": "es2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": []
+  },
+  "include": ["ui/**/*.js", "types/**/*.js", "types/**/*.d.ts"]
+}

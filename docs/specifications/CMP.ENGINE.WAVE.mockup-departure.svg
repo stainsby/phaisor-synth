@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="DejaVu Sans, Arial, sans-serif">
+  <!--
+    Mockup: the four waveform controls reformulated, so that the first of the three shape
+    controls measures departure from a sine. Drawn on 2026-08-12, before the controls were built.
+
+    The five waveforms are the engine's own output, written by the `departure_shapes` test.
+  -->
+  <style>
+    .ground { fill: #555283; }
+    .panel { fill: #43406a; stroke: #7370a8; stroke-width: 1.1; }
+    .title { font-size: 15px; font-weight: bold; fill: #f2f0fb; letter-spacing: 0.4px; }
+    .label { font-size: 12.5px; fill: #ddd9f2; }
+    .small { font-size: 11px; fill: #a9a4cd; }
+    .value { font-size: 12.5px; fill: #ffd479; font-weight: bold; }
+    .note { font-size: 12px; fill: #ffb38a; }
+    .heading { font-size: 17px; font-weight: bold; fill: #f2f0fb; }
+    .caption { font-size: 13px; fill: #f2f0fb; }
+    .curve { stroke: #ffd479; stroke-width: 2.2; fill: none; }
+    .axis { stroke: #6f6ca6; stroke-width: 1; }
+    .entry { fill: #37345c; stroke: #8481b8; stroke-width: 1.1; }
+    .track { fill: none; stroke: #322f52; stroke-width: 7; stroke-linecap: round; }
+    .band { fill: none; stroke: #ffd479; stroke-width: 7; stroke-linecap: round; }
+    .handle { fill: #fff3d0; stroke: #6b5a2a; stroke-width: 1; }
+    .tick { stroke: #6f6ca6; stroke-width: 1.1; }
+    .tick-home { stroke: #ffd479; stroke-width: 1.8; }
+    .bar-old { fill: #8481b8; }
+    .bar-new { fill: #ffd479; }
+  </style>
+
+  <rect class="ground" x="0" y="0" width="1000" height="620"/>
+  <text class="heading" x="22" y="30">Proposed: the shape controls measured from a sine</text>
+  <text class="caption" x="22" y="52">Knot is unchanged. Latitude, Spin and Twist are replaced by how far the tone is from a sine, and which way it departed.</text>
+  <text class="caption" x="22" y="72">The range is not narrowed: this is the same sphere in different coordinates, so every tone reachable today is still reachable.</text>
+  <rect class="panel" x="22" y="92" width="956" height="236" rx="5"/>
+  <text class="title" x="38" y="118">Departure - what the control sweeps through</text>
+  <text class="small" x="38" y="138">The engine's own waveforms, not sketches. Underneath each: how much of the tone's energy sits at the note you pressed.</text>
+  <rect class="entry" x="42" y="154" width="168" height="96" rx="3"/>
+  <path class="axis" d="M 48 202.0 L 204 202.0"/>
+  <path class="curve" d="M 48.0 202.0 L 49.2 200.0 L 50.5 198.0 L 51.7 196.0 L 52.9 194.1 L 54.1 192.1 L 55.4 190.2 L 56.6 188.3 L 57.8 186.5 L 59.1 184.7 L 60.3 182.9 L 61.5 181.2 L 62.7 179.5 L 64.0 177.9 L 65.2 176.4 L 66.4 174.9 L 67.7 173.5 L 68.9 172.2 L 70.1 170.9 L 71.3 169.7 L 72.6 168.6 L 73.8 167.6 L 75.0 166.6 L 76.3 165.7 L 77.5 165.0 L 78.7 164.3 L 79.9 163.7 L 81.2 163.2 L 82.4 162.7 L 83.6 162.4 L 84.9 162.2 L 86.1 162.0 L 87.3 162.0 L 88.5 162.0 L 89.8 162.2 L 91.0 162.4 L 92.2 162.7 L 93.4 163.2 L 94.7 163.7 L 95.9 164.3 L 97.1 165.0 L 98.4 165.7 L 99.6 166.6 L 100.8 167.6 L 102.0 168.6 L 103.3 169.7 L 104.5 170.9 L 105.7 172.2 L 107.0 173.5 L 108.2 174.9 L 109.4 176.4 L 110.6 177.9 L 111.9 179.5 L 113.1 181.2 L 114.3 182.9 L 115.6 184.7 L 116.8 186.5 L 118.0 188.3 L 119.2 190.2 L 120.5 192.1 L 121.7 194.1 L 122.9 196.0 L 124.2 198.0 L 125.4 200.0 L 126.6 202.0 L 127.8 204.0 L 129.1 206.0 L 130.3 208.0 L 131.5 209.9 L 132.8 211.9 L 134.0 213.8 L 135.2 215.7 L 136.4 217.5 L 137.7 219.3 L 138.9 221.1 L 140.1 222.8 L 141.4 224.5 L 142.6 226.1 L 143.8 227.6 L 145.0 229.1 L 146.3 230.5 L 147.5 231.8 L 148.7 233.1 L 150.0 234.3 L 151.2 235.4 L 152.4 236.4 L 153.6 237.4 L 154.9 238.3 L 156.1 239.0 L 157.3 239.7 L 158.6 240.3 L 159.8 240.8 L 161.0 241.3 L 162.2 241.6 L 163.5 241.8 L 164.7 242.0 L 165.9 242.0 L 167.1 242.0 L 168.4 241.8 L 169.6 241.6 L 170.8 241.3 L 172.1 240.8 L 173.3 240.3 L 174.5 239.7 L 175.7 239.0 L 177.0 238.3 L 178.2 237.4 L 179.4 236.4 L 180.7 235.4 L 181.9 234.3 L 183.1 233.1 L 184.3 231.8 L 185.6 230.5 L 186.8 229.1 L 188.0 227.6 L 189.3 226.1 L 190.5 224.5 L 191.7 222.8 L 192.9 221.1 L 194.2 219.3 L 195.4 217.5 L 196.6 215.7 L 197.9 213.8 L 199.1 211.9 L 200.3 209.9 L 201.5 208.0 L 202.8 206.0 L 204.0 204.0"/>
+  <text class="label" x="126" y="270" text-anchor="middle">Departure 0.00</text>
+  <text class="value" x="126" y="288" text-anchor="middle">100.0% at the note</text>
+  <text class="note" x="126" y="306" text-anchor="middle">where it opens</text>
+  <rect class="entry" x="225" y="154" width="168" height="96" rx="3"/>
+  <path class="axis" d="M 231 202.0 L 387 202.0"/>
+  <path class="curve" d="M 231.0 202.0 L 232.2 201.2 L 233.5 200.8 L 234.7 200.9 L 235.9 201.2 L 237.1 201.7 L 238.4 202.4 L 239.6 203.2 L 240.8 204.1 L 242.1 205.0 L 243.3 205.8 L 244.5 206.5 L 245.7 207.1 L 247.0 207.6 L 248.2 208.0 L 249.4 208.1 L 250.7 208.1 L 251.9 207.9 L 253.1 207.5 L 254.3 206.9 L 255.6 206.1 L 256.8 205.1 L 258.0 203.9 L 259.3 202.5 L 260.5 201.0 L 261.7 199.3 L 262.9 197.4 L 264.2 195.5 L 265.4 193.5 L 266.6 191.3 L 267.9 189.2 L 269.1 187.0 L 270.3 184.8 L 271.5 182.6 L 272.8 180.4 L 274.0 178.3 L 275.2 176.3 L 276.4 174.4 L 277.7 172.6 L 278.9 171.0 L 280.1 169.5 L 281.4 168.3 L 282.6 167.2 L 283.8 166.4 L 285.0 165.8 L 286.3 165.4 L 287.5 165.3 L 288.7 165.4 L 290.0 165.8 L 291.2 166.5 L 292.4 167.4 L 293.6 168.5 L 294.9 169.9 L 296.1 171.4 L 297.3 173.2 L 298.6 175.1 L 299.8 177.1 L 301.0 179.2 L 302.2 181.4 L 303.5 183.6 L 304.7 185.7 L 305.9 187.7 L 307.2 189.6 L 308.4 191.1 L 309.6 192.4 L 310.8 193.3 L 312.1 193.8 L 313.3 194.1 L 314.5 194.2 L 315.8 194.2 L 317.0 194.1 L 318.2 193.9 L 319.4 193.8 L 320.7 193.7 L 321.9 193.6 L 323.1 193.7 L 324.4 193.9 L 325.6 194.3 L 326.8 194.8 L 328.0 195.5 L 329.3 196.4 L 330.5 197.4 L 331.7 198.7 L 333.0 200.0 L 334.2 201.6 L 335.4 203.3 L 336.6 205.2 L 337.9 207.2 L 339.1 209.3 L 340.3 211.4 L 341.6 213.7 L 342.8 216.0 L 344.0 218.4 L 345.2 220.7 L 346.5 223.1 L 347.7 225.4 L 348.9 227.6 L 350.1 229.8 L 351.4 231.9 L 352.6 233.8 L 353.8 235.5 L 355.1 237.1 L 356.3 238.5 L 357.5 239.7 L 358.7 240.7 L 360.0 241.4 L 361.2 241.8 L 362.4 242.0 L 363.7 241.9 L 364.9 241.5 L 366.1 240.9 L 367.3 239.9 L 368.6 238.7 L 369.8 237.2 L 371.0 235.4 L 372.3 233.4 L 373.5 231.2 L 374.7 228.8 L 375.9 226.2 L 377.2 223.5 L 378.4 220.7 L 379.6 217.9 L 380.9 215.1 L 382.1 212.3 L 383.3 209.7 L 384.5 207.3 L 385.8 205.1 L 387.0 203.3"/>
+  <text class="label" x="309" y="270" text-anchor="middle">Departure 0.25</text>
+  <text class="value" x="309" y="288" text-anchor="middle">50.0% at the note</text>
+  <rect class="entry" x="408" y="154" width="168" height="96" rx="3"/>
+  <path class="axis" d="M 414 202.0 L 570 202.0"/>
+  <path class="curve" d="M 414.0 202.0 L 415.2 202.5 L 416.5 203.8 L 417.7 205.7 L 418.9 208.2 L 420.1 211.0 L 421.4 214.2 L 422.6 217.4 L 423.8 220.8 L 425.1 224.1 L 426.3 227.2 L 427.5 230.2 L 428.7 232.9 L 430.0 235.4 L 431.2 237.5 L 432.4 239.2 L 433.7 240.6 L 434.9 241.5 L 436.1 242.0 L 437.3 242.0 L 438.6 241.6 L 439.8 240.8 L 441.0 239.5 L 442.3 237.9 L 443.5 235.9 L 444.7 233.5 L 445.9 230.8 L 447.2 227.8 L 448.4 224.5 L 449.6 221.0 L 450.9 217.3 L 452.1 213.5 L 453.3 209.6 L 454.5 205.6 L 455.8 201.5 L 457.0 197.5 L 458.2 193.6 L 459.4 189.8 L 460.7 186.1 L 461.9 182.6 L 463.1 179.3 L 464.4 176.3 L 465.6 173.5 L 466.8 171.1 L 468.0 169.0 L 469.3 167.3 L 470.5 165.9 L 471.7 165.0 L 473.0 164.4 L 474.2 164.2 L 475.4 164.4 L 476.6 164.9 L 477.9 165.8 L 479.1 167.0 L 480.3 168.5 L 481.6 170.2 L 482.8 172.2 L 484.0 174.2 L 485.2 176.3 L 486.5 178.4 L 487.7 180.3 L 488.9 182.0 L 490.2 183.4 L 491.4 184.4 L 492.6 184.7 L 493.8 184.4 L 495.1 183.4 L 496.3 182.0 L 497.5 180.3 L 498.8 178.4 L 500.0 176.3 L 501.2 174.2 L 502.4 172.2 L 503.7 170.2 L 504.9 168.5 L 506.1 167.0 L 507.4 165.8 L 508.6 164.9 L 509.8 164.4 L 511.0 164.2 L 512.3 164.4 L 513.5 165.0 L 514.7 165.9 L 516.0 167.3 L 517.2 169.0 L 518.4 171.1 L 519.6 173.5 L 520.9 176.3 L 522.1 179.3 L 523.3 182.6 L 524.6 186.1 L 525.8 189.8 L 527.0 193.6 L 528.2 197.5 L 529.5 201.5 L 530.7 205.6 L 531.9 209.6 L 533.1 213.5 L 534.4 217.3 L 535.6 221.0 L 536.8 224.5 L 538.1 227.8 L 539.3 230.8 L 540.5 233.5 L 541.7 235.9 L 543.0 237.9 L 544.2 239.5 L 545.4 240.8 L 546.7 241.6 L 547.9 242.0 L 549.1 242.0 L 550.3 241.5 L 551.6 240.6 L 552.8 239.2 L 554.0 237.5 L 555.3 235.4 L 556.5 232.9 L 557.7 230.2 L 558.9 227.2 L 560.2 224.1 L 561.4 220.8 L 562.6 217.4 L 563.9 214.2 L 565.1 211.0 L 566.3 208.2 L 567.5 205.7 L 568.8 203.8 L 570.0 202.5"/>
+  <text class="label" x="492" y="270" text-anchor="middle">Departure 0.50</text>
+  <text class="value" x="492" y="288" text-anchor="middle">0.0% at the note</text>
+  <text class="note" x="492" y="306" text-anchor="middle">no note pitch at all</text>
+  <rect class="entry" x="591" y="154" width="168" height="96" rx="3"/>
+  <path class="axis" d="M 597 202.0 L 753 202.0"/>
+  <path class="curve" d="M 597.0 202.0 L 598.2 203.3 L 599.5 205.1 L 600.7 207.3 L 601.9 209.7 L 603.1 212.3 L 604.4 215.1 L 605.6 217.9 L 606.8 220.7 L 608.1 223.5 L 609.3 226.2 L 610.5 228.8 L 611.7 231.2 L 613.0 233.4 L 614.2 235.4 L 615.4 237.2 L 616.7 238.7 L 617.9 239.9 L 619.1 240.9 L 620.3 241.5 L 621.6 241.9 L 622.8 242.0 L 624.0 241.8 L 625.3 241.4 L 626.5 240.7 L 627.7 239.7 L 628.9 238.5 L 630.2 237.1 L 631.4 235.5 L 632.6 233.8 L 633.9 231.9 L 635.1 229.8 L 636.3 227.6 L 637.5 225.4 L 638.8 223.1 L 640.0 220.7 L 641.2 218.4 L 642.4 216.0 L 643.7 213.7 L 644.9 211.4 L 646.1 209.3 L 647.4 207.2 L 648.6 205.2 L 649.8 203.3 L 651.0 201.6 L 652.3 200.0 L 653.5 198.7 L 654.7 197.4 L 656.0 196.4 L 657.2 195.5 L 658.4 194.8 L 659.6 194.3 L 660.9 193.9 L 662.1 193.7 L 663.3 193.6 L 664.6 193.7 L 665.8 193.8 L 667.0 193.9 L 668.2 194.1 L 669.5 194.2 L 670.7 194.2 L 671.9 194.1 L 673.2 193.8 L 674.4 193.3 L 675.6 192.4 L 676.8 191.1 L 678.1 189.6 L 679.3 187.7 L 680.5 185.7 L 681.8 183.6 L 683.0 181.4 L 684.2 179.2 L 685.4 177.1 L 686.7 175.1 L 687.9 173.2 L 689.1 171.4 L 690.4 169.9 L 691.6 168.5 L 692.8 167.4 L 694.0 166.5 L 695.3 165.8 L 696.5 165.4 L 697.7 165.3 L 699.0 165.4 L 700.2 165.8 L 701.4 166.4 L 702.6 167.2 L 703.9 168.3 L 705.1 169.5 L 706.3 171.0 L 707.6 172.6 L 708.8 174.4 L 710.0 176.3 L 711.2 178.3 L 712.5 180.4 L 713.7 182.6 L 714.9 184.8 L 716.1 187.0 L 717.4 189.2 L 718.6 191.3 L 719.8 193.5 L 721.1 195.5 L 722.3 197.4 L 723.5 199.3 L 724.7 201.0 L 726.0 202.5 L 727.2 203.9 L 728.4 205.1 L 729.7 206.1 L 730.9 206.9 L 732.1 207.5 L 733.3 207.9 L 734.6 208.1 L 735.8 208.1 L 737.0 208.0 L 738.3 207.6 L 739.5 207.1 L 740.7 206.5 L 741.9 205.8 L 743.2 205.0 L 744.4 204.1 L 745.6 203.2 L 746.9 202.4 L 748.1 201.7 L 749.3 201.2 L 750.5 200.9 L 751.8 200.8 L 753.0 201.2"/>
+  <text class="label" x="675" y="270" text-anchor="middle">Departure 0.75</text>
+  <text class="value" x="675" y="288" text-anchor="middle">50.0% at the note</text>
+  <rect class="entry" x="774" y="154" width="168" height="96" rx="3"/>
+  <path class="axis" d="M 780 202.0 L 936 202.0"/>
+  <path class="curve" d="M 780.0 202.0 L 781.2 204.0 L 782.5 206.0 L 783.7 208.0 L 784.9 209.9 L 786.1 211.9 L 787.4 213.8 L 788.6 215.7 L 789.8 217.5 L 791.1 219.3 L 792.3 221.1 L 793.5 222.8 L 794.7 224.5 L 796.0 226.1 L 797.2 227.6 L 798.4 229.1 L 799.7 230.5 L 800.9 231.8 L 802.1 233.1 L 803.3 234.3 L 804.6 235.4 L 805.8 236.4 L 807.0 237.4 L 808.3 238.3 L 809.5 239.0 L 810.7 239.7 L 811.9 240.3 L 813.2 240.8 L 814.4 241.3 L 815.6 241.6 L 816.9 241.8 L 818.1 242.0 L 819.3 242.0 L 820.5 242.0 L 821.8 241.8 L 823.0 241.6 L 824.2 241.3 L 825.4 240.8 L 826.7 240.3 L 827.9 239.7 L 829.1 239.0 L 830.4 238.3 L 831.6 237.4 L 832.8 236.4 L 834.0 235.4 L 835.3 234.3 L 836.5 233.1 L 837.7 231.8 L 839.0 230.5 L 840.2 229.1 L 841.4 227.6 L 842.6 226.1 L 843.9 224.5 L 845.1 222.8 L 846.3 221.1 L 847.6 219.3 L 848.8 217.5 L 850.0 215.7 L 851.2 213.8 L 852.5 211.9 L 853.7 209.9 L 854.9 208.0 L 856.2 206.0 L 857.4 204.0 L 858.6 202.0 L 859.8 200.0 L 861.1 198.0 L 862.3 196.0 L 863.5 194.1 L 864.8 192.1 L 866.0 190.2 L 867.2 188.3 L 868.4 186.5 L 869.7 184.7 L 870.9 182.9 L 872.1 181.2 L 873.4 179.5 L 874.6 177.9 L 875.8 176.4 L 877.0 174.9 L 878.3 173.5 L 879.5 172.2 L 880.7 170.9 L 882.0 169.7 L 883.2 168.6 L 884.4 167.6 L 885.6 166.6 L 886.9 165.7 L 888.1 165.0 L 889.3 164.3 L 890.6 163.7 L 891.8 163.2 L 893.0 162.7 L 894.2 162.4 L 895.5 162.2 L 896.7 162.0 L 897.9 162.0 L 899.1 162.0 L 900.4 162.2 L 901.6 162.4 L 902.8 162.7 L 904.1 163.2 L 905.3 163.7 L 906.5 164.3 L 907.7 165.0 L 909.0 165.7 L 910.2 166.6 L 911.4 167.6 L 912.7 168.6 L 913.9 169.7 L 915.1 170.9 L 916.3 172.2 L 917.6 173.5 L 918.8 174.9 L 920.0 176.4 L 921.3 177.9 L 922.5 179.5 L 923.7 181.2 L 924.9 182.9 L 926.2 184.7 L 927.4 186.5 L 928.6 188.3 L 929.9 190.2 L 931.1 192.1 L 932.3 194.1 L 933.5 196.0 L 934.8 198.0 L 936.0 200.0"/>
+  <text class="label" x="858" y="270" text-anchor="middle">Departure 1.00</text>
+  <text class="value" x="858" y="288" text-anchor="middle">100.0% at the note</text>
+  <text class="note" x="858" y="306" text-anchor="middle">the first one, upside down</text>
+  <rect class="panel" x="22" y="344" width="468" height="194" rx="5"/>
+  <text class="title" x="38" y="370">Why it is worth doing</text>
+  <text class="small" x="38" y="390">How unevenly a control moves the sound across its travel, measured over twenty equal steps.</text>
+  <text class="small" x="38" y="406">Lower is better; 1.00 means every step moves the sound by exactly the same amount.</text>
+  <text class="label" x="38" y="442">Latitude, as it is today</text>
+  <rect class="bar-old" x="212" y="430" width="190.0" height="16" rx="2"/>
+  <text class="value" x="408" y="443">4.49 times</text>
+  <text class="label" x="38" y="482">Departure</text>
+  <rect class="bar-new" x="212" y="470" width="42.3" height="16" rx="2"/>
+  <text class="value" x="260" y="483">1.00 times</text>
+  <text class="note" x="38" y="502">Departure is even by arithmetic rather than by</text>
+  <text class="note" x="38" y="518">measurement, so it needs no even-travel work at all.</text>
+  <rect class="panel" x="510" y="344" width="468" height="194" rx="5"/>
+  <text class="title" x="526" y="370">The other two: which way it departed</text>
+  <text class="small" x="526" y="396">Once you have set how far from a sine the tone is, what is left is the</text>
+  <text class="small" x="526" y="413">direction it went in - and a direction in this space needs two angles,</text>
+  <text class="small" x="526" y="430">exactly as a direction on the earth needs a bearing and an elevation.</text>
+  <text class="small" x="526" y="447"></text>
+  <text class="small" x="526" y="464">Bearing wraps round; Tilt does not. Both do nothing while Departure is</text>
+  <text class="small" x="526" y="481">at either end, because at a pole there is no direction to choose - which</text>
+  <text class="small" x="526" y="498">is the same reason a compass is useless while you are standing on one.</text>
+  <text class="caption" x="22" y="588">A drawing made on 2026-08-12, before the controls were built, not a picture of the running instrument.</text>
+  <text class="note" x="22" y="608">A saved sound needs no conversion: the file keeps the same four numbers it keeps today, and the new controls are a way of reaching them.</text>
+</svg>

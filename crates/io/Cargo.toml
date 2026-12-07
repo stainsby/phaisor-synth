@@ -1,0 +1,40 @@
+[package]
+name = "phaisor-io"
+description = "The real-time half of a six-operator FM synthesiser: audio output, MIDI input, polyphonic note handling and an allocation-free, lock-free block renderer."
+keywords = ["synthesizer", "fm", "midi", "audio", "real-time"]
+categories = ["multimedia::audio"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# Files reproducing msfa's tables and rules are under Apache-2.0 only (packaging/copyright).
+license = "(MIT OR Apache-2.0) AND Apache-2.0"
+repository.workspace = true
+readme.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+phaisor-engine.workspace = true
+# The patch a `Sound` is made from. The dependency runs this way rather than the other so that
+# reading a patch file never needs the audio and MIDI libraries.
+phaisor-patch.workspace = true
+# X.RTRB: a single-producer, single-consumer ring buffer that allocates nothing once it is built.
+# It carries each voice to a render thread and back, and each new setting from the interface to the
+# audio thread; the standard library's channels would allocate or put the audio thread to sleep.
+rtrb.workspace = true
+# X.CPAL: opening an audio output and receiving the device's request for each block.
+cpal.workspace = true
+# X.MIDIR: opening a MIDI input port and receiving messages.
+midir.workspace = true
+# X.AUDIO-THREAD-PRIORITY: asking for real-time priority for the audio thread and each render
+# thread, so that on a busy machine another program cannot delay them, and the block with them.
+audio_thread_priority.workspace = true
+
+[dev-dependencies]
+# The same patch crate, with its feature for tests in this crate's tests only, for its patch with
+# every setting moved. The built program never has the feature.
+phaisor-patch.workspace = true
+phaisor-patch.features = ["testing"]
+phaisor-test-support.workspace = true

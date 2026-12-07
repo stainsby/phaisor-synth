@@ -1,0 +1,110 @@
+# cargo-about's configuration for THIRD-PARTY-NOTICES: which crates it covers, which licences
+# are accepted, and the crates whose licence files it cannot find for itself. The template is
+# about.hbs beside this file; packaging/README.md gives the command that runs both.
+
+# Where a crate offers a choice, the first of these it offers is the licence it is used under.
+# MIT comes first because a crate's MIT text usually carries its copyright line, where its
+# Apache-2.0 text usually ends with the licence's blank template for one. A crate whose terms
+# none of these satisfies stops the generation, unless it is accepted by name below.
+accepted = ["MIT", "Apache-2.0", "BSD-3-Clause", "Zlib", "Unicode-3.0"]
+
+# The package is built for x86-64 Linux only, so crates other platforms need are left out.
+targets = ["x86_64-unknown-linux-gnu"]
+# Build scripts and tests run on the building machine and are not shipped. Procedural macros
+# are kept, with the crates they use: the code they generate is compiled into the program.
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+# The project's own crates, which are unpublished; their licence is in LICENSE-MIT and
+# LICENSE-APACHE.
+private = { ignore = true }
+
+# **MPL-2.0, accepted crate by crate.** It is a file-level copyleft: the crates are used
+# unmodified, and the notices give the address where the source of each version can be had.
+# Each new crate under it is accepted here by name, after reading what it obliges.
+
+# Real-time scheduling for the audio and render threads.
+[audio_thread_priority]
+accepted = ["MPL-2.0"]
+
+# Through `dirs`, which Tauri uses to find the user's directories.
+[option-ext]
+accepted = ["MPL-2.0"]
+
+# Through `dom_query`, which Tauri's code generator uses to read the interface's page at
+# compile time.
+[cssparser]
+accepted = ["MPL-2.0"]
+
+[cssparser-macros]
+accepted = ["MPL-2.0"]
+
+[dtoa-short]
+accepted = ["MPL-2.0"]
+
+[selectors]
+accepted = ["MPL-2.0"]
+
+# **Licence files cargo-about does not find.** Each is named here with its checksum, so that a
+# changed file is no longer trusted; cargo-about then warns and falls back to the licence's
+# standard text, which about.hbs marks. Crates that ship no licence file at all are not listed:
+# they get that standard text and their authors' names.
+
+# Its licence files are named with an underscore, which cargo-about does not look for.
+[tauri-plugin-dialog.clarify]
+license = "MIT OR Apache-2.0"
+
+[[tauri-plugin-dialog.clarify.files]]
+path = "LICENSE_MIT"
+license = "MIT"
+checksum = "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+
+[[tauri-plugin-dialog.clarify.files]]
+path = "LICENSE_APACHE-2.0"
+license = "Apache-2.0"
+checksum = "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9"
+
+[tauri-plugin-fs.clarify]
+license = "MIT OR Apache-2.0"
+
+[[tauri-plugin-fs.clarify.files]]
+path = "LICENSE_MIT"
+license = "MIT"
+checksum = "89ff9689dcf9dd53968785d05a26f7898bb169dbfcada8d032b3e68cf0d55607"
+
+[[tauri-plugin-fs.clarify.files]]
+path = "LICENSE_APACHE-2.0"
+license = "Apache-2.0"
+checksum = "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9"
+
+# Its MIT text, for the code taken from libm, opens with a line of its own and ends with the
+# copyright notices, which keeps it below cargo-about's confidence threshold.
+[dpi.clarify]
+license = "Apache-2.0 AND MIT"
+
+[[dpi.clarify.files]]
+path = "LICENSE"
+license = "Apache-2.0"
+checksum = "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+
+[[dpi.clarify.files]]
+path = "LICENSE-LIBM-MIT"
+license = "MIT"
+checksum = "9eff396a99bafd208e7126602420d6864f6066c08b84485a5b032320a9c01997"
+
+# Offered under BSD-3-Clause or MIT, it ships only the BSD-3-Clause text, with its copyright
+# notice; it is used under that licence.
+[brotli-decompressor.clarify]
+license = "BSD-3-Clause"
+
+[[brotli-decompressor.clarify.files]]
+path = "LICENSE"
+checksum = "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+
+# Offered under MIT or Apache-2.0, it ships neither text, only a statement of its copyright
+# holders and of that choice, which is given in place of the licence text.
+[siphasher.clarify]
+license = "MIT OR Apache-2.0"
+
+[[siphasher.clarify.files]]
+path = "COPYING"
+checksum = "c962ee4d1d05ddc138b202b2540219ebc57893fcf97b364852094a9a94ce1365"

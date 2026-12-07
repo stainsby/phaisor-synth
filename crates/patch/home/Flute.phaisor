@@ -1,0 +1,100 @@
+# A phaisor-synth patch: a whole instrument setting.
+# Readable and repairable by hand. Numbers carry enough digits to come back
+# exactly as they went in.
+contents: 1
+
+# What this sound is called, exactly as it was named.
+name: "Flute"
+
+# Where the four waveform dials were left, for each operator in turn. The
+# sound comes from the controls below; these are what the screen shows.
+handles:
+  - [5.00000000000000000e-1, 2.22222222222222231e-2, 8.69444444444444464e-1, 7.38888888888888928e-1]
+  - [3.30000000000000016e-1, 4.50000000000000011e-1, 7.66666666666666718e-1, 6.72222222222222276e-1]
+  - [9.89999999999999991e-1, 9.44444444444444420e-2, 5.00000000000000000e-1, 4.22222222222222221e-1]
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+
+# How far the whole sound sits from the note played, in whole semitones. Nought
+# means a note sounds at the pitch of the key struck; -12 is an octave down.
+transpose: 0
+
+# Which operators modulate which, as pairs, counting from one.
+modulates:
+  - [2, 1]
+  - [3, 1]
+
+# Which operators are carriers.
+carriers: [1]
+
+# Oscillator key sync: whether every operator starts its cycle afresh at each key
+# press. True makes every note identical; false lets the operators run on between
+# notes, so each key press catches them somewhere different and no two notes are
+# quite the same.
+oscillator key sync: false
+
+# The LFO, one for the whole sound, applying pitch modulation and amplitude
+# modulation. Rate, delay and the two depths are settings from 0 to 99; the pitch
+# modulation sensitivity runs 0 to 7.
+lfo:
+  rate: 30
+  delay: 23
+  pitch modulation depth: 8
+  amplitude modulation depth: 13
+  pitch modulation sensitivity: 1
+  waveform: triangle
+  key sync: false
+
+# How the whole sound's pitch moves over the life of a note. Four segments: the
+# pitch begins where the fourth level says, travels to the first, then the second,
+# then the third, and holds there until the key comes up, when it returns to the
+# fourth. Levels and rates are settings from 0 to 99; a level of 50 is no shift at
+# all, and higher rates are faster. An operator fixed to a pitch is not moved.
+pitch envelope:
+  rates: [94, 67, 95, 60]
+  levels: [50, 50, 50, 50]
+
+# Every operator that is part of this sound, each saying which one it is.
+# Operators not listed are not part of it.
+operators:
+  - number: 1
+    interior: 2.40466563888712181e-1
+    shape: [2.90302289898188917e-2, 2.62062668071594562e-1, 6.50051577926549107e-1]
+    ratio: 1.00000000000000000e0
+    detune: -2
+    start: 0.00000000000000000e0
+    modulation index: 1.54479999999999995e0
+    feedback: 0.00000000000000000e0
+    level: 1.83400808640934243e0
+    levels: [5.94603557501000024e-1, 7.07106781186999989e-1, 1.00000000000000000e0, 3.18687067391000027e-5]
+    rates: [56, 67, 99, 72]
+    rate scaling: 0
+    velocity sensitivity: 2
+  - number: 2
+    interior: 1.82476911689818694e-1
+    shape: [9.63212694527201596e-1, 1.84181729332432848e-1, 6.61703915332920278e-1]
+    ratio: 5.00000000000000000e-1
+    start: 0.00000000000000000e0
+    modulation index: 2.77999999999999983e-2
+    feedback: 0.00000000000000000e0
+    level: 1.18850222743701850e0
+    levels: [1.00000000000000000e0, 7.07106781186999989e-1, 7.07106781186999989e-1, 3.18687067391000027e-5]
+    rates: [83, 38, 99, 70]
+    rate scaling: 0
+    velocity sensitivity: 2
+    amplitude modulation sensitivity: 3
+  - number: 3
+    interior: 4.92589669753736636e-1
+    shape: [1.69173437863165577e-1, 3.00618541267058614e-1, 7.76448510633595879e-1]
+    ratio: 2.00000000000000000e0
+    detune: -3
+    start: 0.00000000000000000e0
+    modulation index: 1.92500000000000004e-1
+    feedback: 2.00399999999999995e-1
+    level: 1.36458313658892466e-1
+    levels: [4.20448207627000026e-1, 9.29068058596000008e-3, 1.64237581104000009e-3, 3.18687067391000027e-5]
+    rates: [53, 38, 75, 61]
+    rate scaling: 0
+    velocity sensitivity: 0
+    amplitude modulation sensitivity: 1

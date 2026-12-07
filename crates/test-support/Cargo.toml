@@ -1,0 +1,15 @@
+[package]
+name = "phaisor-test-support"
+description = "What the tests of phaisor-synth's crates share: a temporary directory of a test's own, every file under a folder, the DX7 bank collection, a lock on the sound devices, a counting allocator, the largest step between neighbouring samples, by which a click is measured, and the setting of a permission mode. A development dependency only; never part of the program."
+keywords = ["testing", "temporary", "directory", "allocator"]
+categories = ["development-tools::testing"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

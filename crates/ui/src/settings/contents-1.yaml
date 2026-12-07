@@ -1,0 +1,85 @@
+# What this instrument was left set to, written when it last closed.
+# Readable and repairable by hand. Delete it and the instrument opens as new.
+contents: 1
+
+# How loud the whole instrument is, as the gain it multiplies by.
+volume: 1.7
+
+# The reverb: its level and its room size.
+reverb amount: 0.4
+reverb size: 0.7
+# The reverb's stereo width, from 0 (mono) to 1 (full width).
+reverb width: 0.3
+
+# The chorus, by name: Off, I or II.
+chorus: II
+
+# Keyboard spread across the stereo field, from 0 (off) to 1 (widest).
+spread: 0.65
+
+# The oversampling setting, by name.
+oversampling: finest
+
+# The pitch bend, mod wheel and tuning settings. Where the wheels were left is not
+# saved.
+pitch bend: false
+bend range: 7
+bend step: 4
+mod range: 63
+mod reaches pitch: false
+mod reaches amplitude: true
+mod reaches volume: false
+tuning: -31
+
+# The window's scale factor. 1 is the opening size; the Settings menu offers a few
+# sizes, and the command line takes any factor the window can open at.
+window scale: 1.5
+
+# Polyphony: how many notes can sound at once.
+polyphony: 4
+
+# Portamento: when it applies, the glide time in seconds per octave, and whether it
+# is a glissando through the notes between.
+glide: when notes overlap
+glide time: 0.4
+glissando: true
+
+# The split point, as a MIDI note number: one of the keys the Split slider offers,
+# 24, 36, 41, 48, 53, 60, 65, 72, 77, 84, 89 or 96; or 0, below the lowest key, so every
+# key plays the upper patch; or -1 where the keyboard is not split and every key plays
+# the lower patch. Any other key is ignored.
+split point: 60
+
+# Note cutoff: when a released note too quiet to hear is ended. The threshold is in dB
+# below the note's own peak, the masking threshold in dB below everything sounding. The
+# hold and the release are in milliseconds.
+# The curve, by name: Linear, Logarithmic or S-curve.
+note cutoff: true
+cutoff threshold: 35
+cutoff masking: true
+cutoff masking threshold: 45
+cutoff hold: 250
+cutoff release: 25
+cutoff curve: S-curve
+
+# The audio output and the MIDI input, by name. If either is missing when the instrument
+# opens, it says so and opens anyway.
+sound output: "Scarlett Solo USB, USB Audio — 48000 Hz, 2 ch"
+keyboard: "KOMPLETE KONTROL M32:KOMPLETE KONTROL M32 MIDI 1 32:0"
+
+# Each split: the saved patch it was playing, by its file, written as BANK/file, or empty
+# where it was not a saved patch; and the bank its patch list showed. The patches
+# themselves are saved separately either way. Where a bank is absent, that list opens on
+# HOME.
+lower split:
+  patch: "Pads/a sound of my own"
+  bank: "Pads"
+upper split:
+  patch: "MY SOUNDS/something else entirely"
+  bank: "MY SOUNDS"
+
+# Whether the panels were showing the upper split.
+editing upper: true
+
+# Whether the computer keyboard plays notes. Absent, it reads as off.
+computer keyboard: true

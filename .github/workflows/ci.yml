@@ -1,0 +1,123 @@
+# Formatting, lints, documentation and tests, and the third-party notices, on every push to master
+# and every pull request. Each action is pinned by the commit its release tag named
+# when it was chosen, with the release beside it, so that a moved tag cannot change what runs.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels the run still going for the older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Each run starts from a restored cache, not from the last edit, so incremental compilation saves
+  # nothing here and its output would only enlarge the cache.
+  CARGO_INCREMENTAL: 0
+  # The cargo-about release THIRD-PARTY-NOTICES is generated with. Stated here only;
+  # packaging/README.md refers to it.
+  CARGO_ABOUT_VERSION: 0.9.3
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # A cold build and the tests take about 25 minutes; twice that is a run that has hung.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The development libraries listed under "Building from source" in README.md.
+      - name: Install the system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends build-essential pkg-config \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev libasound2-dev libdbus-1-dev
+
+      # With no toolchain named, rustup installs the one rust-toolchain.toml pins, with its
+      # components; the runner's rustup is left as the image provides it.
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install --no-self-update
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-${{ hashFiles('rust-toolchain.toml') }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-${{ hashFiles('rust-toolchain.toml') }}-
+
+      - name: Formatting
+        run: cargo fmt --check
+
+      # The workspace's lints, clippy's pedantic group included, are set in Cargo.toml.
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      # Broken links between the documentation's pages are warnings, refused here.
+      - name: Documentation
+        run: cargo doc --workspace --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+      # The interface's page is checked by Prettier, ESLint with typescript-eslint, and TypeScript's
+      # type checker, development tools pinned in crates/ui/package-lock.json and never shipped.
+      # ESLint needs Node.js 20.19 or later.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: The page's layout, lints and types
+        run: |
+          npm ci --prefix crates/ui --ignore-scripts
+          npm --prefix crates/ui run check
+
+      # Every test runs except those marked ignored, which need what a runner lacks and are run as
+      # "Running the tests" in README.md sets out: the screen tests, which need the release build
+      # of the interface on a display; the tests that need a collection of DX7 banks; and the two
+      # timed measurements, which need a quiet machine. The tests of the interface's JavaScript run
+      # under the runner's Node.js.
+      - name: Tests
+        run: cargo test --workspace --locked -- --show-output
+
+  # THIRD-PARTY-NOTICES must be what cargo-about writes from the committed Cargo.lock. It reads the
+  # dependency graph and the crates' licence files without compiling them, so this job needs no
+  # system libraries and runs beside the one above.
+  notices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install --no-self-update
+
+      - id: cargo-about
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cargo-about
+          key: ${{ runner.os }}-cargo-about-${{ env.CARGO_ABOUT_VERSION }}
+
+      - name: Install cargo-about
+        if: steps.cargo-about.outputs.cache-hit != 'true'
+        run: cargo install --locked --features cli cargo-about --version "$CARGO_ABOUT_VERSION"
+
+      # Fails when a crate's licence is not one about.toml accepts, or when the committed file
+      # differs from a fresh one.
+      - name: Third-party notices
+        run: |
+          fresh=$(mktemp)
+          cargo about generate --locked --fail -c packaging/about.toml -m crates/ui/Cargo.toml \
+            packaging/about.hbs -o "$fresh"
+          if ! diff -u THIRD-PARTY-NOTICES "$fresh"; then
+            echo "::error file=THIRD-PARTY-NOTICES::Out of date with Cargo.lock: regenerate it as packaging/README.md says."
+            exit 1
+          fi

@@ -1,0 +1,90 @@
+# A phaisor-synth patch: a whole instrument setting.
+# Readable and repairable by hand. Numbers carry enough digits to come back
+# exactly as they went in.
+contents: 1
+
+# What this sound is called, exactly as it was named.
+name: "Strings"
+
+# Where the four waveform dials were left, for each operator in turn. The
+# sound comes from the controls below; these are what the screen shows.
+handles:
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+  - [5.60000000000000053e-1, 1.16666666666666669e-1, 1.61111111111111122e-1, 5.16666666666666718e-1]
+  - [3.69999999999999996e-1, 1.44444444444444431e-1, 5.86111111111111138e-1, 8.00000000000000044e-1]
+  - [1.00000000000000000e0, 0.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1]
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+
+# How far the whole sound sits from the note played, in whole semitones. Nought
+# means a note sounds at the pitch of the key struck; -12 is an octave down.
+transpose: -12
+
+# Which operators modulate which, as pairs, counting from one.
+modulates:
+  - [4, 3]
+  - [5, 4]
+
+# Which operators are carriers.
+carriers: [3]
+
+# The LFO, one for the whole sound, applying pitch modulation and amplitude
+# modulation. Rate, delay and the two depths are settings from 0 to 99; the pitch
+# modulation sensitivity runs 0 to 7.
+lfo:
+  rate: 30
+  delay: 81
+  pitch modulation depth: 8
+  amplitude modulation depth: 0
+  pitch modulation sensitivity: 2
+  waveform: sine
+  key sync: false
+
+# How the whole sound's pitch moves over the life of a note. Four segments: the
+# pitch begins where the fourth level says, travels to the first, then the second,
+# then the third, and holds there until the key comes up, when it returns to the
+# fourth. Levels and rates are settings from 0 to 99; a level of 50 is no shift at
+# all, and higher rates are faster. An operator fixed to a pitch is not moved.
+pitch envelope:
+  rates: [84, 95, 95, 60]
+  levels: [50, 50, 50, 50]
+
+# Every operator that is part of this sound, each saying which one it is.
+# Operators not listed are not part of it.
+operators:
+  - number: 3
+    interior: 2.42102508531694904e-1
+    shape: [4.57995400271058242e-2, 2.35933155344183826e-1, 3.03746331859671981e-1]
+    ratio: 2.00000000000000000e0
+    start: 0.00000000000000000e0
+    modulation index: 7.70000000000000018e-1
+    feedback: 0.00000000000000000e0
+    level: 1.03514216667934389e0
+    levels: [1.00000000000000000e0, 5.94603557501000024e-1, 3.18687067391000027e-5, 3.18687067391000027e-5]
+    rates: [51, 15, 10, 47]
+    rate scaling: 0
+    velocity sensitivity: 0
+  - number: 4
+    interior: 1.73987069898373453e-1
+    shape: [1.59771817739310207e-1, 2.98439204769957500e-1, 5.30889665641767317e-1]
+    ratio: 2.00000000000000000e0
+    start: 0.00000000000000000e0
+    modulation index: 1.92500000000000004e-1
+    feedback: 0.00000000000000000e0
+    level: 1.36458313658892466e-1
+    levels: [1.00000000000000000e0, 1.00000000000000000e0, 4.64534029298000004e-3, 3.18687067391000027e-5]
+    rates: [49, 74, 10, 32]
+    rate scaling: 0
+    velocity sensitivity: 0
+  - number: 5
+    interior: 5.00000000000000000e-1
+    shape: [1.80288461538462313e-1, 2.49999999999999722e-1, 7.50000000000000777e-1]
+    ratio: 2.00000000000000000e0
+    start: 0.00000000000000000e0
+    modulation index: 8.11999999999999944e-2
+    feedback: 0.00000000000000000e0
+    level: 5.75439937337156940e-2
+    levels: [1.00000000000000000e0, 5.94603557501000024e-1, 3.18687067391000027e-5, 3.18687067391000027e-5]
+    rates: [76, 73, 10, 28]
+    rate scaling: 0
+    velocity sensitivity: 0

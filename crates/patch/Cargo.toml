@@ -1,0 +1,42 @@
+[package]
+name = "phaisor-patch"
+description = "Patches for a six-operator FM synthesiser: the YAML patch file, banks of patches on disk, and import of DX7 32-voice SysEx banks."
+keywords = ["synthesizer", "fm", "dx7", "sysex", "patch"]
+categories = ["multimedia::audio", "parser-implementations"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# Files reproducing msfa's tables and rules are under Apache-2.0 only (packaging/copyright).
+license = "(MIT OR Apache-2.0) AND Apache-2.0"
+repository.workspace = true
+readme.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+phaisor-engine.workspace = true
+# X.YAML-RUST2, which reads the patch file. YAML rather than TOML because it is the more widely
+# used, and a patch file is meant to be read and repaired by hand.
+#
+# `serde_yaml` has far more downloads and was not chosen: its author deprecated it in 2024 and it
+# has not been updated since. This one is maintained, and it is a parser rather than a
+# serialisation framework, which suits a file this crate writes itself so that its layout is
+# decided here.
+yaml-rust2.workspace = true
+
+[dev-dependencies]
+phaisor-test-support.workspace = true
+
+[features]
+# For the tests of the crates that use this one, and nothing else. A save, a rename or a removal is
+# not flushed to the disk, so that a test writing hundreds of patches does not wait for the disk on
+# each; `dx7::under_the_dx7s_rule`, a DX7 voice imported under the DX7's own velocity rule, is
+# there for the tests that show the import plays every voice as that rule plays it; and
+# `testing::every_setting_moved`, a patch with every setting moved, is there for the tests that show
+# each setting reaches the player.
+# Those crates turn it on in their `[dev-dependencies]`, which Cargo applies only to builds of their
+# tests; the instrument is never built with it. This crate's own tests do not need it: they skip
+# the flushes, or watch them, through a seam of their own.
+testing = []

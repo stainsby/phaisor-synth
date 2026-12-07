@@ -1,0 +1,158 @@
+/*
+  The drop-down, drawn by this page rather than by the system: a native drop-down draws its open
+  list itself and ignores every colour set here, so its list would be white on the dark theme.
+
+  implements: CAP.UI.CHOOSER.CHOOSE
+  uses: CAP.UI.LAYOUT
+*/
+
+/* A row half a tile tall holding a drop-down, with a caption before it where it has one: the two
+   device drop-downs behind the cog share one tile this way, as do a bank drop-down and the search
+   box. Each row takes half the tile's inner height by flex division, so nothing here has to know
+   what half a tile is. */
+.tile.pairrows {
+  padding: var(--p);
+  justify-content: center;
+  gap: 0;
+}
+.halfrow {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: calc(6px * var(--s));
+}
+.halfrow > .chooser {
+  flex: 1;
+  min-width: 0;
+}
+/* A fixed width, so that drop-downs in rows one above another start at the same place. */
+.sidecap {
+  width: calc(22px * var(--s));
+  flex: 0 0 auto;
+  text-align: right;
+  font-size: calc(9.5px * var(--s));
+  color: var(--quiet);
+  letter-spacing: calc(0.4px * var(--s));
+  text-transform: uppercase;
+  font-weight: 600;
+}
+/* A tile holding a drop-down never clips it: the list hangs below the control, outside the tile. */
+.tile:has(.chooser) {
+  overflow: visible;
+}
+
+.chooser {
+  position: relative;
+}
+/* A fixed width, not a maximum: a drop-down that sized itself to its choice would move everything
+   beside it on every choice. The label shortens with an ellipsis, so a long device name loses only
+   its tail. */
+.chooser > .shown {
+  display: flex;
+  align-items: center;
+  gap: calc(8px * var(--s));
+  width: calc(140px * var(--s));
+  text-align: left;
+  justify-content: space-between;
+}
+/* Every caret on the screen, the cog's included: two strokes, no fill, in the quiet grey. Where a
+   caret sits differs, so it is not here. */
+.chooser > .shown .arrow,
+#cog > .arrow {
+  width: calc(14px * var(--s));
+  height: calc(14px * var(--s));
+  fill: none;
+  stroke: var(--quiet);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+/* A caret goes dark with the lettering on a lit button, or it would all but vanish on the colour.
+   After the rule above, which it ties with on the Presets button, so that it wins. The cog's is
+   named as well, because `#cog > .arrow` outranks `.btn.on .arrow`. */
+.btn.on .arrow,
+#cog.on > .arrow {
+  stroke: var(--lit-ink);
+}
+.chooser > .shown .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chooser > .list {
+  position: absolute;
+  top: calc(100% + 3px * var(--s));
+  left: 0;
+  z-index: 40;
+  min-width: 100%;
+  max-height: calc(320px * var(--s));
+  overflow-y: auto;
+  background: var(--field);
+  border: 1px solid var(--amber);
+  border-radius: calc(3px * var(--s));
+  padding: calc(2px * var(--s)) 0;
+  box-shadow: 0 calc(6px * var(--s)) calc(18px * var(--s)) rgba(0, 0, 0, 0.45);
+}
+/* `hidden` restated, because the display rules of a list's own kinds outrank the browser's. */
+.chooser > .list[hidden] {
+  display: none;
+}
+.chooser > .list div {
+  padding: calc(4px * var(--s)) calc(10px * var(--s));
+  white-space: nowrap;
+  color: var(--bright);
+  cursor: pointer;
+}
+.chooser > .list div:hover {
+  background: var(--amber);
+  color: var(--deep);
+}
+.chooser > .list div.chosen {
+  color: var(--amber);
+  font-weight: 600;
+}
+.chooser > .list div.chosen:hover {
+  color: var(--deep);
+}
+.chooser.wide {
+  flex-shrink: 1;
+  min-width: calc(160px * var(--s));
+}
+.chooser.wide > .shown {
+  width: calc(300px * var(--s));
+  max-width: 100%;
+}
+/* A drop-down in a half-tile row fills what its caption leaves. After the fixed width above, at the
+   same specificity, so that it wins. */
+.halfrow > .chooser > .shown {
+  width: 100%;
+  height: calc(100% - 4px * var(--s));
+}
+
+/* A caret on a control that opens something over the screen, the cog and Presets, sits in its top
+   right corner, out of the flow, so that the word underneath stays centred. */
+#cog > .arrow,
+.chooser.presets > .shown .arrow {
+  position: absolute;
+  top: calc(3px * var(--s));
+  right: calc(3px * var(--s));
+}
+
+/* A drop-down standing in a tile, or in a cell of a spread row, fills it less its padding and never
+   pushes it wider: a longer name shortens itself rather than taking the group off the grid. */
+.tile > .chooser,
+.tile.spread > .cell > .chooser {
+  width: 100%;
+  min-width: 0;
+}
+.tile > .chooser > button,
+.tile.spread > .cell > .chooser > button {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

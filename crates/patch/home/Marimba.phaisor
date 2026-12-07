@@ -1,0 +1,97 @@
+# A phaisor-synth patch: a whole instrument setting.
+# Readable and repairable by hand. Numbers carry enough digits to come back
+# exactly as they went in.
+contents: 1
+
+# What this sound is called, exactly as it was named.
+name: "Marimba"
+
+# Where the four waveform dials were left, for each operator in turn. The
+# sound comes from the controls below; these are what the screen shows.
+handles:
+  - [6.09999999999999987e-1, 8.88888888888888923e-2, 9.72222222222222210e-1, 2.05555555555555547e-1]
+  - [2.00000000000000011e-1, 1.11111111111111115e-2, 5.00000000000000000e-1, 5.00000000000000000e-1]
+  - [2.00000000000000011e-1, 0.00000000000000000e0, 1.11111111111111105e-1, 2.05555555555555547e-1]
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+  - [7.90000000000000036e-1, 2.22222222222222210e-1, 5.00000000000000000e-1, 5.00000000000000000e-1]
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+
+# How far the whole sound sits from the note played, in whole semitones. Nought
+# means a note sounds at the pitch of the key struck; -12 is an octave down.
+transpose: 0
+
+# Which operators modulate which, as pairs, counting from one.
+modulates:
+  - [5, 1]
+  - [5, 3]
+
+# Which operators are carriers.
+carriers: [1, 2, 3]
+
+# How the whole sound's pitch moves over the life of a note. Four segments: the
+# pitch begins where the fourth level says, travels to the first, then the second,
+# then the third, and holds there until the key comes up, when it returns to the
+# fourth. Levels and rates are settings from 0 to 99; a level of 50 is no shift at
+# all, and higher rates are faster. An operator fixed to a pitch is not moved.
+pitch envelope:
+  rates: [98, 98, 98, 98]
+  levels: [50, 50, 50, 50]
+
+# Every operator that is part of this sound, each saying which one it is.
+# Operators not listed are not part of it.
+operators:
+  - number: 1
+    interior: 2.72296502080073943e-1
+    shape: [6.81029212184437599e-2, 2.39638606085917555e-1, 8.60378341449678397e-1]
+    ratio: 5.00000000000000000e-1
+    start: 0.00000000000000000e0
+    modulation index: 1.41500000000000004e0
+    feedback: 6.30000000000000004e-3
+    level: 1.60324539069004124e-1
+    levels: [1.00000000000000000e0, 5.94603557501000024e-1, 3.18687067391000027e-5, 3.18687067391000027e-5]
+    rates: [95, 33, 49, 41]
+    rate scaling: 3
+    velocity sensitivity: 4
+  - number: 2
+    interior: 1.08452853442963182e-1
+    shape: [3.82218434912855731e-2, 2.46210094375621108e-1, 2.70703438043224387e-1]
+    ratio: 2.02288831039789363e0
+    start: 0.00000000000000000e0
+    modulation index: 1.41500000000000004e0
+    feedback: 4.29599999999999982e-1
+    level: 1.18850222743701831e-2
+    levels: [1.00000000000000000e0, 5.94603557501000024e-1, 3.18687067391000027e-5, 3.18687067391000027e-5]
+    rates: [95, 90, 40, 41]
+    rate scaling: 3
+    velocity sensitivity: 4
+  - number: 3
+    interior: 9.49833599414283830e-2
+    shape: [4.72395191515824139e-2, 2.35863966328236335e-1, 2.65285987417743341e-1]
+    ratio: 1.00000000000000000e0
+    start: 0.00000000000000000e0
+    modulation index: 1.41500000000000004e0
+    feedback: 6.30000000000000004e-3
+    level: 1.83400808640934243e0
+    levels: [1.00000000000000000e0, 5.94603557501000024e-1, 3.18687067391000027e-5, 3.18687067391000027e-5]
+    rates: [95, 33, 49, 41]
+    rate scaling: 3
+    velocity sensitivity: 4
+  - number: 5
+    interior: 3.78353949957668134e-1
+    shape: [7.04635724659978119e-2, 3.72892420150972903e-1, 7.31728545572341571e-1]
+    ratio: 1.00000000000000000e0
+    start: 0.00000000000000000e0
+    modulation index: 1.51600000000000013e-1
+    feedback: 0.00000000000000000e0
+    level: 7.72478228936627764e-1
+    levels: [2.50000000000000000e-1, 1.31390064882999993e-2, 3.18687067391000027e-5, 3.18687067391000027e-5]
+    rates: [99, 75, 20, 46]
+    rate scaling: 0
+    velocity sensitivity: 3
+    keyboard level scaling:
+      break point: 71
+      left depth: 0
+      right depth: 46
+      left curve: 0
+      right curve: 0
+      headroom: 6

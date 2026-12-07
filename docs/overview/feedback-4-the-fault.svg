@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="460" viewBox="0 0 940 460" role="img" aria-label="The output-level fault, and what the fix did">
+  <rect width="940" height="460" fill="#fcfcfb"/>
+  <text x="20.0" y="28.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#1a1a19" text-anchor="start" font-weight="600">4. The output-level fault, and what the fix did.</text>
+  <text x="20.0" y="50.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="start" font-weight="normal">How much brighter this instrument's rendering was than the reference's, in octaves. Measured, not computed here.</text>
+  <rect x="130.0" y="88.0" width="640.0" height="210.0" fill="#ffffff" rx="0"/>
+  <line x1="130.0" y1="88.0" x2="130.0" y2="298.0" stroke="#5c5c58" stroke-width="1"/>
+  <line x1="130.0" y1="88.0" x2="130.0" y2="298.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="130.0" y="316.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">0</text>
+  <line x1="290.0" y1="88.0" x2="290.0" y2="298.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="290.0" y="316.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">1</text>
+  <line x1="450.0" y1="88.0" x2="450.0" y2="298.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="450.0" y="316.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">2</text>
+  <line x1="610.0" y1="88.0" x2="610.0" y2="298.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="610.0" y="316.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">3</text>
+  <line x1="770.0" y1="88.0" x2="770.0" y2="298.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="770.0" y="316.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">4</text>
+  <text x="450.0" y="338.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">octaves brighter than the reference</text>
+  <text x="120.0" y="105.1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="end" font-weight="normal">CHIME-STRG</text>
+  <rect x="130.0" y="88.3" width="585.6" height="7.9" fill="#eb6834" rx="2"/>
+  <rect x="130.0" y="106.1" width="52.8" height="7.9" fill="#1baf7a" rx="2"/>
+  <text x="120.0" y="131.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="end" font-weight="normal">BRASS 1</text>
+  <rect x="130.0" y="114.6" width="595.2" height="7.9" fill="#eb6834" rx="2"/>
+  <rect x="130.0" y="132.3" width="116.8" height="7.9" fill="#1baf7a" rx="2"/>
+  <text x="120.0" y="157.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="end" font-weight="normal">ORCH-CHIME</text>
+  <rect x="130.0" y="140.8" width="536.0" height="7.9" fill="#eb6834" rx="2"/>
+  <rect x="130.0" y="158.6" width="28.8" height="7.9" fill="#1baf7a" rx="2"/>
+  <text x="120.0" y="183.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="end" font-weight="normal">STRG-CHIME</text>
+  <rect x="130.0" y="167.1" width="286.4" height="7.9" fill="#eb6834" rx="2"/>
+  <rect x="130.0" y="184.8" width="22.4" height="7.9" fill="#1baf7a" rx="2"/>
+  <text x="120.0" y="210.1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="end" font-weight="normal">STRG-PIZZT</text>
+  <rect x="130.0" y="193.3" width="136.0" height="7.9" fill="#eb6834" rx="2"/>
+  <rect x="130.0" y="211.1" width="136.0" height="7.9" fill="#1baf7a" rx="2"/>
+  <text x="120.0" y="236.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="end" font-weight="normal">STRG ENS 1</text>
+  <rect x="130.0" y="219.6" width="136.0" height="7.9" fill="#eb6834" rx="2"/>
+  <rect x="130.0" y="237.3" width="110.4" height="7.9" fill="#1baf7a" rx="2"/>
+  <text x="120.0" y="262.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="end" font-weight="normal">CHIMES</text>
+  <rect x="130.0" y="245.8" width="126.4" height="7.9" fill="#eb6834" rx="2"/>
+  <rect x="130.0" y="263.6" width="100.8" height="7.9" fill="#1baf7a" rx="2"/>
+  <text x="120.0" y="288.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="end" font-weight="normal">E.PIANO 1</text>
+  <rect x="130.0" y="272.1" width="46.4" height="7.9" fill="#eb6834" rx="2"/>
+  <rect x="130.0" y="289.8" width="44.8" height="7.9" fill="#1baf7a" rx="2"/>
+  <rect x="30.0" y="359.0" width="22.0" height="3.0" fill="#eb6834" rx="1"/>
+  <text x="60.0" y="364.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="start" font-weight="normal">before the fix</text>
+  <rect x="30.0" y="381.0" width="22.0" height="3.0" fill="#1baf7a" rx="1"/>
+  <text x="60.0" y="386.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="start" font-weight="normal">after it</text>
+  <text x="30.0" y="412.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="start" font-weight="normal">The cause: an operator's own output level was left out of its feedback loop.</text>
+  <text x="30.0" y="432.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="start" font-weight="normal">STRG-PIZZT did not move. What is left depends on the output-level mapping the loop gain now rides on.</text>
+</svg>

@@ -1,0 +1,131 @@
+# A phaisor-synth patch: a whole instrument setting.
+# Readable and repairable by hand. Numbers carry enough digits to come back
+# exactly as they went in.
+contents: 1
+
+# What this sound is called, exactly as it was named.
+name: "Syn Clav"
+
+# Where the four waveform dials were left, for each operator in turn. The
+# sound comes from the controls below; these are what the screen shows.
+handles:
+  - [7.09999999999999964e-1, 7.22222222222222154e-2, 9.11111111111111094e-1, 6.88888888888888884e-1]
+  - [1.00000000000000000e0, 1.16666666666666669e-1, 5.00000000000000000e-1, 5.00000000000000000e-1]
+  - [1.00000000000000000e0, 1.83333333333333320e-1, 5.00000000000000000e-1, 5.00000000000000000e-1]
+  - [1.00000000000000000e0, 1.05555555555555555e-1, 5.00000000000000000e-1, 5.00000000000000000e-1]
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+  - [1.00000000000000000e0, 5.00000000000000000e-1, 5.00000000000000000e-1, 7.50000000000000000e-1]
+
+# How far the whole sound sits from the note played, in whole semitones. Nought
+# means a note sounds at the pitch of the key struck; -12 is an octave down.
+transpose: 0
+
+# Which operators modulate which, as pairs, counting from one.
+modulates:
+  - [2, 1]
+  - [3, 1]
+  - [4, 3]
+
+# Which operators are carriers.
+carriers: [1]
+
+# The LFO, one for the whole sound, applying pitch modulation and amplitude
+# modulation. Rate, delay and the two depths are settings from 0 to 99; the pitch
+# modulation sensitivity runs 0 to 7.
+lfo:
+  rate: 37
+  delay: 0
+  pitch modulation depth: 0
+  amplitude modulation depth: 0
+  pitch modulation sensitivity: 5
+  waveform: sine
+  key sync: false
+
+# How the whole sound's pitch moves over the life of a note. Four segments: the
+# pitch begins where the fourth level says, travels to the first, then the second,
+# then the third, and holds there until the key comes up, when it returns to the
+# fourth. Levels and rates are settings from 0 to 99; a level of 50 is no shift at
+# all, and higher rates are faster. An operator fixed to a pitch is not moved.
+pitch envelope:
+  rates: [84, 95, 95, 60]
+  levels: [50, 50, 50, 50]
+
+# Every operator that is part of this sound, each saying which one it is.
+# Operators not listed are not part of it.
+operators:
+  - number: 1
+    interior: 3.22980896078732538e-1
+    shape: [1.66218997315795397e-1, 2.35144871384570686e-1, 6.79365821682337501e-1]
+    ratio: 1.00000000000000000e0
+    start: 0.00000000000000000e0
+    modulation index: 1.54309999999999992e0
+    feedback: 0.00000000000000000e0
+    level: 1.83400808640934243e0
+    levels: [1.00000000000000000e0, 8.83883476483000030e-2, 2.20970869121000016e-2, 3.18687067391000027e-5]
+    rates: [99, 37, 17, 71]
+    rate scaling: 0
+    velocity sensitivity: 1
+    keyboard level scaling:
+      break point: 44
+      left depth: 50
+      right depth: 0
+      left curve: 3
+      right curve: 0
+      headroom: 0
+  - number: 2
+    interior: 5.00000000000000000e-1
+    shape: [1.57134449412025562e-1, 3.13822349196235473e-1, 7.50000000000000777e-1]
+    ratio: 2.00000000000000000e0
+    start: 0.00000000000000000e0
+    modulation index: 3.24400000000000022e-1
+    feedback: 0.00000000000000000e0
+    level: 2.29086765276777293e-1
+    levels: [1.00000000000000000e0, 3.71627223437999976e-2, 9.29068058596000008e-3, 3.18687067391000027e-5]
+    rates: [99, 46, 17, 71]
+    rate scaling: 0
+    velocity sensitivity: 4
+    keyboard level scaling:
+      break point: 56
+      left depth: 0
+      right depth: 14
+      left curve: 3
+      right curve: 3
+      headroom: 21
+  - number: 3
+    interior: 5.00000000000000000e-1
+    shape: [1.26809192584958735e-1, 3.49030555015150068e-1, 7.50000000000000777e-1]
+    ratio: 3.00000000000000000e0
+    start: 0.00000000000000000e0
+    modulation index: 5.43599999999999972e-1
+    feedback: 0.00000000000000000e0
+    level: 3.84591782045353547e-1
+    levels: [1.00000000000000000e0, 3.71627223437999976e-2, 9.29068058596000008e-3, 3.18687067391000027e-5]
+    rates: [99, 46, 17, 71]
+    rate scaling: 0
+    velocity sensitivity: 4
+    keyboard level scaling:
+      break point: 56
+      left depth: 0
+      right depth: 14
+      left curve: 3
+      right curve: 3
+      headroom: 15
+  - number: 4
+    interior: 5.00000000000000000e-1
+    shape: [1.61178853990991411e-1, 3.07840186113401582e-1, 7.50000000000000777e-1]
+    ratio: 1.20000000000000000e1
+    start: 0.00000000000000000e0
+    modulation index: 8.65999999999999964e-2
+    feedback: 0.00000000000000000e0
+    level: 2.21309470960563762e-2
+    levels: [1.00000000000000000e0, 8.83883476483000030e-2, 4.41941738242000032e-2, 3.18687067391000027e-5]
+    rates: [99, 38, 17, 71]
+    rate scaling: 0
+    velocity sensitivity: 0
+    keyboard level scaling:
+      break point: 56
+      left depth: 0
+      right depth: 14
+      left curve: 3
+      right curve: 3
+      headroom: 44

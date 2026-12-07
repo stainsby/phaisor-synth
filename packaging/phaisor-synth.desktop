@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=phaisor-synth
+GenericName=Synthesiser
+Comment=Six-operator FM synthesiser
+Exec=phaisor-synth
+Icon=phaisor-synth
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=synth;synthesizer;FM;DX7;MIDI;

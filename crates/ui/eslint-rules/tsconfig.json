@@ -1,0 +1,20 @@
+{
+  "//": "TypeScript's checker over the lint tooling, the page's own rules, their tests and the lint configuration, with the page's own strictness. They run under Node, so this is separate from the page's check, which has the browser's declarations. Nothing is compiled or emitted.",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2023"],
+    "types": []
+  },
+  "include": ["../eslint.config.js", "**/*.js", "**/*.d.ts"],
+  "exclude": ["tests/page"]
+}

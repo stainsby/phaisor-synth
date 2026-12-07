@@ -1,0 +1,282 @@
+/*
+  The patch library: the right-hand column's two patch lists and the Split group, and the bank
+  manager that opens over the instrument.
+
+  implements: CAP.UI.LIBRARY.PATCHES
+  implements: CAP.UI.LIBRARY.SEARCH
+  implements: CAP.UI.LIBRARY.BANKS
+  uses: CAP.UI.LAYOUT
+*/
+
+/* The column's groups are groups like any other, with no rule down the right of the rightmost
+   column of the window. */
+#patches {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(6px * var(--s));
+}
+#patches .group::after {
+  display: none;
+}
+.side-group {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+/* The two lists share what the Split group leaves, so that the column cannot grow past the
+   window. */
+#upper-group,
+#lower-group {
+  flex: 1 1 0;
+}
+#split-group {
+  flex: 0 0 auto;
+}
+/* The selected patch's name, on the group's rule in amber and well away from the group's name, so
+   that it does not read as part of it. */
+.group > .picked {
+  position: absolute;
+  top: calc(-7px * var(--s));
+  left: calc(72px * var(--s));
+  background: var(--panel);
+  padding: 0 calc(5px * var(--s));
+  font-size: calc(9.5px * var(--s));
+  color: var(--amber);
+  font-weight: 600;
+  letter-spacing: calc(0.3px * var(--s));
+  white-space: nowrap;
+  max-width: calc(100% - 90px * var(--s));
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.split-row {
+  padding: calc(10px * var(--s)) calc(8px * var(--s)) calc(6px * var(--s));
+}
+
+/* A list that fills its group and scrolls inside it, so that its height never follows the bank: a
+   list that grew would push the column past the bottom of the window. */
+.patch-rows {
+  margin: calc(6px * var(--s)) calc(6px * var(--s)) calc(6px * var(--s));
+  border: 1px solid var(--line);
+  border-radius: calc(3px * var(--s));
+  background: var(--field);
+  overflow-y: auto;
+  flex: 1 1 0;
+  min-height: calc(60px * var(--s));
+}
+/* The spacer is as tall as the whole list and holds the rows in view, so that a bank of thousands
+   scrolls properly with only those rows in the document. The patch lists and the bank manager's
+   columns are drawn this way. */
+.rows-spacer {
+  position: relative;
+}
+.rows-spacer > .rows-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.patch-rows div[data-at],
+.patch-rows > .none {
+  padding: calc(2px * var(--s)) calc(6px * var(--s));
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A row is named exactly, through the spacer and its window: the spacer is a `div` too, so
+   `.patch-rows > div` would match it and hovering any row would light the whole list. */
+.patch-rows > .rows-spacer > .rows-window > div:hover {
+  background: var(--amber);
+  color: var(--deep);
+}
+.patch-rows > .rows-spacer > .rows-window > div.chosen {
+  color: var(--amber);
+  font-weight: 600;
+}
+.patch-rows > .rows-spacer > .rows-window > div.chosen:hover {
+  color: var(--deep);
+}
+.patch-rows > .none,
+.manager-list > .none {
+  color: var(--quiet);
+  cursor: default;
+  font-style: italic;
+}
+.patch-rows > .none:hover {
+  background: transparent;
+  color: var(--quiet);
+}
+/* A bank that cannot be read says why in place of its rows, in full: the reason is `CMP.PATCH`'s
+   and names the bank's folder, which would not fit on one line. */
+.patch-rows > .unreadable,
+.manager-list > .unreadable {
+  padding: calc(2px * var(--s)) calc(6px * var(--s));
+  color: var(--warn);
+  cursor: default;
+  overflow-wrap: anywhere;
+}
+/* A split that sounds no key, with the Split slider at either end, has its list dimmed and out of
+   reach, as every idle control is. */
+.side-group.idle > .patch-rows {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.side-group.idle > .picked {
+  opacity: 0.4;
+}
+/* The split being edited has its group's name in amber, so that a player turning a dial can see
+   which of the two patches it changes. */
+.side-group.editing > .name {
+  color: var(--amber);
+}
+/* The other split's patch name can be pressed, to return to editing that patch. */
+.group > .picked.pressable {
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+.group > .picked.pressable:hover {
+  color: var(--ink);
+}
+
+/* The bank drop-down and the search box share one tile, half a tile each, and take their room from
+   the list under them. The Banks button is a tile wide beside the upper drop-down. */
+.side-group > .bank-tile {
+  flex: 0 0 var(--T);
+  height: var(--T);
+  width: calc(4 * var(--T));
+  align-self: center;
+}
+.bank-tile > .halfrow > .search {
+  flex: 1;
+  min-width: 0;
+  height: calc(100% - 12px * var(--s));
+}
+.bank-tile > .halfrow > #banks-open {
+  flex: 0 0 auto;
+  width: calc(var(--T) - 2 * var(--p));
+  height: calc(100% - 8px * var(--s));
+  margin-left: calc(2 * var(--p));
+}
+.side-group > .patch-rows {
+  margin-top: 0;
+}
+/* An idle split's drop-down and search box are dimmed with its list; the Banks button is not,
+   because the bank manager covers every bank. */
+.side-group.idle > .bank-tile .chooser,
+.side-group.idle > .bank-tile .search {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* The bank manager, dressed as the settings menu is: the same panel, amber edge and shadow. Two
+   bank columns of four tiles with an action column of one between them. Its frame and the dimmer
+   behind it are a dialogue's (`dialogs.css`). */
+#bank-manager > .box {
+  width: calc(9 * var(--T) + 16px * var(--s) + 2px);
+  background: var(--panel);
+  border: 1px solid var(--amber);
+  border-radius: calc(5px * var(--s));
+  padding: calc(8px * var(--s));
+  box-shadow: 0 calc(10px * var(--s)) calc(26px * var(--s)) rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: calc(4px * var(--s));
+  text-align: left;
+}
+.manager-row {
+  display: flex;
+}
+.bank-column {
+  width: calc(4 * var(--T));
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.bank-column > .halfrow {
+  flex: 0 0 calc(var(--T) / 2);
+  padding: 0 var(--p);
+}
+.bank-column > .halfrow > .chooser {
+  flex: 1;
+  min-width: 0;
+}
+.bank-column > .halfrow > .chooser > .shown {
+  width: 100%;
+  height: calc(100% - 8px * var(--s));
+}
+.manager-list {
+  height: calc(5 * var(--T) - 2 * var(--p));
+  margin: var(--p);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: calc(3px * var(--s));
+  background: var(--field);
+}
+/* A row is named by `data-at`, as in the patch lists, so that the spacer holding the rows is not
+   taken for one. */
+.manager-list div[data-at],
+.manager-list > .none {
+  padding: calc(2px * var(--s)) calc(6px * var(--s));
+  user-select: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.manager-list div[data-at] {
+  cursor: pointer;
+}
+.manager-list div[data-at]:hover,
+.manager-list > .none:hover {
+  color: var(--amber);
+}
+.manager-list div[data-at].selected {
+  background: var(--amber);
+  color: var(--deep);
+}
+.manager-buttons,
+.manager-foot {
+  display: flex;
+  align-items: center;
+}
+.manager-actions {
+  width: var(--T);
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* A word button half a tile tall, the settings menu's Defaults included, so that its right edge
+   lines up with the tiles' contents below. */
+.manager-buttons > .btn,
+.manager-actions > .btn,
+.manager-foot > .btn,
+#cog-menu > .menu-head > .btn {
+  flex: 0 0 auto;
+  width: calc(var(--T) - 2 * var(--p));
+  height: calc(var(--T) / 2 - 2 * var(--p));
+  margin: var(--p);
+}
+/* An import's running count and result, or a problem with the last action. It wraps and is shown in
+   full, since a report naming several unreadable files runs past one line, and a name with no space
+   breaks where it must. */
+.manager-foot > p {
+  flex: 1;
+  margin: 0 var(--p);
+  color: var(--amber);
+  line-height: 1.35;
+  font-size: calc(10.5px * var(--s));
+  overflow-wrap: anywhere;
+}
+/* An action that is not allowed is hidden with its place kept, so that nothing moves when the bank
+   shown changes. */
+.offstage {
+  visibility: hidden;
+}
+
+/* A problem with the list, shown in its heading in place of the selected patch's name. */
+.group > .picked.problem {
+  color: var(--warn);
+}

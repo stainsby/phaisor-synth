@@ -1,0 +1,754 @@
+<!doctype html>
+<!--
+  The instrument's screen: every panel and every control on it, laid out on a grid of tiles, with
+  the words they carry. The stylesheets are in `styles/` and the script in `js/`, entered through
+  `js/main.js`.
+
+  implements: CAP.UI.LAYOUT
+  implements: CAP.UI.WORDS
+
+  A style attribute is dropped by the content-security policy, so widths and column counts are
+  classes (`.wide-N`, `.cols-N`). Every button has `type="button"`; none is in a form.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>phaisor-synth</title>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/controls.css" />
+    <link rel="stylesheet" href="styles/chooser.css" />
+    <link rel="stylesheet" href="styles/dial.css" />
+    <link rel="stylesheet" href="styles/graphs.css" />
+    <link rel="stylesheet" href="styles/algorithm.css" />
+    <link rel="stylesheet" href="styles/library.css" />
+    <link rel="stylesheet" href="styles/dialogs.css" />
+    <link rel="stylesheet" href="styles/settings.css" />
+    <link rel="stylesheet" href="styles/window.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <!-- The window has no system title bar, so the page draws its own. No maximise button: the
+         window's size comes from the one scaling factor in the settings menu. -->
+    <div id="titlebar">
+      <h1 class="name">phaisor-synth</h1>
+      <div class="grab" data-tauri-drag-region></div>
+      <button type="button" id="minimise" title="Minimise" aria-label="Minimise">–</button>
+      <button type="button" id="close" class="close" title="Close" aria-label="Close">✕</button>
+    </div>
+
+    <main class="body">
+      <div class="column sound">
+        <!-- What a saved patch does not carry: Volume, the effects, the wheels' ranges and the mod
+             wheel's routing belong to the instrument. Its three groups come to twelve tiles: two,
+             three and seven. -->
+        <section class="panel" id="instrument-panel">
+          <h2>Instrument</h2>
+          <div class="band">
+            <div class="group wide-2" role="group" aria-label="Output">
+              <span class="name">Output</span>
+              <div class="tiles cols-2">
+                <!-- Two tiles by two: Volume is the one setting reached for while playing. -->
+                <div class="tiles-into" id="volume-dial"></div>
+              </div>
+            </div>
+
+            <!-- The reverb and the chorus both act on the instrument's summed output. -->
+            <div class="group wide-3" role="group" aria-label="Effects">
+              <span class="name">Effects</span>
+              <div class="tiles cols-3">
+                <div class="tile w3 spread"><div class="tiles-into" id="reverb-dials"></div></div>
+                <!-- The chorus settings differ in the delay's modulation rate, so they are in the
+                     speed family. `square` makes each button half a tile square; they carry short
+                     words. -->
+                <div class="tile w2 capped buttons family-speed">
+                  <span class="cap">Chorus</span>
+                  <div class="bgroup square" id="chorus-settings"></div>
+                </div>
+                <div class="tiles-into" id="spread-dial"></div>
+              </div>
+            </div>
+
+            <div class="group wide-7" role="group" aria-label="Performance">
+              <span class="name">Performance</span>
+              <div class="tiles cols-7">
+                <!-- The switch says what Range and Step are the range and step of; both grey out
+                     while it is off. -->
+                <div class="tile family-push">
+                  <button
+                    type="button"
+                    class="toggle btn"
+                    id="bend-on"
+                    aria-pressed="true"
+                    title="Pitch bend on or off. Range and Step are kept while off."
+                  >
+                    Pitch bend
+                  </button>
+                </div>
+                <div class="tiles-into" id="perform-dials"></div>
+
+                <!-- One button for play and stop, showing what pressing it will do: a triangle
+                     while the instrument is silent, a square while it plays. -->
+                <div class="tile w4 spread">
+                  <div class="cell family-stop">
+                    <button type="button" class="btn" id="transport" data-name="Transport">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="f" id="transport-mark" d="M7 4.5 L19 12 L7 19.5 Z" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="cell spills">
+                    <div class="cog-holder">
+                      <button
+                        type="button"
+                        id="cog"
+                        title="Settings"
+                        aria-label="Settings"
+                        aria-haspopup="dialog"
+                        class="btn"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            class="f"
+                            fill-rule="evenodd"
+                            d="M20.17 10.04 L23.30 10.51 A 11.40 11.40 0 0 1 23.30 13.49 L20.17 13.96 A 8.40 8.40 0 0 1 19.16 16.39 L21.04 18.94 A 11.40 11.40 0 0 1 18.94 21.04 L16.39 19.16 A 8.40 8.40 0 0 1 13.96 20.17 L13.49 23.30 A 11.40 11.40 0 0 1 10.51 23.30 L10.04 20.17 A 8.40 8.40 0 0 1 7.61 19.16 L5.06 21.04 A 11.40 11.40 0 0 1 2.96 18.94 L4.84 16.39 A 8.40 8.40 0 0 1 3.83 13.96 L0.70 13.49 A 11.40 11.40 0 0 1 0.70 10.51 L3.83 10.04 A 8.40 8.40 0 0 1 4.84 7.61 L2.96 5.06 A 11.40 11.40 0 0 1 5.06 2.96 L7.61 4.84 A 8.40 8.40 0 0 1 10.04 3.83 L10.51 0.70 A 11.40 11.40 0 0 1 13.49 0.70 L13.96 3.83 A 8.40 8.40 0 0 1 16.39 4.84 L18.94 2.96 A 11.40 11.40 0 0 1 21.04 5.06 L19.16 7.61 A 8.40 8.40 0 0 1 20.17 10.04 Z M8.10 12.00 a 3.9 3.9 0 1 0 7.8 0 a 3.9 3.9 0 1 0 -7.8 0 Z"
+                          />
+                        </svg>
+                      </button>
+                      <!-- The settings menu: two columns of four tiles, on the same grid as
+                           everything else. Defaults sits at the end of the heading row, so that it
+                           reads as acting on the whole menu; it asks first, since tuned values
+                           cannot be brought back. -->
+                      <div id="cog-menu" role="dialog" aria-label="Settings" hidden>
+                        <div class="menu-head">
+                          <h2>Settings</h2>
+                          <button
+                            type="button"
+                            class="btn"
+                            id="settings-defaults"
+                            data-name="Defaults"
+                            title="Put every setting in this menu back to what a new instrument opens with. The MIDI input, the audio output and the window size stay as they are."
+                          >
+                            Defaults
+                          </button>
+                        </div>
+                        <p class="problem-line" id="setup-problem"></p>
+                        <div class="band">
+                          <div class="stack">
+                            <div class="group wide-4" role="group" aria-label="Connections">
+                              <span class="name">Connections</span>
+                              <div class="tiles cols-4">
+                                <!-- Each device drop-down has the whole row, because an audio
+                                     interface or a MIDI keyboard can have a long name. -->
+                                <div class="tile w4 pairrows spills">
+                                  <div class="halfrow">
+                                    <span class="sidecap">In</span>
+                                    <span
+                                      class="chooser wide"
+                                      id="keyboard"
+                                      data-name="MIDI input"
+                                    ></span>
+                                  </div>
+                                  <div class="halfrow">
+                                    <span class="sidecap">Out</span>
+                                    <span
+                                      class="chooser wide"
+                                      id="output"
+                                      data-name="Audio output"
+                                    ></span>
+                                  </div>
+                                </div>
+                                <div class="tile w4 capped buttons family-speed">
+                                  <span class="cap">Oversampling</span>
+                                  <div class="bgroup square" id="quality"></div>
+                                </div>
+                                <!-- Polyphony is a dial: its thirteen settings are more than a row
+                                     of half-tile buttons holds. -->
+                                <div class="tile w4 spread">
+                                  <div class="tiles-into" id="polyphony"></div>
+                                  <div class="tiles-into" id="concert-tuning"></div>
+                                </div>
+                                <!-- The computer keyboard as a controller, for trying a patch with
+                                     no MIDI controller to hand: the switch, and which keys do
+                                     what. -->
+                                <div class="tile w4 spread">
+                                  <div class="cell">
+                                    <button
+                                      type="button"
+                                      class="toggle btn"
+                                      id="computer-keys"
+                                      aria-pressed="false"
+                                      title="Play notes from the computer keyboard: A to ' are the white keys from C, W E T Y U O P the black keys. Z and X shift the octave, C and V the velocity."
+                                    >
+                                      Computer keys
+                                    </button>
+                                  </div>
+                                  <div class="cell w3">
+                                    <p class="aside" id="computer-keys-help"></p>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="stack">
+                            <div class="group wide-4" role="group" aria-label="User interface">
+                              <span class="name">User interface</span>
+                              <div class="tiles cols-4">
+                                <div class="tile w4 capped buttons family-shape">
+                                  <span class="cap">Window size</span>
+                                  <div class="bgroup square" id="window-size"></div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- The group starts with its own switch; a heading in the same words
+                                 would say it twice. -->
+                            <div class="group wide-4" role="group" aria-label="Note cutoff">
+                              <span class="name">Note cutoff</span>
+                              <div class="tiles cols-4">
+                                <div class="tile always">
+                                  <button
+                                    type="button"
+                                    class="toggle btn"
+                                    id="cutoff-on"
+                                    aria-pressed="false"
+                                    title="Stop a released note once it has fallen the Threshold below its own peak."
+                                  >
+                                    Note cutoff
+                                  </button>
+                                </div>
+                                <div class="tiles-into" id="cutoff-dials"></div>
+                                <div
+                                  class="tile w4 capped buttons family-loud"
+                                  id="cutoff-curve-tile"
+                                >
+                                  <span class="cap">Release curve</span>
+                                  <div class="bgroup icons" id="cutoff-curve"></div>
+                                </div>
+                                <div class="tile w4 spread">
+                                  <div class="cell">
+                                    <button
+                                      type="button"
+                                      class="toggle btn"
+                                      id="cutoff-mask"
+                                      aria-pressed="false"
+                                      title="Also stop a released note that has fallen the Masking level below the instrument's whole output."
+                                    >
+                                      Masking
+                                    </button>
+                                  </div>
+                                  <div class="tiles-into" id="cutoff-masking-dial"></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- The mod wheel's three destinations, each independent, and its depth beside
+                     them: the whole of what the mod wheel does in one row. -->
+                <div class="tile w2 capped buttons family-push">
+                  <span class="cap">Mod wheel</span>
+                  <div class="bgroup icons" id="mod-destinations"></div>
+                  <span class="choice-name" data-names="mod-destinations" data-nothing="off"></span>
+                </div>
+                <div class="tiles-into" id="mod-depth-dial"></div>
+                <!-- Five portamento modes as pictures, since their names do not fit a half-tile
+                     button, and the time beside them. Glide time steps through the instrument's
+                     list of times, so a time from a damaged file becomes one of them rather than
+                     any number at all. -->
+                <div class="tile w4 spread">
+                  <div class="cell w3 capped buttons family-speed">
+                    <span class="cap">Glide</span>
+                    <div class="bgroup icons" id="glide"></div>
+                    <span class="choice-name" data-names="glide"></span>
+                  </div>
+                  <div class="tiles-into" id="glide-time"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Everything a saved patch carries, and nothing else:
+             `the_patch_panel_holds_what_a_patch_saves` checks it. Three columns of two groups, so
+             that each group is only as tall as it needs. Every group is a whole number of tile rows
+             and each column must come to the same number, six, for the screen to fit the window's
+             fixed height; that is why the groups are paired as they are. -->
+        <section class="panel" id="patch-panel">
+          <h2>Patch</h2>
+          <div class="band">
+            <div class="stack">
+              <div class="group wide-4" role="group" aria-label="Algorithm">
+                <span class="name">Algorithm</span>
+                <div class="tiles cols-4">
+                  <!-- implements: CAP.UI.LIBRARY.PATCHES
+                       uses: CAP.UI.BUTTON.PRESS
+                       implements: CAP.UI.ALGORITHM.OPERATORS
+                       New, Save, Rename and Delete act on the patch; Add, Clone, Reset and Remove
+                       on the operators. The column is a tile wide and three deep: eight buttons in
+                       the drawing's two-tile height would be too short for a line of lettering. -->
+                  <div class="tile h3 actions" id="actions-tile">
+                    <div class="toolcol">
+                      <button
+                        type="button"
+                        class="btn family-loud"
+                        id="new-patch"
+                        data-name="New"
+                        title="New"
+                      >
+                        New
+                      </button>
+                      <button
+                        type="button"
+                        class="btn family-speed"
+                        id="save"
+                        data-name="Save"
+                        title="Save"
+                      >
+                        Save
+                      </button>
+                      <button
+                        type="button"
+                        class="btn family-speed"
+                        id="rename-patch"
+                        data-name="Rename"
+                        title="Rename"
+                      >
+                        Rename
+                      </button>
+                      <button
+                        type="button"
+                        class="btn family-stop"
+                        id="delete-patch"
+                        data-name="Delete"
+                        title="Delete"
+                      >
+                        Delete
+                      </button>
+                      <button type="button" class="btn" id="op-add" data-name="Add" title="Add">
+                        Add op
+                      </button>
+                      <button
+                        type="button"
+                        class="btn"
+                        id="op-clone"
+                        data-name="Clone"
+                        title="Clone"
+                      >
+                        Clone op
+                      </button>
+                      <button
+                        type="button"
+                        class="btn"
+                        id="op-reset"
+                        data-name="Reset"
+                        title="Reset"
+                      >
+                        Reset op
+                      </button>
+                      <button
+                        type="button"
+                        class="btn"
+                        id="op-remove"
+                        data-name="Remove"
+                        title="Remove"
+                      >
+                        Remove op
+                      </button>
+                    </div>
+                  </div>
+                  <!-- The routing drawing, three tiles by two: the room a six-deep chain needs. -->
+                  <div class="tile w3 h2 wiring" id="wiring-tile">
+                    <div class="wiring-box">
+                      <div id="algorithm-drawing"></div>
+                    </div>
+                  </div>
+                  <!-- Presets applies one of the DX7's algorithms rather than holding one, so
+                       its button always reads the same. -->
+                  <div class="tile w2 spread">
+                    <div class="cell spills">
+                      <span
+                        class="chooser"
+                        id="classic-picker"
+                        data-name="Algorithm"
+                        title="Set the connections and carriers of one of the DX7's 32 algorithms. Waveforms, envelopes, frequencies and levels are kept; feedback moves to the operator the algorithm names."
+                      ></span>
+                    </div>
+                    <!-- Oscillator key sync does for the operators what the LFO's Key sync does
+                         for the LFO, so both are in the speed family. -->
+                    <div class="cell family-speed">
+                      <button
+                        type="button"
+                        class="toggle btn"
+                        id="osc-key-sync"
+                        aria-pressed="false"
+                        title="Restart every operator's phase at each note (oscillator key sync)."
+                      >
+                        Retrigger
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- The pitch envelope, and Transpose in the tile its three-tile graph leaves
+                   spare. -->
+              <div class="group wide-4" role="group" aria-label="Pitch envelope">
+                <span class="name">Pitch envelope</span>
+                <div class="tiles cols-4">
+                  <!-- All Ops sits in the graph's corner, inside the graph's own tile, because
+                       every tile of the group is full. On, the operators share one pitch envelope;
+                       off, each has its own. -->
+                  <div class="graph-3 with-all-ops">
+                    <div class="drawing pitch-envelope" id="pitch-envelope-drawing"></div>
+                    <button
+                      type="button"
+                      class="toggle btn all-ops family-push"
+                      id="pitch-all-ops"
+                      aria-pressed="true"
+                      title="One pitch envelope for all operators. Off: each has its own. Turning it on copies the selected operator's to all."
+                    >
+                      All Ops
+                    </button>
+                  </div>
+                  <div class="tiles-into" id="shift-dial"></div>
+                  <div class="tiles-into" id="pitch-envelope-rates"></div>
+                  <div class="tiles-into" id="pitch-envelope-levels"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <!-- One operator's waveform, its pitch, and its amounts. -->
+              <div class="group wide-4" role="group" aria-label="Waveform">
+                <span class="name">Waveform</span>
+                <div class="tiles cols-4">
+                  <div class="graph-3"><div class="drawing" id="waveform-drawing"></div></div>
+                  <!-- Detune sits beside the drawing: under the pitch dial it would not fit the
+                       cell. -->
+                  <div class="tiles-into" id="detune-dial"></div>
+                </div>
+                <div class="tiles cols-4"><div class="tiles-into" id="waveform-sliders"></div></div>
+              </div>
+
+              <!-- The LFO, one for the whole patch. -->
+              <div class="group wide-4" role="group" aria-label="LFO">
+                <span class="name">LFO</span>
+                <div class="tiles cols-4">
+                  <div class="tiles-into" id="lfo-dials"></div>
+                  <div class="tile family-speed">
+                    <button
+                      type="button"
+                      class="toggle btn"
+                      id="lfo-sync"
+                      aria-pressed="false"
+                      title="Restart the LFO at the first note of a phrase."
+                    >
+                      Key sync
+                    </button>
+                  </div>
+                  <!-- No caption: it would take the height that makes these buttons half a tile
+                       square. Each button's hover text names its waveform. -->
+                  <div class="tile w2 buttons snug family-shape">
+                    <div class="bgroup two icons" id="lfo-shapes"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <!-- One operator's envelope. -->
+              <div class="group wide-4" role="group" aria-label="Envelope">
+                <span class="name">Envelope</span>
+                <div class="tiles cols-4">
+                  <div class="graph-3 with-all-ops">
+                    <div class="drawing" id="envelope-drawing"></div>
+                    <button
+                      type="button"
+                      class="toggle btn all-ops family-loud"
+                      id="envelope-all-ops"
+                      aria-pressed="false"
+                      title="Edit all operators' envelopes together. Turning it on copies the selected operator's to all."
+                    >
+                      All Ops
+                    </button>
+                  </div>
+                  <!-- Rate scaling governs the four rates and none of the levels, so it sits
+                       beside them. -->
+                  <div class="tiles-into" id="rate-scaling-dial"></div>
+                </div>
+                <div class="tiles cols-4"><div class="tiles-into" id="envelope-sliders"></div></div>
+              </div>
+
+              <!-- One operator's keyboard level scaling, and its velocity sensitivity: one sets
+                   how its level follows where on the keyboard it is played, the other how hard. -->
+              <div class="group wide-4" role="group" aria-label="Keyboard scaling">
+                <span class="name">Keyboard scaling</span>
+                <div class="tiles cols-4">
+                  <div class="graph-3 with-all-ops">
+                    <div class="drawing keyboard" id="keyboard-drawing"></div>
+                    <button
+                      type="button"
+                      class="toggle btn all-ops family-loud"
+                      id="keyboard-all-ops"
+                      aria-pressed="false"
+                      title="Edit all operators' keyboard scaling and Vel sens together. Turning it on copies the selected operator's to all."
+                    >
+                      All Ops
+                    </button>
+                  </div>
+                  <div class="tiles-into" id="keyboard-dials"></div>
+                  <!-- The eight curves, the four below the break point over the four above it,
+                       each drawn on the side it governs. -->
+                  <div class="tile w2 buttons snug family-loud">
+                    <div class="bgroup two icons">
+                      <span class="row" id="keyboard-shapes-below"></span>
+                      <span class="row" id="keyboard-shapes-above"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tiles cols-4">
+                  <div class="tile w4 spread">
+                    <div class="tiles-into" id="vel-sens-dial"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- The two patch lists and the split between them. With the split at either end, one list is
+           greyed out. Each list shows one bank, with a search box under its bank selector. The
+           Banks button sits beside the upper bank selector, in a whole tile as every button is. -->
+      <div class="column side">
+        <section class="panel" id="patches">
+          <h2>Patches</h2>
+          <div class="group side-group" id="upper-group" role="group" aria-label="Upper">
+            <span class="name">Upper</span
+            ><span class="picked" id="upper-name" role="button" tabindex="0"></span>
+            <div class="tile w4 pairrows spills bank-tile">
+              <div class="halfrow">
+                <span
+                  class="chooser wide bank-chooser"
+                  id="upper-bank"
+                  data-name="Upper bank"
+                ></span
+                ><button
+                  type="button"
+                  class="btn"
+                  id="banks-open"
+                  data-name="Banks"
+                  title="Bank manager"
+                >
+                  Banks
+                </button>
+              </div>
+              <div class="halfrow">
+                <input
+                  type="text"
+                  class="search"
+                  id="upper-search"
+                  data-name="Upper search"
+                  placeholder="Search"
+                  spellcheck="false"
+                  aria-label="Search the upper bank"
+                  title="Filter this bank by name"
+                />
+              </div>
+            </div>
+            <div class="patch-rows" id="upper-list"></div>
+          </div>
+          <!-- The split point. At the far left every key plays the upper patch; at the far right
+               there is no split and only the lower patch plays. -->
+          <div class="group side-group" id="split-group" role="group" aria-label="Split">
+            <span class="name">Split</span><span class="picked" id="split-name"></span>
+            <div class="split-row">
+              <input
+                type="range"
+                id="split-point"
+                min="0"
+                step="1"
+                data-name="Split"
+                aria-label="Split point"
+                title="Split point. Keys below it play the lower patch. Far left: upper only. Far right: lower only."
+              />
+            </div>
+          </div>
+          <div class="group side-group" id="lower-group" role="group" aria-label="Lower">
+            <span class="name">Lower</span
+            ><span class="picked" id="lower-name" role="button" tabindex="0"></span>
+            <div class="tile w4 pairrows spills bank-tile">
+              <div class="halfrow">
+                <span
+                  class="chooser wide bank-chooser"
+                  id="lower-bank"
+                  data-name="Lower bank"
+                ></span>
+              </div>
+              <div class="halfrow">
+                <input
+                  type="text"
+                  class="search"
+                  id="lower-search"
+                  data-name="Lower search"
+                  placeholder="Search"
+                  spellcheck="false"
+                  aria-label="Search the lower bank"
+                  title="Filter this bank by name"
+                />
+              </div>
+            </div>
+            <div class="patch-rows" id="saved"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- The save box, for Save and Rename. The bank is chosen here, opening on the bank the patch
+         came from; HOME is read-only and not offered. Renaming offers no bank. -->
+    <dialog class="dialog" id="naming" aria-labelledby="naming-title">
+      <div class="box">
+        <p><label for="naming-what" id="naming-title">Patch name</label></p>
+        <input type="text" id="naming-what" placeholder="Name" />
+        <p class="problem-line" id="naming-problem"></p>
+        <p class="aside" id="naming-home" hidden>HOME is read-only. Save to:</p>
+        <div class="halfrow" id="naming-bank">
+          <span class="sidecap">Bank</span>
+          <span class="chooser wide" id="naming-into" data-name="Save into"></span>
+        </div>
+        <div class="buttons">
+          <button type="button" id="naming-no">Cancel</button>
+          <button type="button" id="naming-yes">Save</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- The question put before anything is discarded, deleted or replaced. -->
+    <dialog class="dialog" id="asking" aria-labelledby="asking-what">
+      <div class="box">
+        <p id="asking-what"></p>
+        <div class="buttons">
+          <button type="button" id="asking-no">Cancel</button>
+          <button type="button" id="asking-yes">Discard</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- The bank manager: two bank columns side by side, each with its bank selector, its list and
+         the actions on that bank, and between them the four actions from one to the other. The
+         columns are cloned from the template below. -->
+    <dialog class="dialog" id="bank-manager" aria-labelledby="bank-manager-title">
+      <div class="box">
+        <h2 id="bank-manager-title">Banks</h2>
+        <div class="manager-row">
+          <div id="left-slot"></div>
+          <div class="manager-actions">
+            <button type="button" class="btn" id="copy-right" data-name="Copy right">
+              Copy &rarr;
+            </button>
+            <button type="button" class="btn" id="move-right" data-name="Move right">
+              Move &rarr;
+            </button>
+            <button type="button" class="btn" id="copy-left" data-name="Copy left">
+              &larr; Copy
+            </button>
+            <button type="button" class="btn" id="move-left" data-name="Move left">
+              &larr; Move
+            </button>
+          </div>
+          <div id="right-slot"></div>
+        </div>
+        <div class="manager-foot">
+          <p id="bank-report"></p>
+          <button type="button" class="btn" id="import-open" data-name="Import">Import</button>
+          <button type="button" class="btn" id="banks-close" data-name="Close banks">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <template id="bank-column">
+      <div class="bank-column">
+        <div class="halfrow"><span class="chooser wide" data-role="bank"></span></div>
+        <div class="manager-list" tabindex="0" data-role="patches"></div>
+        <!-- Each button's data-name gains its column's side, as in "New bank right", when the
+             column is built. -->
+        <div class="manager-buttons">
+          <button type="button" class="btn" data-act="new" data-name="New bank">New bank</button>
+          <button type="button" class="btn" data-act="rename" data-name="Rename">Rename</button>
+          <button type="button" class="btn" data-act="delete" data-name="Delete bank">
+            Delete bank
+          </button>
+          <button type="button" class="btn" data-act="remove" data-name="Delete patches">
+            Delete patches
+          </button>
+        </div>
+      </div>
+    </template>
+
+    <!-- The name for a new or renamed bank. -->
+    <dialog class="dialog" id="bank-naming" aria-labelledby="bank-naming-what">
+      <div class="box">
+        <p id="bank-naming-what">New bank name</p>
+        <input
+          type="text"
+          id="bank-naming-name"
+          placeholder="Name"
+          aria-labelledby="bank-naming-what"
+        />
+        <div class="buttons">
+          <button type="button" id="bank-naming-no">Cancel</button>
+          <button type="button" id="bank-naming-yes">Create</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Importing DX7 banks: a file or a folder from the system's file dialogue, then where the
+         patches go, an existing bank or a new one named after what was chosen. HOME is not
+         offered. -->
+    <dialog class="dialog" id="importing" aria-labelledby="importing-title">
+      <div class="box">
+        <p id="importing-title">Import DX7 banks</p>
+        <div class="buttons start">
+          <button type="button" id="import-file" data-name="Choose a bank file">
+            File&hellip;
+          </button>
+          <button type="button" id="import-folder" data-name="Choose a folder">
+            Folder&hellip;
+          </button>
+        </div>
+        <p class="aside" id="import-source">No file or folder chosen.</p>
+        <div class="halfrow">
+          <span class="sidecap">Bank</span>
+          <span class="chooser wide" id="import-into" data-name="Import into"></span>
+        </div>
+        <input
+          type="text"
+          id="import-new-name"
+          placeholder="New bank name"
+          aria-label="New bank name"
+        />
+        <div class="buttons">
+          <button type="button" id="import-no">Cancel</button>
+          <button type="button" id="import-yes">Import</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- The status bar holds three readings, In, Out and Sample rate, and nothing else: no
+         messages, confirmations, reports or errors. A problem is shown where the action was taken.
+         `the_status_bar_holds_three_readings` fails if anything else is put here. -->
+    <footer>
+      <span id="connections">
+        <span class="what">In:</span><span class="value" id="in-reads">&mdash;</span>
+        <span class="what">Out:</span><span class="value" id="out-reads">&mdash;</span>
+        <span class="what">Sample rate:</span><span class="value" id="rate">&mdash;</span>
+      </span>
+    </footer>
+  </body>
+</html>

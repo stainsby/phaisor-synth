@@ -1,0 +1,128 @@
+# A phaisor-synth patch: a whole instrument setting.
+# Readable and repairable by hand. Numbers carry enough digits to come back
+# exactly as they went in.
+contents: 1
+
+# What this sound is called, exactly as it was named.
+name: "Pipe Organ"
+
+# Where the four waveform dials were left, for each operator in turn. The
+# sound comes from the controls below; these are what the screen shows.
+handles:
+  - [5.20000000000000018e-1, 2.77777777777777790e-1, 2.08333333333333343e-1, 2.55555555555555536e-1]
+  - [5.20000000000000018e-1, 5.00000000000000000e-1, 2.08333333333333343e-1, 2.55555555555555536e-1]
+  - [4.00000000000000022e-1, 2.77777777777777790e-1, 2.08333333333333343e-1, 2.55555555555555536e-1]
+  - [5.30000000000000027e-1, 2.38888888888888901e-1, 2.08333333333333343e-1, 2.55555555555555536e-1]
+  - [7.19999999999999973e-1, 2.44444444444444436e-1, 2.08333333333333343e-1, 4.05555555555555558e-1]
+  - [3.80000000000000004e-1, 2.44444444444444436e-1, 5.00000000000000000e-1, 6.11111111111111160e-1]
+
+# How far the whole sound sits from the note played, in whole semitones. Nought
+# means a note sounds at the pitch of the key struck; -12 is an octave down.
+transpose: 0
+
+# Which operators modulate which, as pairs, counting from one.
+modulates:
+  []
+
+# Which operators are carriers.
+carriers: [1, 2, 3, 4, 5, 6]
+
+# The LFO, one for the whole sound, applying pitch modulation and amplitude
+# modulation. Rate, delay and the two depths are settings from 0 to 99; the pitch
+# modulation sensitivity runs 0 to 7.
+lfo:
+  rate: 0
+  delay: 0
+  pitch modulation depth: 0
+  amplitude modulation depth: 0
+  pitch modulation sensitivity: 7
+  waveform: triangle
+  key sync: false
+
+# Every operator that is part of this sound, each saying which one it is.
+# Operators not listed are not part of it.
+operators:
+  - number: 1
+    interior: 2.58759655071791772e-1
+    shape: [4.27512741731519708e-1, 2.34747669862063940e-1, 1.14609014149180205e-1]
+    ratio: 5.00000000000000000e-1
+    detune: 7
+    start: 0.00000000000000000e0
+    modulation index: 1.18920000000000003e0
+    feedback: 0.00000000000000000e0
+    level: 5.62341325190349073e-1
+    levels: [1.00000000000000000e0, 7.07106781186999989e-1, 7.07106781186999989e-1, 3.18687067391000027e-5]
+    rates: [83, 38, 98, 70]
+    rate scaling: 0
+    velocity sensitivity: 0
+    amplitude modulation sensitivity: 3
+  - number: 2
+    interior: 2.59573380070492410e-1
+    shape: [9.39989061701312356e-1, 1.13678300412102515e-1, 1.24694714153406105e-1]
+    ratio: 1.00000000000000000e0
+    detune: 5
+    start: 0.00000000000000000e0
+    modulation index: 1.18920000000000003e0
+    feedback: 0.00000000000000000e0
+    level: 1.83400808640934243e0
+    levels: [1.00000000000000000e0, 7.07106781186999989e-1, 7.07106781186999989e-1, 3.18687067391000027e-5]
+    rates: [83, 38, 98, 70]
+    rate scaling: 0
+    velocity sensitivity: 0
+    amplitude modulation sensitivity: 3
+  - number: 3
+    interior: 2.05052643138083829e-1
+    shape: [5.24529970087582065e-1, 2.31213267912489612e-1, 1.28846339168994128e-1]
+    ratio: 2.50000000000000000e-1
+    detune: -4
+    start: 0.00000000000000000e0
+    modulation index: 1.18920000000000003e0
+    feedback: 0.00000000000000000e0
+    level: 1.17489755493952952e0
+    levels: [1.00000000000000000e0, 7.07106781186999989e-1, 7.07106781186999989e-1, 3.18687067391000027e-5]
+    rates: [83, 38, 98, 70]
+    rate scaling: 0
+    velocity sensitivity: 0
+    amplitude modulation sensitivity: 3
+  - number: 4
+    interior: 2.63203458729101003e-1
+    shape: [3.07800773878313172e-1, 2.40787744686366628e-1, 1.09510970776163619e-1]
+    ratio: 2.00000000000000000e0
+    detune: 1
+    start: 0.00000000000000000e0
+    modulation index: 1.18920000000000003e0
+    feedback: 0.00000000000000000e0
+    level: 4.78630092322638312e-1
+    levels: [1.00000000000000000e0, 7.07106781186999989e-1, 7.07106781186999989e-1, 3.18687067391000027e-5]
+    rates: [83, 38, 98, 70]
+    rate scaling: 0
+    velocity sensitivity: 0
+    amplitude modulation sensitivity: 3
+  - number: 5
+    interior: 3.54295647127393698e-1
+    shape: [1.61516058599910028e-1, 2.26816939087645580e-1, 1.85427381434517313e-1]
+    ratio: 4.00000000000000000e0
+    detune: 1
+    start: 0.00000000000000000e0
+    modulation index: 1.18920000000000003e0
+    feedback: 0.00000000000000000e0
+    level: 3.67282300498084691e-1
+    levels: [1.00000000000000000e0, 7.07106781186999989e-1, 7.07106781186999989e-1, 3.18687067391000027e-5]
+    rates: [83, 38, 98, 70]
+    rate scaling: 0
+    velocity sensitivity: 0
+    amplitude modulation sensitivity: 3
+  - number: 6
+    interior: 2.11625311046941156e-1
+    shape: [7.29640359464695520e-2, 3.84681940534017663e-1, 5.10962378916461013e-1]
+    ratio: 2.94887500000000025e-1
+    detune: 4
+    start: 0.00000000000000000e0
+    modulation index: 1.18920000000000003e0
+    feedback: 0.00000000000000000e0
+    level: 7.24435960074990115e-1
+    levels: [1.00000000000000000e0, 7.07106781186999989e-1, 7.07106781186999989e-1, 3.18687067391000027e-5]
+    rates: [83, 38, 98, 70]
+    rate scaling: 0
+    velocity sensitivity: 2
+    amplitude modulation sensitivity: 3

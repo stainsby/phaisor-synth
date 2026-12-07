@@ -1,0 +1,7 @@
+/target
+# Tauri's build output for the interface, generated from crates/ui/ui and tauri.conf.json.
+/crates/ui/gen/
+# The page's checking tools, installed from crates/ui/package-lock.json by `npm ci`.
+/crates/ui/node_modules/
+# The finished program and its package, built by packaging/build-dist.sh.
+/dist/

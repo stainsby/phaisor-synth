@@ -1,0 +1,79 @@
+/*
+  The page itself: its typeface, its box model, the keyboard focus ring, and the marks for a problem
+  and for a part of the screen that failed to draw.
+*/
+
+/* The typeface is bundled rather than taken from the machine, because `system-ui` is a different
+   face on every desktop and a fixed layout cannot allow that. `display: block` rather than `swap`,
+   so that the screen is never captured or measured mid-swap in a face it is not laid out for. */
+@font-face {
+  font-family: Geist;
+  src: url("../fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Geist, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--ground);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  font-size: calc(13px * var(--s));
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The keyboard focus ring, in the lettering's near-white rather than amber, so that it shows against
+   every family's colour and a dark button alike: an amber ring around the red transport reads as one
+   orange button. It is the one colour on the screen that means "keyboard focus is here". Shown for
+   the keyboard only, so a click leaves no ring; a text box shows it however it was focused. */
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible,
+[role="listbox"]:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: 1px;
+}
+/* Inside its list, where a ring outside the row would be cut off by the list's edge. */
+[role="option"]:focus-visible {
+  outline: 2px solid var(--bright);
+  outline-offset: -2px;
+}
+
+/* A problem is shown where the action was taken: in a list's heading, the setup menu, the naming
+   box or the bank manager. */
+.problem-line {
+  margin: 0;
+  color: var(--warn);
+  font-size: calc(11px * var(--s));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.problem-line:empty {
+  display: none;
+}
+
+/* A control that currently changes nothing: a dial's name, rings and readings, or a modulation
+   destination the patch cannot answer. Greyed as an idle group is, but still within reach, since its
+   hover text says why it changes nothing. */
+.dimmed {
+  opacity: 0.4;
+}
+
+/* A part of the screen that failed to draw. An outline takes no room, so marking a part cannot
+   move anything else. */
+.failed {
+  outline: 2px solid var(--amber);
+  outline-offset: -2px;
+}

@@ -1,0 +1,85 @@
+/*
+  The grid, the colours and the families of control the whole screen is drawn with.
+
+  The ground is Pantone 19-3947 TPG Orient Blue, #555283, measured from Pantone's own chip.
+*/
+
+:root {
+  /* The grid, and the one factor that sizes it.
+
+       --s  the scaling factor: 1 unless the command line says otherwise, set on this element by
+            the page before it draws anything. It multiplies everything below, so lettering, tiles
+            and padding grow together.
+       --T  the tile. A 1x1 control occupies exactly this, its padding included, so a run of n
+            tiles is exactly n times --T, with no gutter.
+       --p  the padding inside a tile, so neighbouring contents sit 2 x --p apart.
+
+     Padding scales with the factor and a border does not. Added together as one scaled number, a
+     panel comes out short of its own tiles at every factor but 1 and its last column wraps, so the
+     two are kept apart everywhere, here and in the window's own size (`crates/ui/src/scaling.rs`). */
+  --s: 1;
+  --T: calc(96px * var(--s));
+  --p: calc(6px * var(--s));
+
+  --ground: #555283;
+  --panel: #43406a;
+  --bar: #4b4877;
+  --line: #7370a8;
+  --ink: #ddd9f2;
+  --bright: #f2f0fb;
+  --quiet: #a9a4cd;
+  --amber: #ffd479;
+  --field: #37345c;
+  --deep: #2b2947;
+  --warn: #ffb38a;
+  --op: #6e6aa6;
+  --op-edge: #d8d4f2;
+  /* The selected ring's colour; its halo and highlight are mixed from it. */
+  --chosen: #c74375;
+  --chosen-bright: color-mix(in srgb, var(--chosen) 70%, white);
+  --chosen-halo: color-mix(in srgb, var(--chosen) 34%, transparent);
+  --wire: #b6b2dd;
+  --refused: #d9534f;
+  /* The lettering and pictures on a lit button, dark on the family's colour. */
+  --lit-ink: #1b1930;
+  --disabled-edge: #5f5c92;
+  /* The dark well a dial sits in and a graph is drawn on, the hairline around a graph, and its
+     ticks and zero line. */
+  --well: #232140;
+  --well-edge: #4d4a78;
+  --graph-grid: #35325a;
+  /* A ring's unfilled track, the fine ring's darker one, and an ordinary graduation. */
+  --track: #3a3760;
+  --fine-track: #322f52;
+  --mark: #6f6ca6;
+  /* What covers the window behind a dialogue. */
+  --dimmer: rgba(10, 10, 24, 0.62);
+
+  /* A colour per family of control: controls that do similar jobs share a hue, so that the panel
+     can be read at a glance without its labels. */
+  --shape: #f9633b; /* the four waveform controls */
+  --loud: #2e9f90; /* anything to do with level */
+  --speed: #00aeef; /* anything to do with rate or time */
+  --push: #ff6fb5; /* anything to do with pitch, modulation or feedback */
+  /* Not a family: the colour that means "this stops or closes something". The transport wears it
+     while the instrument is playing, and the cog and Presets while what they open is showing. */
+  --stop: #fa003f;
+}
+
+/* A control's family, set on its cell by one class and read through `--family` by every ring,
+   reading and lit button inside it. Where nothing sets it, they fall back to amber. */
+.family-shape {
+  --family: var(--shape);
+}
+.family-loud {
+  --family: var(--loud);
+}
+.family-speed {
+  --family: var(--speed);
+}
+.family-push {
+  --family: var(--push);
+}
+.family-stop {
+  --family: var(--stop);
+}

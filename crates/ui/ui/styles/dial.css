@@ -1,0 +1,280 @@
+/*
+  The dial: its rings, its marks, its readings, and how it stands on the grid.
+
+  implements: CAP.UI.DIAL.DRAW
+  uses: CAP.UI.LAYOUT
+*/
+
+/* A reading is part of its dial rather than a form field: centred under it, unboxed, in the dial's
+   own colour. It is written against `input.reading` itself, not an ancestor, so that the text box
+   rule cannot take it over when the markup around the dials changes. It can still be typed into,
+   since a dial cannot be set to an exact number by hand, and looks like a field once it is. */
+input.reading {
+  font-size: calc(9.5px * var(--s));
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--family, var(--amber));
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: calc(3px * var(--s));
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+input.reading:hover {
+  border-color: var(--line);
+}
+/* Focused, by the keyboard or a click, a reading looks like a field being edited; that is its
+   focus mark, in place of the ring. */
+input.reading:focus {
+  outline: none;
+  border-color: var(--amber);
+  background: var(--deep);
+  color: var(--ink);
+}
+
+.dial-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+/* The pitch control's cell, two tiles by two, stated so that the control is exactly the tiles it
+   occupies: the Ratio and Fixed switch, then the control for that mode, its three rings absent rather
+   than greyed for a fixed-frequency operator. */
+.pitch-cell {
+  width: calc(2 * var(--T));
+  height: calc(2 * var(--T));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--p);
+  gap: calc(1px * var(--s));
+  min-width: 0;
+  overflow: hidden;
+}
+.chips.kinds {
+  padding: 0 0 calc(3px * var(--s));
+  justify-content: center;
+}
+.dial-label {
+  font-size: calc(10.5px * var(--s));
+  color: var(--ink);
+  margin-bottom: calc(2px * var(--s));
+}
+/* `touch-action: none` lets a drag be captured rather than taken as a scroll. */
+.dial {
+  width: calc(58px * var(--s));
+  height: calc(58px * var(--s));
+  touch-action: none;
+  cursor: ns-resize;
+  display: block;
+}
+/* Three rings need more room than two, or they cannot be told apart. */
+.dial.big {
+  width: calc(78px * var(--s));
+  height: calc(78px * var(--s));
+}
+/* The pitch control fills its cell less room for the switch above and the three readings below: at
+   132 pixels they exceed the cell by three pixels and spill at both ends; 124 fits. */
+.pitch-cell .dial.big {
+  width: calc(124px * var(--s));
+  height: calc(124px * var(--s));
+}
+/* Nothing in the pitch control's cell may push it wider than the cell: a reading box takes its own
+   natural width unless told otherwise, and below a factor of 1 would hang over the next panel. */
+.pitch-cell > * {
+  max-width: 100%;
+}
+.pitch-cell input.reading,
+.pitch-cell .reading {
+  font-size: calc(9.5px * var(--s));
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 calc(2px * var(--s));
+}
+/* Ring widths: an outer ring at 8 and a fine ring at 6, and the pitch control's three at 9, 8 and 7,
+   so that the outer ring is plainly the main one. */
+.band-track {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+/* The fine ring is a narrower, darker track with a mark on it, not a second value, so it carries no
+   colour. */
+.dial:not(.big) .band-track.track-1 {
+  stroke: var(--fine-track);
+  stroke-width: 6;
+}
+.dial.big .band-track.track-0,
+.dial.big .band-fill.band-0 {
+  stroke-width: 9;
+}
+.dial.big .band-track.track-1,
+.dial.big .band-fill.band-1 {
+  stroke-width: 8;
+}
+.dial.big .band-track.track-2,
+.dial.big .band-fill.band-2 {
+  stroke-width: 7;
+}
+/* The mark that moves with the fine ring. */
+.mark-fine {
+  stroke: color-mix(in srgb, var(--family, var(--amber)) 70%, white);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+}
+/* Every ring of a dial is its family's colour; which ring is selected is shown by the glow below.
+   Amber is the fallback for a control in no family, of which there is none now. */
+.band-fill {
+  fill: none;
+  stroke: var(--family, var(--amber));
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+/* The knob is the ring's own colour lightened, so that a control reads as one thing rather than a
+   ring and a separate dot. */
+.band-knob {
+  fill: color-mix(in srgb, var(--family, var(--amber)) 32%, white);
+  stroke: var(--deep);
+  stroke-width: 1;
+}
+/* Every dial sits in a disk darker than the panel and the unfilled track, so that its rings read as
+   sitting in a well. The selected dial's disk takes the selection hue mixed a quarter into the
+   panel, dark enough to sit under any family's colour: the disk says which control is selected, the
+   ring markings which ring. */
+.dial-disk {
+  fill: var(--well);
+  opacity: 1;
+}
+.dial-disk.chosen {
+  fill: color-mix(in srgb, var(--chosen) 26%, var(--panel));
+}
+/* The selected ring is lit from behind by a wide translucent stroke, a drawn path rather than a
+   `drop-shadow` filter, which the web view does not draw. It fits in the gap between two rings, and
+   is narrower on the innermost ring so that the pitch dial's three halos do not run together. */
+.band-halo {
+  fill: none;
+  stroke: var(--chosen-halo);
+  stroke-width: 12;
+  opacity: 0;
+}
+.band-halo.inmost {
+  stroke-width: 9;
+}
+.band-halo.chosen {
+  opacity: 1;
+}
+.band-fill.chosen {
+  stroke: var(--chosen);
+}
+.band-knob.chosen {
+  fill: var(--chosen-bright);
+  stroke: var(--chosen);
+  stroke-width: 1.6;
+}
+.band-mark {
+  stroke-width: 1;
+}
+.mark-plain {
+  stroke: var(--mark);
+}
+.mark-strong {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+/* Graduations carry no control's colour. Where a control opens is marked in the brightest neutral,
+   the most prominent mark without a colour that means something else. */
+.mark-home {
+  stroke: var(--bright);
+  stroke-width: 1.8;
+}
+.dial-readings {
+  display: flex;
+  gap: calc(3px * var(--s));
+  justify-content: center;
+  margin-top: calc(2px * var(--s));
+  width: 100%;
+}
+/* The pitch dial carries three readings, so it has the room of two cells. */
+.dial-cell.wide {
+  grid-column: span 2;
+}
+
+/* A dial built by the page becomes a tile when it stands in a run, so that a group sits on the grid
+   without the code that draws dials knowing. One rule for a dial on the grid and one in a spread
+   row; only the height differs: a tile deep on the grid, the row's height in a row. */
+.tiles > .tiles-into > .dial-cell,
+.tile.spread > .tiles-into > .dial-cell {
+  width: var(--T);
+  padding: var(--p);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1px * var(--s));
+  min-width: 0;
+  overflow: hidden;
+}
+.tiles > .tiles-into > .dial-cell {
+  height: var(--T);
+}
+.tile.spread > .tiles-into > .dial-cell {
+  height: 100%;
+}
+.tiles > .tiles-into > .dial-cell > .dial-label,
+.tile.spread > .tiles-into > .dial-cell > .dial-label {
+  font-size: calc(9.5px * var(--s));
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+/* 58 pixels, a figure of its own rather than one worked out from the tile, which would come to
+   60. */
+.tiles > .tiles-into > .dial-cell > .dial,
+.tile.spread > .tiles-into > .dial-cell > .dial {
+  width: calc(58px * var(--s));
+  height: calc(58px * var(--s));
+}
+.tiles > .tiles-into > .dial-cell input.reading,
+.tiles > .tiles-into > .dial-cell .reading,
+.tile.spread > .tiles-into > .dial-cell input.reading,
+.tile.spread > .tiles-into > .dial-cell .reading {
+  font-size: calc(9.5px * var(--s));
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 calc(2px * var(--s));
+}
+/* A dial with three rings takes two tiles by two, for its two extra readings. The page marks such a
+   cell `wide`, so nothing in the code that draws dials has to know about tiles. */
+.tiles > .tiles-into > .dial-cell.wide {
+  width: calc(2 * var(--T));
+  height: calc(2 * var(--T));
+  grid-column: span 2;
+  grid-row: span 2;
+}
+/* Volume, the one two-ring dial drawn large, at a stated 118 pixels. */
+.tiles > .tiles-into > .dial-cell > .dial.master {
+  width: calc(118px * var(--s));
+  height: calc(118px * var(--s));
+}
+.tiles > .tiles-into > .dial-cell > .dial.big {
+  width: calc(2 * var(--T) - 2 * var(--p) - 44px * var(--s));
+  height: calc(2 * var(--T) - 2 * var(--p) - 44px * var(--s));
+}
+/* Nothing inside a tile may push it wider than a tile. */
+.tiles > .tiles-into > .dial-cell > *,
+.tile.spread > .tiles-into > .dial-cell > * {
+  max-width: 100%;
+}

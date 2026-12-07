@@ -1,0 +1,22 @@
+{
+  "private": true,
+  "description": "Development tools that check the interface's page; nothing here is shipped.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "scripts": {
+    "check": "prettier --check ui types eslint.config.js eslint-rules && eslint ui types eslint.config.js eslint-rules && tsc -p tsconfig.json && tsc -p eslint-rules && node --test eslint-rules/tests/*.test.js",
+    "format": "prettier --write ui types eslint.config.js eslint-rules"
+  },
+  "prettier": {
+    "printWidth": 100
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

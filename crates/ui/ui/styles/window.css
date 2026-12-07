@@ -1,0 +1,102 @@
+/*
+  The window's own frame: the title bar across the top, drawn by this page in the theme, and the
+  status bar across the bottom.
+*/
+
+/* 22 pixels high: with the status bar, what leaves the Patch panel room for six rows of tiles in a
+   window fixed at 980 pixels high. */
+#titlebar {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--s));
+  padding: calc(1px * var(--s)) calc(6px * var(--s)) calc(1px * var(--s)) calc(12px * var(--s));
+  background: var(--deep);
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+/* The window's name, the page's top heading, without a heading's own margin and weight. */
+#titlebar .name {
+  margin: 0;
+  font-size: calc(11.5px * var(--s));
+  font-weight: 600;
+  color: var(--bright);
+  letter-spacing: calc(0.4px * var(--s));
+}
+#titlebar .grab {
+  flex: 1;
+  height: calc(19px * var(--s));
+  cursor: move;
+}
+#titlebar button {
+  width: calc(30px * var(--s));
+  height: calc(19px * var(--s));
+  padding: 0;
+  font-size: calc(12px * var(--s));
+  line-height: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--quiet);
+}
+#titlebar button:hover {
+  color: var(--bright);
+  border-color: var(--line);
+}
+#titlebar button.close:hover {
+  color: var(--deep);
+  background: var(--warn);
+  border-color: var(--warn);
+}
+
+/* The status bar: In, Out and Sample rate, and nothing else. Its padding is 4 pixels, not 5: the
+   minimum height counts the bar's border and padding, so at 5 a bar with words in it grows a pixel
+   past an empty one, and that pixel comes off every panel in the right-hand column. The fixed line
+   height and the centring keep the readings from shifting the bar. */
+footer {
+  padding: calc(4px * var(--s)) calc(14px * var(--s));
+  border-top: 1px solid var(--line);
+  background: var(--bar);
+  min-height: calc(24px * var(--s));
+  font-size: calc(12px * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(14px * var(--s));
+  line-height: calc(14px * var(--s));
+}
+/* The bar is one row of a window that cannot grow, so each reading holds its width and never
+   wraps: the two device names shorten themselves, and the sample rate never does, since a rate cut
+   to "4..." says nothing. */
+footer #connections {
+  display: flex;
+  align-items: baseline;
+  gap: calc(5px * var(--s));
+  min-width: 0;
+  white-space: nowrap;
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+footer #out-reads,
+footer #in-reads {
+  flex: 0 1 auto;
+  min-width: calc(30px * var(--s));
+  max-width: calc(150px * var(--s));
+}
+footer #rate {
+  flex: 0 0 auto;
+  max-width: none;
+}
+footer .what {
+  color: var(--quiet);
+  opacity: 0.75;
+  margin-left: calc(12px * var(--s));
+}
+footer #connections .what:first-child {
+  margin-left: 0;
+}
+footer .value {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  max-width: calc(220px * var(--s));
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

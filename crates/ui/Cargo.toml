@@ -1,0 +1,43 @@
+[package]
+name = "phaisor-ui"
+description = "A six-operator FM synthesiser for Linux that imports and plays DX7 patches: the program and its Tauri interface."
+keywords = ["synthesizer", "fm", "dx7", "midi", "tauri"]
+categories = ["multimedia::audio", "gui"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+phaisor-engine.workspace = true
+phaisor-io.workspace = true
+phaisor-patch.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+# The system's file dialogue, for choosing a DX7 bank to import (`CAP.UI.LIBRARY.BANKS`): Tauri's
+# own dialog plugin. Opened from the Rust side only; the page is given no dialog permission.
+tauri-plugin-dialog.workspace = true
+# The settings file is YAML, read by the YAML reader the patch files are read by.
+yaml-rust2.workspace = true
+
+[dev-dependencies]
+# Test-only. The oscillator has to be heard rather than read back, and `CMP.TOOLING` owns the one
+# route from a whole instrument setting to samples. It does not depend on this crate, so there is
+# no loop, and nothing of it reaches the built program.
+phaisor-tooling.workspace = true
+# The same patch crate, with its feature for tests in this crate's tests only, which leaves saves
+# unflushed so that a test saving hundreds of patches does not wait for the disk on each. The built
+# program flushes every save.
+phaisor-patch.workspace = true
+phaisor-patch.features = ["testing"]
+phaisor-test-support.workspace = true
+
+[build-dependencies]
+tauri-build.workspace = true

@@ -1,0 +1,12 @@
+# The Rust toolchain this project is built with. rustup installs it on the first build.
+#
+# Where the pin came from: the stable release current on 2026-08-08, reported by `rustc --version`
+# as 1.97.1 (8bab26f4f 2026-07-14).
+#
+# How to move it: change `channel` below, run the checks in `.github/workflows/ci.yml` and the
+# tests under "Running the tests" in `README.md`, and raise `rust-version` in `Cargo.toml` if the
+# code comes to need the newer version. Move it as a change of its own, not as a side effect of
+# other work.
+[toolchain]
+channel = "1.97.1"
+components = ["rustfmt", "clippy"]

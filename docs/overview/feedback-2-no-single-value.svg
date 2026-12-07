@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="420" viewBox="0 0 940 420" role="img" aria-label="The value at one point of the cycle, cycle after cycle">
+  <rect width="940" height="420" fill="#fcfcfb"/>
+  <text x="20.0" y="28.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#1a1a19" text-anchor="start" font-weight="600">2. Ask the operator for the same point of its cycle, twelve times over.</text>
+  <text x="20.0" y="50.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="start" font-weight="normal">A beam trace answers that with one number. Above the limit there is no one number to give.</text>
+  <rect x="70.0" y="96.0" width="680.0" height="210.0" fill="#ffffff" rx="0"/>
+  <line x1="70.0" y1="96.0" x2="750.0" y2="96.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="62.0" y="100.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">1.1</text>
+  <line x1="70.0" y1="138.0" x2="750.0" y2="138.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="62.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">0.66</text>
+  <line x1="70.0" y1="180.0" x2="750.0" y2="180.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="62.0" y="184.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">0.22</text>
+  <line x1="70.0" y1="222.0" x2="750.0" y2="222.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="62.0" y="226.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">-0.22</text>
+  <line x1="70.0" y1="264.0" x2="750.0" y2="264.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="62.0" y="268.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">-0.66</text>
+  <line x1="70.0" y1="306.0" x2="750.0" y2="306.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="62.0" y="310.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">-1.1</text>
+  <line x1="70.0" y1="96.0" x2="70.0" y2="306.0" stroke="#5c5c58" stroke-width="1"/>
+  <line x1="70.0" y1="306.0" x2="750.0" y2="306.0" stroke="#5c5c58" stroke-width="1"/>
+  <text x="70.0" y="84.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="start" font-weight="normal">output</text>
+  <text x="750.0" y="332.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal"></text>
+  <circle cx="92.3" cy="282.1" r="5" fill="#2a78d6"/>
+  <circle cx="149.0" cy="281.5" r="5" fill="#2a78d6"/>
+  <circle cx="205.7" cy="280.8" r="5" fill="#2a78d6"/>
+  <circle cx="262.3" cy="280.2" r="5" fill="#2a78d6"/>
+  <circle cx="319.0" cy="279.5" r="5" fill="#2a78d6"/>
+  <circle cx="375.7" cy="278.8" r="5" fill="#2a78d6"/>
+  <circle cx="432.3" cy="278.1" r="5" fill="#2a78d6"/>
+  <circle cx="489.0" cy="277.3" r="5" fill="#2a78d6"/>
+  <circle cx="545.7" cy="276.6" r="5" fill="#2a78d6"/>
+  <circle cx="602.3" cy="275.8" r="5" fill="#2a78d6"/>
+  <circle cx="659.0" cy="275.1" r="5" fill="#2a78d6"/>
+  <circle cx="715.7" cy="274.3" r="5" fill="#2a78d6"/>
+  <text x="762.0" y="278.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#2a78d6" text-anchor="start" font-weight="600">setting 3: spread 0.08</text>
+  <circle cx="104.3" cy="139.4" r="5" fill="#eb6834"/>
+  <circle cx="161.0" cy="140.1" r="5" fill="#eb6834"/>
+  <circle cx="217.7" cy="292.7" r="5" fill="#eb6834"/>
+  <circle cx="274.3" cy="292.7" r="5" fill="#eb6834"/>
+  <circle cx="331.0" cy="292.8" r="5" fill="#eb6834"/>
+  <circle cx="387.7" cy="292.2" r="5" fill="#eb6834"/>
+  <circle cx="444.3" cy="292.2" r="5" fill="#eb6834"/>
+  <circle cx="501.0" cy="292.3" r="5" fill="#eb6834"/>
+  <circle cx="557.7" cy="145.5" r="5" fill="#eb6834"/>
+  <circle cx="614.3" cy="146.3" r="5" fill="#eb6834"/>
+  <circle cx="671.0" cy="147.1" r="5" fill="#eb6834"/>
+  <circle cx="727.7" cy="293.1" r="5" fill="#eb6834"/>
+  <text x="762.0" y="297.1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#eb6834" text-anchor="start" font-weight="600">setting 7: spread 1.61</text>
+  <text x="98.3" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">1</text>
+  <text x="155.0" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">2</text>
+  <text x="211.7" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">3</text>
+  <text x="268.3" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">4</text>
+  <text x="325.0" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">5</text>
+  <text x="381.7" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">6</text>
+  <text x="438.3" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">7</text>
+  <text x="495.0" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">8</text>
+  <text x="551.7" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">9</text>
+  <text x="608.3" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">10</text>
+  <text x="665.0" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">11</text>
+  <text x="721.7" y="326.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">12</text>
+  <text x="410.0" y="348.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">which cycle of the note</text>
+  <text x="70.0" y="380.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="start" font-weight="normal">At setting 3 the twelve answers are one number: the dots lie on top of each other, and that is what a beam trace returns.</text>
+  <text x="70.0" y="400.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="start" font-weight="normal">At setting 7 they are scattered across most of the range. The operator has no value at a point of its cycle.</text>
+</svg>

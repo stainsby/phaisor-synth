@@ -1,0 +1,38 @@
+[package]
+name = "phaisor-tooling"
+description = "Measurement for a six-operator FM synthesiser: spectra and aliasing, comparison with a DX7 reference renderer, and checks of what the interface draws."
+keywords = ["synthesizer", "fm", "spectrum", "aliasing", "dx7"]
+categories = ["multimedia::audio", "development-tools::testing"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+# Its own: the programs, what they need, and the reference renderer they call.
+readme = "README.md"
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The engine this measures.
+phaisor-engine.workspace = true
+# The instrument's own player, which the benchmark times and the waveform reproduction check plays
+# through.
+phaisor-io.workspace = true
+# Patches and DX7 banks, which the comparison with the reference renderer reads and renders.
+phaisor-patch.workspace = true
+# X.RUSTFFT, the established Rust FFT library. Used for one forward transform of a power-of-two
+# block of real samples, inside CAP.TOOLING.ANALYSIS.SPECTRUM, and nothing else.
+rustfft.workspace = true
+
+[dev-dependencies]
+# The same patch crate, with its feature for tests in this crate's tests only: saves left unflushed,
+# so that a test writing a library of hundreds of patches does not wait for the disk on each, and
+# `dx7::under_the_dx7s_rule`, a DX7 voice imported under the DX7's own velocity rule, which the
+# velocity test plays beside the import. Every other build of this crate, and the program its tests
+# drive, flushes every save.
+phaisor-patch.workspace = true
+phaisor-patch.features = ["testing"]
+phaisor-test-support.workspace = true

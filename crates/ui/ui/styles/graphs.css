@@ -1,0 +1,106 @@
+/*
+  The graphs: the waveform, the two envelopes and the keyboard level scaling curve, each three tiles
+  across in a dark well of its own, with the All Ops switch in a corner.
+
+  The pictures are drawn by the Rust side and handed here as finished markup; this sheet only sizes
+  and colours them.
+*/
+
+/* Every picture on the screen fills the box the grid gives it: the four graphs, the routing picture
+   and an algorithm's picture in the Presets grid. */
+.drawing svg,
+.algo-icon,
+#algorithm-drawing svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.graph-3 {
+  grid-column: span 3;
+  padding: var(--p);
+  min-width: 0;
+  overflow: hidden;
+}
+/* A ground darker than the panel and a hairline around it, with no padding of its own since the
+   picture keeps its own margin. Without the well a graph reads as a line floating on the panel. */
+.graph-3 > .drawing {
+  width: 100%;
+  height: calc(var(--T) - 2 * var(--p));
+  padding: 0;
+  background: var(--well);
+  border: 1px solid var(--well-edge);
+  border-radius: calc(3px * var(--s));
+}
+
+/* Every line takes its family's colour: the waveform the shape family's, the amplitude envelope and
+   the keyboard level scaling curve the level family's, and the pitch envelope the pitch family's. */
+.trace {
+  fill: none;
+  stroke: var(--shape);
+  stroke-width: 2;
+}
+.envelope-line,
+.drawing.keyboard .keyboard-line {
+  fill: none;
+  stroke: var(--loud);
+  stroke-width: 2;
+}
+.pitch-envelope-line {
+  fill: none;
+  stroke: var(--push);
+  stroke-width: 2;
+}
+/* The key-up moment, a plain line: dashes would read as one more grid line beside the dashed decade
+   ticks. */
+.released {
+  stroke: var(--quiet);
+  stroke-width: 1;
+  opacity: 0.75;
+  fill: none;
+}
+/* The time axis is logarithmic, since the envelopes run from a few milliseconds to tens of
+   seconds. Its lettering is in the drawing's own units, which its viewBox scales. */
+.tick {
+  stroke: var(--graph-grid);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  fill: none;
+}
+.axis {
+  fill: var(--quiet);
+  font-size: 9px;
+  font-family: inherit;
+}
+.keyup-label {
+  fill: var(--quiet);
+  font-size: 8.5px;
+  font-family: inherit;
+}
+/* The zero line across the waveform and the keyboard level scaling curve: above it is sharp or
+   positive, below flat or negative, which reads only if the middle can be found. It carries no
+   opacity because the web view drops a hairline stroke that both partly covers its pixels and
+   carries an opacity: at seven tenths this line is not drawn at all. Its colour is the decade
+   ticks' instead, which makes it part of the graph's paper. */
+.resting {
+  stroke: var(--graph-grid);
+  stroke-width: 1;
+  fill: none;
+}
+
+/* The All Ops switch, small, over the graph's top right corner and inside its tile, so that the
+   grid is untouched. `.btn` fills its box, so its size is stated here. */
+.graph-3.with-all-ops {
+  position: relative;
+}
+.graph-3.with-all-ops > .btn.all-ops {
+  position: absolute;
+  top: calc(var(--p) + 4px * var(--s));
+  right: calc(var(--p) + 4px * var(--s));
+  width: auto;
+  height: calc(18px * var(--s));
+  padding: 0 calc(6px * var(--s));
+  font-size: calc(10px * var(--s));
+  line-height: 1;
+  white-space: nowrap;
+}

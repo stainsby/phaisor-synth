@@ -1,0 +1,25 @@
+# The processor floor for x86-64 builds.
+#
+# **Without it, the compiler builds for the 2003 baseline**: two-wide SIMD (SSE2) and nothing
+# newer. `x86-64-v3` adds four-wide arithmetic (AVX2) and fused multiply-add, which most Intel and
+# AMD processors sold since about 2015 have; some low-cost Pentium, Celeron and Atom models do
+# not. Measured on 2026-08-15 on a Ryzen 9 5950X: a six-operator sound went from 14 notes to 16 at
+# the Balanced setting, and a two-operator sound from 40 to 45, with no change to the code.
+#
+# **It changes no sample.** Measured on the same date: 75 rendered files, 60 of them sounds and
+# pictures, were generated with and without this setting and were identical byte for byte. That
+# had to be checked rather than assumed. Rust never fuses a multiply and an add of its own accord,
+# but a dependency may take a different path when it sees AVX2 or FMA enabled at compile time, and
+# a fused multiply-add rounds once where a multiply and an add round twice.
+#
+# **A named level rather than `native`.** `target-cpu=native` means whatever the building machine
+# happens to be, so the same source would give different programs on different machines.
+# `x86-64-v3` is a fixed, published set, so a program built anywhere runs on any processor that
+# has it.
+#
+# On a processor without AVX2 and FMA the program stops at once with an illegal instruction. To
+# build for one, lower the level to `x86-64-v2` or remove this table; nothing else depends on it.
+# A `RUSTFLAGS` environment variable replaces these flags rather than adding to them. Other
+# architectures are built for their own baseline.
+[target.'cfg(target_arch = "x86_64")']
+rustflags = ["-C", "target-cpu=x86-64-v3"]

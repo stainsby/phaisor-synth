@@ -1,0 +1,340 @@
+/*
+  Buttons, switches, runs of buttons and their pictures, the Ratio and Fixed chips, and the slider.
+*/
+
+/* A switch is a button with its label inside, lit when pressed, so that on and off can be told
+   apart at a distance. */
+.toggle {
+  text-align: center;
+}
+
+/* `font-family: inherit`, because a form control does not inherit one and would be drawn in the
+   browser's default face. */
+button,
+input[type="text"] {
+  font-family: inherit;
+  font-size: calc(12.5px * var(--s));
+  color: var(--bright);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: calc(3px * var(--s));
+  padding: calc(3px * var(--s)) calc(8px * var(--s));
+}
+
+/* implements: CAP.UI.BUTTON.PRESS
+   uses: CAP.UI.LAYOUT
+   What a button is: a box that centres its content across and down, whatever the content, which an
+   icon needs, being `display: block`. Four of the capability's guarantees live in this rule and the
+   ones for a lone button and a run below: that a button centres its contents, that text never
+   leaves it, that one alone in a tile nearly fills it, and that one in a run is half a tile wide.
+   The word on a button is set a shade larger and heavier than a caption, since it is what a player
+   reads to know what is being pressed. */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 calc(6px * var(--s));
+  font-size: calc(12px * var(--s));
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  overflow: hidden;
+  hyphens: auto;
+}
+button:hover:not(:disabled) {
+  border-color: var(--amber);
+}
+/* implements: CAP.UI.BUTTON.PRESS
+   The look of a button that cannot be pressed, which every button takes, a drop-down's included. */
+button:disabled {
+  color: var(--quiet);
+  border-color: var(--disabled-edge);
+}
+
+/* The Split slider. Its height is stated because the browser's own is 20 pixels at every factor,
+   which would make the Split group scale by less than the factor. The browser draws the handle at a
+   fixed size that no rule reaches, so below a factor of 1 it overflows the track. */
+input[type="range"] {
+  width: 100%;
+  height: calc(20px * var(--s));
+  accent-color: var(--amber);
+  background: transparent;
+  margin: 0;
+}
+
+/* Chips: a pair of switches of which one is on at a time, acting as one control. The only ones on
+   the screen are Ratio and Fixed in the pitch control's cell, words rather than pictures because
+   they name the two modes being chosen between. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(4px * var(--s));
+  padding: calc(3px * var(--s)) calc(12px * var(--s)) 0;
+}
+.chips button {
+  padding: calc(1px * var(--s)) calc(7px * var(--s));
+  font-size: calc(10.5px * var(--s));
+  border-radius: calc(3px * var(--s));
+  background: var(--field);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.chips button.on {
+  background: var(--speed);
+  border-color: var(--speed);
+  color: var(--deep);
+  font-weight: 600;
+}
+
+/* The caption above a run of buttons. */
+.cap {
+  font-size: calc(9.5px * var(--s));
+  color: var(--ink);
+  white-space: nowrap;
+}
+/* implements: CAP.UI.BUTTON.PRESS
+   The setting of a run of picture buttons, in words: every setting shows its value as a number or
+   a named choice, and a lit picture is neither. Dressed as a dial's reading, centred under the
+   run. */
+.choice-name {
+  font-size: calc(9.5px * var(--s));
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--family, var(--amber));
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+/* implements: CAP.UI.BUTTON.LIT
+   uses: CAP.UI.LAYOUT
+   How a lit control looks, written once for both kinds: a button says it is on by carrying `on`, a
+   switch by `aria-pressed`, which is what a screen reader hears. */
+.btn.on,
+.toggle[aria-pressed="true"] {
+  color: var(--lit-ink);
+  font-weight: 600;
+  background: var(--family, var(--amber));
+  border-color: color-mix(in srgb, var(--family, var(--amber)) 80%, white);
+  box-shadow:
+    0 0 calc(3px * var(--s)) 0 color-mix(in srgb, var(--family, var(--amber)) 90%, transparent),
+    0 0 calc(11px * var(--s)) calc(1px * var(--s))
+      color-mix(in srgb, var(--family, var(--amber)) 45%, transparent),
+    0 0 calc(24px * var(--s)) calc(3px * var(--s))
+      color-mix(in srgb, var(--family, var(--amber)) 18%, transparent);
+}
+/* The transport is red only while the instrument is playing, since red means stop and a silent
+   instrument has nothing to stop. `.btn.on` already fills it with its tile's `--stop`; these rules
+   add the glow in that colour, the larger picture, and a hover that hints red before it is red. */
+#transport.on {
+  box-shadow:
+    0 0 calc(3px * var(--s)) 0 color-mix(in srgb, var(--stop) 90%, transparent),
+    0 0 calc(11px * var(--s)) calc(1px * var(--s)) color-mix(in srgb, var(--stop) 45%, transparent),
+    0 0 calc(24px * var(--s)) calc(3px * var(--s)) color-mix(in srgb, var(--stop) 18%, transparent);
+}
+#transport .icon {
+  width: calc(34px * var(--s));
+  height: calc(34px * var(--s));
+}
+#transport:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--stop) 60%, white);
+}
+/* The cog and Presets wear the transport's red while what they open is showing: this says only
+   which colour, and `.btn.on` how a lit button looks. */
+#cog.on,
+#presets.on {
+  --family: var(--stop);
+}
+.btn > span {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* A run of buttons, laid out as a run: without it four half-tile buttons in a two-tile run wrap
+   three and one. */
+.bgroup {
+  display: flex;
+  gap: 0;
+  height: 100%;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+/* A button in a run is drawn at seven tenths, so its lettering is set at 17 pixels to come out at
+   the 12 every other button has. */
+.bgroup .btn {
+  width: calc(var(--T) / 2);
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0 calc(2px * var(--s));
+  font-size: calc(17px * var(--s));
+  transform: scale(0.7);
+}
+.bgroup > * {
+  box-sizing: border-box;
+}
+.bgroup.icons,
+.bgroup.square {
+  align-items: center;
+}
+.bgroup.icons .btn,
+.bgroup.square .btn {
+  width: calc(var(--T) / 2);
+  height: calc(var(--T) / 2);
+}
+/* How a button's picture is painted: `l` a line, `f` a filled shape. Everything takes its colour
+   from the button, so a lit button inverts its picture without a second set of rules. */
+.icon {
+  width: calc(28px * var(--s));
+  height: calc(28px * var(--s));
+  display: block;
+  flex: 0 0 auto;
+}
+/* The glide line is thicker than an ordinary line, having no dot at either end. */
+.icon .thick {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The slur that means legato only, lighter than the line under it so that the two read as a mark
+   over a gesture rather than as two gestures. */
+.icon .slur {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.icon .l {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon .f {
+  fill: currentColor;
+  stroke: none;
+}
+.icon.wide {
+  width: calc(34px * var(--s));
+  height: calc(20px * var(--s));
+}
+.icon .base {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.icon .area {
+  fill: currentColor;
+  stroke: none;
+}
+/* A release curve is a line, so that its shape is read rather than the area under it. */
+.icon .curve {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bgroup.icons .icon {
+  width: calc(28px * var(--s));
+  height: calc(19px * var(--s));
+}
+/* A picture that stands for a thing rather than plotting a shape needs more room, or the mod
+   wheel's note, wave and speaker would fill a third of their buttons. */
+.bgroup.icons .btn > svg.big {
+  width: calc(30px * var(--s));
+  height: calc(30px * var(--s));
+}
+.bgroup .btn > svg {
+  overflow: visible;
+}
+.bgroup .icon {
+  width: calc(21px * var(--s));
+  height: calc(17px * var(--s));
+}
+.bgroup.two {
+  flex-direction: column;
+  gap: 0;
+  height: var(--T);
+  flex: 0 0 auto;
+}
+.bgroup.two > .row {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+  align-items: center;
+}
+.bgroup.two > .row > .btn {
+  width: calc(var(--T) / 2);
+  height: 100%;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0;
+  font-size: calc(17px * var(--s));
+  transform: scale(0.7);
+}
+.btn.on .icon .area {
+  fill: var(--lit-ink);
+}
+.bgroup.two .icon {
+  width: calc(29px * var(--s));
+  height: calc(19px * var(--s));
+}
+
+/* A button alone in a tile, or in a cell of a spread row, nearly fills it: inset four pixels
+   further than the tile's padding, so that it is the tile's content and not something against its
+   edge. One rule for both, so a switch does not change size with the kind of row it stands in. */
+.tile > .btn,
+.tile.spread > .cell > .btn {
+  margin: calc(4px * var(--s));
+  width: calc(100% - 8px * var(--s));
+  height: calc(100% - 8px * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 calc(6px * var(--s));
+}
+
+/* Two switches in one tile, one over the other: Invert and Reverse. Each is the tile's width less
+   the lone button's inset, and they are twice the tile padding apart. */
+.tile.pair {
+  padding: calc(var(--p) + 4px * var(--s));
+  gap: calc(12px * var(--s));
+}
+.tile.pair > .toggle.btn {
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: calc(10px * var(--s));
+  line-height: 1.15;
+  overflow: hidden;
+}
+.tile > .toggle.btn {
+  width: calc(100% - 8px * var(--s));
+  height: calc(100% - 8px * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: calc(10px * var(--s));
+  line-height: 1.15;
+  overflow: hidden;
+  hyphens: auto;
+}

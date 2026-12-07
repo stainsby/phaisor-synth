@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470" role="img" aria-label="Where the eight feedback settings sit against the steady limit">
+  <rect width="940" height="470" fill="#fcfcfb"/>
+  <text x="20.0" y="28.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" fill="#1a1a19" text-anchor="start" font-weight="600">3. Where the eight settings sit against the limit — and why our waveform matters.</text>
+  <text x="20.0" y="50.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="start" font-weight="normal">Loop gain is the feedback amount times the waveform's steepest slope. At 1 the loop stops settling.</text>
+  <rect x="60.0" y="92.0" width="720.0" height="210.0" fill="#ffffff" rx="0"/>
+  <line x1="60.0" y1="92.0" x2="60.0" y2="302.0" stroke="#5c5c58" stroke-width="1"/>
+  <line x1="60.0" y1="302.0" x2="780.0" y2="302.0" stroke="#5c5c58" stroke-width="1"/>
+  <line x1="60.0" y1="92.0" x2="780.0" y2="92.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="52.0" y="96.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">5</text>
+  <line x1="60.0" y1="134.0" x2="780.0" y2="134.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="52.0" y="138.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">4</text>
+  <line x1="60.0" y1="176.0" x2="780.0" y2="176.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="52.0" y="180.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">3</text>
+  <line x1="60.0" y1="218.0" x2="780.0" y2="218.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="52.0" y="222.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">2</text>
+  <line x1="60.0" y1="260.0" x2="780.0" y2="260.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="52.0" y="264.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">1</text>
+  <line x1="60.0" y1="302.0" x2="780.0" y2="302.0" stroke="#dcdcd6" stroke-width="1"/>
+  <text x="52.0" y="306.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="end" font-weight="normal">0</text>
+  <line x1="60.0" y1="260.0" x2="780.0" y2="260.0" stroke="#1a1a19" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="66.0" y="251.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#1a1a19" text-anchor="start" font-weight="normal">the limit — above this the loop stops settling</text>
+  <text x="105.0" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="153.5" y="299.9" width="27.0" height="2.1" fill="#2a78d6" rx="2"/>
+  <rect x="209.5" y="299.0" width="27.0" height="3.0" fill="#eb6834" rx="2"/>
+  <text x="195.0" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="middle" font-weight="normal">1</text>
+  <rect x="243.5" y="297.9" width="27.0" height="4.1" fill="#2a78d6" rx="2"/>
+  <rect x="299.5" y="296.1" width="27.0" height="5.9" fill="#eb6834" rx="2"/>
+  <text x="285.0" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="middle" font-weight="normal">2</text>
+  <rect x="333.5" y="293.8" width="27.0" height="8.2" fill="#2a78d6" rx="2"/>
+  <rect x="389.5" y="290.2" width="27.0" height="11.8" fill="#eb6834" rx="2"/>
+  <text x="375.0" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="middle" font-weight="normal">3</text>
+  <rect x="423.5" y="285.5" width="27.0" height="16.5" fill="#2a78d6" rx="2"/>
+  <rect x="479.5" y="278.3" width="27.0" height="23.7" fill="#eb6834" rx="2"/>
+  <text x="465.0" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="middle" font-weight="normal">4</text>
+  <rect x="513.5" y="269.0" width="27.0" height="33.0" fill="#2a78d6" rx="2"/>
+  <rect x="569.5" y="254.7" width="27.0" height="47.3" fill="#eb6834" rx="2"/>
+  <text x="555.0" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="middle" font-weight="normal">5</text>
+  <rect x="603.5" y="236.0" width="27.0" height="66.0" fill="#2a78d6" rx="2"/>
+  <rect x="659.5" y="207.3" width="27.0" height="94.7" fill="#eb6834" rx="2"/>
+  <text x="645.0" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="middle" font-weight="normal">6</text>
+  <rect x="693.5" y="170.1" width="27.0" height="131.9" fill="#2a78d6" rx="2"/>
+  <rect x="749.5" y="112.7" width="27.0" height="189.3" fill="#eb6834" rx="2"/>
+  <text x="735.0" y="320.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="middle" font-weight="normal">7</text>
+  <text x="420.0" y="342.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#5c5c58" text-anchor="middle" font-weight="normal">the reference instrument's feedback setting</text>
+  <rect x="60.0" y="365.0" width="22.0" height="3.0" fill="#2a78d6" rx="1"/>
+  <text x="90.0" y="370.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="start" font-weight="normal">the reference's sine: steepest slope 6.28, so it settles up to setting 5.</text>
+  <rect x="60.0" y="387.0" width="22.0" height="3.0" fill="#eb6834" rx="1"/>
+  <text x="90.0" y="392.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="start" font-weight="normal">this instrument's waveform: steepest slope 9.02, 1.43 times as steep.</text>
+  <text x="60.0" y="418.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#5c5c58" text-anchor="start" font-weight="normal">Our waveform is the most sine-like the layer can make, but it is 1.41 times as tall, and sine-likeness says nothing about height.</text>
+  <text x="60.0" y="438.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#1a1a19" text-anchor="start" font-weight="600">So this instrument crosses the limit one whole setting before the reference does: at 5, where the reference is still steady.</text>
+</svg>

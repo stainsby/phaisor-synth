@@ -1,0 +1,44 @@
+{
+  "bank_in_hand": "Leads",
+  "can_rename_or_delete": true,
+  "editing": "upper",
+  "name_in_hand": "BRASS 1",
+  "splits": {
+    "lower": {
+      "bank": "Basses",
+      "edited": false,
+      "live": true,
+      "named": "bass",
+      "row": 0,
+      "sent": [
+        {
+          "file": "bass",
+          "name": "BASS"
+        }
+      ],
+      "unreadable": null
+    },
+    "upper": {
+      "bank": "Leads",
+      "edited": false,
+      "live": true,
+      "named": "brass-1",
+      "row": 0,
+      "sent": [
+        {
+          "file": "brass-1",
+          "name": "BRASS 1"
+        },
+        {
+          "file": "e-piano-1",
+          "name": "E.PIANO 1"
+        },
+        {
+          "file": "strings",
+          "name": "STRINGS"
+        }
+      ],
+      "unreadable": null
+    }
+  }
+}

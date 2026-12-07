@@ -1,0 +1,303 @@
+/*
+  The algorithm: the routing picture, the column of actions beside it, and the Presets grid of
+  algorithm pictures.
+
+  The routing picture is drawn by the Rust side and handed here as finished markup; this sheet only
+  dresses it.
+*/
+
+/* The Presets button and the grid it opens: whole-tile buttons, eight across, one per algorithm,
+   each holding that algorithm's picture and no text. The routing picture beside the button already
+   shows the algorithm in use, so the button's word never changes. */
+/* The button's holder takes the tile's height as well as its width, so that `height: 100%` below
+   fills the tile rather than resolving against the height of its own text. */
+.tile > .chooser.presets,
+.tile.spread > .cell > .chooser.presets {
+  height: 100%;
+}
+.chooser.presets > .shown {
+  width: calc(100% - 8px * var(--s));
+  height: calc(100% - 8px * var(--s));
+  margin: calc(4px * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Room for the word: at a tile wide, ten pixels of padding either side and a caret would cut
+     "Presets" to "Pres...". */
+  gap: calc(4px * var(--s));
+  padding: 0 calc(4px * var(--s));
+  font-size: calc(11px * var(--s));
+  /* The frame the caret hangs in, out of the flow. */
+  position: relative;
+}
+.chooser.presets > .shown .label {
+  overflow: visible;
+  text-overflow: clip;
+}
+/* The grid opens upward from the button: four rows below a button half way down the screen would
+   run off the bottom, while upward it clears the top at every scaling factor. Its cell carries
+   `spills`, or the tile would clip it. */
+.chooser.presets > .list.grid {
+  display: grid;
+  grid-template-columns: repeat(8, var(--T));
+  grid-auto-rows: var(--T);
+  padding: calc(4px * var(--s));
+  overflow: visible;
+  max-height: none;
+  border-color: var(--amber);
+  position: absolute;
+  bottom: calc(100% + 4px * var(--s));
+  left: 0;
+  top: auto;
+  /* As wide as its eight columns. A drop-down's list is at least as wide as its control, and here
+     that would resolve to the whole window. */
+  min-width: 0;
+  width: max-content;
+}
+/* `hidden` restated, because `display: grid` above outranks the rule that hides a closed list; a
+   closed grid would otherwise stay on the screen as an empty outlined bar. */
+.chooser.presets > .list.grid[hidden] {
+  display: none;
+}
+.chooser.presets > .list.grid > .tile {
+  padding: var(--p);
+}
+.chooser.presets > .list.grid .btn {
+  width: 100%;
+  height: 100%;
+  padding: calc(4px * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chooser.presets > .list.grid .btn:hover {
+  border-color: var(--amber);
+}
+/* An algorithm's own picture in the grid: the routing picture's drawing, smaller and with nothing
+   on it to drag. */
+.algo-icon .op-box {
+  stroke-width: 3;
+}
+.algo-icon .wire-line {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 3;
+}
+
+/* The operators. Every box is shaded alike, carrier or not: the lighter shading is easier to see,
+   and the speaker is the one mark of a carrier. */
+.op-box {
+  fill: var(--op);
+  stroke: var(--op-edge);
+  stroke-width: 2.2;
+  cursor: pointer;
+}
+/* Feedback, drawn inside the operator's box as an anticlockwise arrow in the pitch family's colour,
+   faint when off as the speaker beside it is. The two small discs carry the same two facts in the
+   Presets grid, where a box is too small for a mark that has to be read, and are drawn only where
+   they are on. */
+.op-feedback {
+  fill: none;
+  stroke: var(--push);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.op-feedback-head {
+  fill: var(--push);
+  stroke: none;
+  pointer-events: none;
+}
+.op-feedback.off {
+  stroke: var(--quiet);
+  opacity: 0.45;
+}
+.op-feedback-head.off {
+  fill: var(--quiet);
+  opacity: 0.45;
+}
+g.op:hover .op-feedback.off,
+g.op:hover .op-feedback-head.off {
+  opacity: 0.8;
+}
+/* An unpainted pad the height of the box, which is what a press lands on: the marks themselves are
+   a few pixels across at six operators. */
+.op-mark-hit,
+.op-speaker-hit {
+  fill: transparent;
+  stroke: none;
+  cursor: pointer;
+}
+.op-dot-feedback {
+  fill: var(--push);
+  stroke: none;
+}
+.op-dot-carrier {
+  fill: var(--amber);
+  stroke: none;
+}
+/* The speaker is the switch that makes its operator a carrier. It is drawn on every box, faint
+   where the operator is not a carrier, because a mark that appears only once a thing is true cannot
+   be pressed to make it true. */
+.op-speaker {
+  fill: var(--amber);
+  stroke: none;
+  pointer-events: none;
+}
+.op-speaker-wave {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.op-speaker-wave.off {
+  stroke: var(--quiet);
+  opacity: 0.45;
+}
+g.op:hover .op-speaker-wave.off {
+  opacity: 0.8;
+}
+.op-speaker.off {
+  fill: var(--quiet);
+  opacity: 0.45;
+}
+g.op:hover .op-speaker.off {
+  opacity: 0.8;
+}
+/* The operator being edited is outlined heavily in the selected ring's colour, the one colour that
+   means "this is what is being edited"; one also reached by the next movement, in amber and
+   thinner. */
+g.selected .op-box {
+  stroke: var(--chosen);
+  stroke-width: 4.5;
+}
+g.picked .op-box {
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+g.target .op-box {
+  stroke: var(--refused);
+  stroke-width: 2.6;
+}
+/* An operator reached by the keyboard: the focus ring drawn on its box, since an outline around an
+   SVG group is not drawn. */
+#algorithm-drawing g.op:focus {
+  outline: none;
+}
+#algorithm-drawing g.op:focus-visible .op-box {
+  stroke: var(--bright);
+  stroke-width: 4.5;
+}
+
+/* A connection is drawn twice: a line to see, and a wide unpainted band to press, since the drawing
+   is scaled to about four tenths of its units and the line alone is a couple of pixels wide.
+   `pointer-events: stroke` makes the unpainted band hittable. The band is wider than the gap
+   between two rows, and the boxes are drawn over it, so it never takes a press meant for a box. */
+.wire {
+  cursor: pointer;
+}
+.wire-grab {
+  stroke: transparent;
+  stroke-width: 34;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: stroke;
+}
+.wire-line {
+  stroke: var(--wire);
+  stroke-width: 5.3;
+  fill: none;
+  pointer-events: none;
+}
+.wire:hover .wire-line {
+  stroke: var(--bright);
+  stroke-width: 7.4;
+}
+.wire.chosen .wire-line {
+  stroke: var(--amber);
+  stroke-width: 8.5;
+}
+/* The line that follows the pointer takes no press, so that what is under the pointer on release is
+   the operator, not the end of this line. */
+#dragging {
+  stroke: var(--amber);
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
+  fill: none;
+  pointer-events: none;
+}
+#dragging.refused {
+  stroke: var(--refused);
+}
+
+/* The routing picture's tile, three across and two deep, the room a six-deep chain needs, so it
+   never scrolls. The picture sits in the dark well every graph sits in, so that it is clear where it
+   ends. */
+#patch-panel .wiring {
+  padding: var(--p);
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: stretch;
+  gap: var(--p);
+}
+#patch-panel .wiring > .wiring-box {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: var(--well);
+  border: 1px solid var(--well-edge);
+  border-radius: calc(3px * var(--s));
+  padding: calc(4px * var(--s));
+}
+#algorithm-drawing {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+/* The eight actions, a column of words in a tile of their own beside the picture, each an equal
+   share of the tile's height after the gaps. */
+#patch-panel .actions {
+  padding: var(--p);
+  align-items: stretch;
+  justify-content: stretch;
+}
+.toolcol {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  gap: var(--p);
+}
+.toolcol > .btn {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0 calc(4px * var(--s));
+  font-size: calc(11px * var(--s));
+  white-space: nowrap;
+}
+.toolcol > .btn:disabled {
+  cursor: default;
+}
+/* New, Save and Rename, and Delete are filled with their family's colour, so that the four that act
+   on the patch are told from the four that act on operators; without the glow that says a switch is
+   on. Greyed out, one is greyed like every other button, so the colour also says it can be
+   pressed. */
+.toolcol > .btn:is(.family-loud, .family-speed, .family-stop):not(:disabled) {
+  color: var(--lit-ink);
+  font-weight: 600;
+  background: var(--family);
+  border-color: color-mix(in srgb, var(--family) 80%, white);
+}
+.toolcol > .btn:is(.family-loud, .family-speed, .family-stop):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--family) 85%, white);
+}
