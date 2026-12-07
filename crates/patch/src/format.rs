@@ -25,8 +25,14 @@ pub use write::write_double_quoted;
 pub(crate) use read::{handles_of, name_of, parse, patch_of};
 pub(crate) use write::text_of;
 
-/// The patch file's contents version, written into every file and checked when one is read. It is
-/// the only version there is, and the only one this reader reads.
+/// The newest patch file contents version this reader reads; it reads every version up to it.
+///
+/// It is also the only version there is, so the writer writes it. A file is written at the lowest
+/// version that holds everything its patch uses, so that a patch using nothing a later version
+/// added is written as before and a saved file, HOME's presets among them, does not change when the
+/// format gains a setting. A version that adds a setting therefore raises this and makes the
+/// version written depend on whether the patch uses that setting;
+/// `a_patch_is_written_at_the_lowest_contents_version_it_needs` fails if only this is raised.
 pub const CONTENTS_VERSION: u32 = 1;
 
 /// How many waveform dial positions one operator carries.

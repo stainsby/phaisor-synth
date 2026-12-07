@@ -14,11 +14,11 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 29, 2026-12-07, a HOME file holding only the start of HOME's own contents is written again rather than moved into MY SOUNDS, a directory whose name is not valid UTF-8 is not offered as a bank, and an import into a bank that cannot be read is refused before anything is written, unless replacing is asked for |
+| Human review | accepted: edition 30, 2026-12-07, a patch is written at the lowest contents version that holds everything it uses |
 | Implemented | complete, in `crates/patch/` |
 | Tested | complete |
 
-**Current edition:** 29
+**Current edition:** 30
 
 ## What it is
 
@@ -65,6 +65,10 @@ and nothing here runs on the audio thread.
 - **Guaranteed afterwards:** what was written can be read back by `CAP.PATCH.LOAD` and gives a setting
   that produces bit-for-bit identical samples, asserted by `a_saved_sound_loads_back_identical`. The
   file carries the version of what a patch contains, so a later version can tell what it is reading.
+  It is the lowest version that holds everything the patch uses: a patch using nothing a later
+  version added is written at the version it was written at before, so a saved file does not change
+  when the format gains a setting the patch does not use. Asserted by
+  `a_patch_is_written_at_the_lowest_contents_version_it_needs`.
   Writing is all-or-nothing: an interrupted save leaves either the previous file or no file, never half
   of one, asserted for a save over a patch that fails part-way by
   `a_replacing_save_that_fails_part_way_leaves_the_patch_as_it_was`, and for a failed save beside one
@@ -568,7 +572,7 @@ reference renderer does not implement it, so no comparison against the reference
     moving into or out of, removing and renaming are refused for HOME by the capabilities that do them.
     `ST.PATCH.12` criterion 2. Asserted by `no_write_through_this_component_reaches_home`.
   - HOME holds the maintainer's presets, the ones `ST.PATCH.12` names and no others, each built from
-    its own preset file, at the current contents version, every value as the
+    its own preset file, at the lowest contents version that holds it, every value as the
     maintainer saved it from the instrument; and each file reads and writes back byte for byte.
     `ST.PATCH.12` criteria 1 and 4. Asserted by `home_holds_its_presets_as_given` and
     `every_home_file_reads_and_writes_back_byte_for_byte`. Anything in HOME that is not one of these
@@ -827,7 +831,11 @@ gives the command that runs them.
   the same with a field lost that it does not exercise.
 - **`a_patch_in_a_format_this_version_does_not_read_is_refused`** writes a patch at a contents
   version after the current one, and at 18, another number larger than the current one, and
-  asserts that each is refused, naming both versions and not calling the file newer. **The tests in
+  asserts that each is refused, naming both versions and not calling the file newer.
+  **`a_patch_is_written_at_the_lowest_contents_version_it_needs`** writes a patch that sets every
+  setting away from its default and asserts that it is written as version 1, since every setting is
+  version 1's; it fails if the newest version is raised and the writer still writes the newest.
+  **The tests in
   `crates/patch/src/tests/absent.rs`** each write a patch whose field is away from its default, take
   the field out of the file, load it, and assert that the field is at its stated default and
   everything else is as written.

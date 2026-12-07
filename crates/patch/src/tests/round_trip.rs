@@ -706,3 +706,23 @@ fn the_keyboard_scaling_link_is_saved_and_loaded() {
     );
     assert_eq!(read, patch, "a linked sound must load back exactly");
 }
+
+/// A patch is written at the lowest contents version that holds everything it uses
+/// (`CAP.PATCH.SAVE`), so that a saved patch, HOME's presets among them, is written the same when
+/// the format gains a setting it does not use. Every setting the format holds today is version 1's,
+/// so this patch, which sets every one of them away from its default, is written as version 1
+/// whatever the newest version the reader reads. A version that adds a setting raises the version
+/// written only for a patch that uses it, and this test then gains such a patch.
+#[test]
+fn a_patch_is_written_at_the_lowest_contents_version_it_needs() {
+    let text = crate::format::text_of(&a_patch(), Some("Every setting"), None);
+    let written: Vec<&str> = text
+        .lines()
+        .filter(|line| line.starts_with("contents:"))
+        .collect();
+    assert_eq!(
+        written,
+        ["contents: 1"],
+        "a patch using only version 1's settings must be written as version 1"
+    );
+}
