@@ -9,8 +9,8 @@ and the commit it was built from, so that every build installs over the one befo
 
 ## [0.2.0] — the first public release
 
-The first release published as source. It holds everything listed under "Before the public
-release", below, and the changes listed here, made after those stages.
+The first release published, as source and as a Debian package. It holds everything listed under
+"Before the public release", below, and the changes listed here, made after those stages.
 
 ### Added
 

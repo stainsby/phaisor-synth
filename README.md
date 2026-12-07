@@ -101,8 +101,9 @@ breath and foot controllers.
 
 ## Installing
 
-The instrument is a Debian package, `phaisor-synth_<version>_amd64.deb`, made by the build described
-under [Building from source](#building-from-source). Install it with:
+The instrument is a Debian package, `phaisor-synth_<version>_amd64.deb`. Download it from the
+[Releases](https://github.com/stainsby/phaisor-synth/releases) page, or make it with the build
+described under [Building from source](#building-from-source). Install it with:
 
 ```
 sudo apt install ./phaisor-synth_<version>_amd64.deb
