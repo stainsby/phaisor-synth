@@ -84,9 +84,11 @@ jobs:
       # "Running the tests" in README.md sets out: the screen tests, which need the release build
       # of the interface on a display; the tests that need a collection of DX7 banks; and the two
       # timed measurements, which need a quiet machine. The tests of the interface's JavaScript run
-      # under the runner's Node.js.
+      # under the runner's Node.js. The runner has no ALSA sequencer, so the MIDI tests take their
+      # no-MIDI paths here. --no-fail-fast runs every crate's tests after one fails, so that a run
+      # reports every failure.
       - name: Tests
-        run: cargo test --workspace --locked -- --show-output
+        run: cargo test --workspace --locked --no-fail-fast -- --show-output
 
   # THIRD-PARTY-NOTICES must be what cargo-about writes from the committed Cargo.lock. It reads the
   # dependency graph and the crates' licence files without compiling them, so this job needs no

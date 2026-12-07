@@ -44,16 +44,18 @@ pub const NO_PORT: &str = "none";
 pub enum Error {
     /// The MIDI system itself would not start.
     NoMidi {
+        /// The name asked for, if one was, so that the message names it.
+        wanted: Option<String>,
         /// The MIDI system's error.
         because: midir::InitError,
     },
-    /// There are no MIDI inputs.
+    /// There are no MIDI inputs, and none was named.
     NoPorts,
-    /// There are ports, but none matches the name asked for.
+    /// No port matches the name asked for.
     NoSuchPort {
         /// The name asked for.
         wanted: String,
-        /// The ports present, so the player can choose one.
+        /// The ports present, so the player can choose one; empty where there are none.
         available: Vec<String>,
     },
     /// The port is present and would not open.
@@ -68,9 +70,18 @@ pub enum Error {
 impl fmt::Display for Error {
     fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::NoMidi { because } => {
-                write!(out, "MIDI could not start: {because}")
-            }
+            Self::NoMidi {
+                wanted: None,
+                because,
+            } => write!(out, "MIDI could not start: {because}"),
+            Self::NoMidi {
+                wanted: Some(wanted),
+                because,
+            } => write!(
+                out,
+                "MIDI input {wanted} could not be opened, because the MIDI system is unavailable: \
+                 {because}"
+            ),
             Self::NoPorts => write!(
                 out,
                 "No MIDI input found. Check the keyboard is connected and switched on."
@@ -229,6 +240,30 @@ fn without_port_numbers(port: &str) -> &str {
     }
 }
 
+/// Chooses the port [`listen`] opens and returns its index in `names`, the names of the ports
+/// present: with a name asked for, the first port whose name contains it, ignoring case; with none,
+/// the port [`first_keyboard`] picks.
+///
+/// Kept apart from opening the port so that every outcome can be tested without a MIDI system.
+///
+/// # Errors
+///
+/// [`Error::NoSuchPort`], naming `wanted` and listing `names`, where no name contains it, the list
+/// empty or not; [`Error::NoPorts`] where nothing is named and the list is empty.
+fn choose_port(wanted: Option<&str>, names: &[String]) -> Result<usize, Error> {
+    let Some(wanted) = wanted else {
+        return first_keyboard(names).ok_or(Error::NoPorts);
+    };
+    let lowered = wanted.to_lowercase();
+    names
+        .iter()
+        .position(|name| name.to_lowercase().contains(&lowered))
+        .ok_or_else(|| Error::NoSuchPort {
+            wanted: wanted.to_owned(),
+            available: names.to_vec(),
+        })
+}
+
 /// Opens a MIDI input and queues every message it sends onto `events`.
 ///
 /// Messages this instrument does not use are parsed and discarded rather than queued, so a stream
@@ -237,7 +272,7 @@ fn without_port_numbers(port: &str) -> &str {
 /// # Errors
 ///
 /// If the MIDI system will not start, if there is no input, if none matches the name asked for,
-/// or if the port will not open.
+/// or if the port will not open. Where a name was asked for, every one of these errors names it.
 ///
 /// implements: CAP.IO.MIDI.LISTEN
 /// uses: CAP.IO.NOTES
@@ -250,15 +285,15 @@ pub fn listen(keyboard: &Keyboard, events: Arc<Events>) -> Result<Listening, Err
             });
         }
         Keyboard::First => None,
-        Keyboard::Named(wanted) => Some(wanted),
+        Keyboard::Named(wanted) => Some(wanted.as_str()),
     };
-    let input = MidiInput::new("phaisor-synth").map_err(|because| Error::NoMidi { because })?;
+    let input = MidiInput::new("phaisor-synth").map_err(|because| Error::NoMidi {
+        wanted: wanted.map(str::to_owned),
+        because,
+    })?;
 
     let ports = input.ports();
-    if ports.is_empty() {
-        return Err(Error::NoPorts);
-    }
-    let names: Vec<String> = ports
+    let mut names: Vec<String> = ports
         .iter()
         .map(|port| {
             input
@@ -266,29 +301,15 @@ pub fn listen(keyboard: &Keyboard, events: Arc<Events>) -> Result<Listening, Err
                 .unwrap_or_else(|_| "unnamed".to_owned())
         })
         .collect();
-
-    let chosen = match wanted {
-        // Never empty here: an empty list was answered above.
-        None => first_keyboard(&names).unwrap_or(0),
-        Some(wanted) => {
-            let lowered = wanted.to_lowercase();
-            names
-                .iter()
-                .position(|name| name.to_lowercase().contains(&lowered))
-                .ok_or_else(|| Error::NoSuchPort {
-                    wanted: wanted.clone(),
-                    available: names.clone(),
-                })?
-        }
-    };
-    let (Some(port), Some(name)) = (ports.get(chosen), names.get(chosen)) else {
-        return Err(Error::NoPorts);
-    };
-    let (port, name) = (port.clone(), name.clone());
+    let chosen = choose_port(wanted, &names)?;
+    // `chosen` is an index into `names`, which holds one name per port, so these two lines panic
+    // only on a defect, and then on the thread calling `listen`, never the audio thread.
+    let port = &ports[chosen];
+    let name = names.swap_remove(chosen);
 
     let connection = input
         .connect(
-            &port,
+            port,
             "phaisor-synth keyboard",
             |_when, bytes, events: &mut Arc<Events>| {
                 // On the MIDI input's thread. Parsing is cheap, and a message this instrument

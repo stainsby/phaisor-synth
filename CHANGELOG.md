@@ -7,6 +7,11 @@ and the commit it was built from, so that every build installs over the one befo
 
 ## [Unreleased]
 
+### Fixed
+
+- The message for a MIDI input that cannot be opened names it when the MIDI system will not start
+  or no MIDI inputs are present, as it already did when the input was missing.
+
 ## [0.2.0] — the first public release
 
 The first release published, as source and as a Debian package. It holds everything listed under

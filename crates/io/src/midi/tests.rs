@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use super::{Error, Keyboard, keyboards, listen};
+use super::{Error, Keyboard, choose_port, keyboards, listen};
 use crate::events::Events;
 
 /// The MIDI inputs listed on the machine running the test, for a test that needs at least one.
@@ -23,33 +23,80 @@ fn the_midi_inputs() -> Vec<String> {
     listed
 }
 
-/// Asking for a port that is not there returns a fault naming the port asked for, without trying
-/// to open anything; with no MIDI at all, the fault is more than 30 bytes long.
-///
-/// The fault also lists the ports present, so the player can choose one; this test does not check
-/// that list.
+/// Asking for a port that is not there returns a fault naming the port asked for and listing every
+/// port present, without trying to open anything. With no ports, or no MIDI system at all, it still
+/// names the port asked for.
 #[test]
 fn a_missing_port_says_what_is_available() {
-    let events = Arc::new(Events::new());
-    let nonsense = Keyboard::Named("no keyboard has this name".to_owned());
-    match listen(&nonsense, events) {
+    let wanted = "no keyboard has this name";
+    let present = keyboards();
+    match listen(&Keyboard::Named(wanted.to_owned()), Arc::new(Events::new())) {
         Ok(_) => panic!("a port that cannot exist was opened"),
+        Err(Error::WouldNotOpen { .. }) => panic!("it should not have tried to open anything"),
         Err(fault) => {
             let said = fault.to_string();
-            match fault {
-                Error::NoPorts | Error::NoMidi { .. } => {
-                    // No MIDI where the test runs. That is a valid outcome of this test,
-                    // and the message must still be useful.
-                    assert!(said.len() > 30, "the message said too little: {said}");
-                }
-                Error::NoSuchPort { .. } => {
+            assert!(
+                said.contains(wanted),
+                "it should name what was asked for: {said}"
+            );
+            for port in &present {
+                assert!(
+                    said.contains(port.as_str()),
+                    "it should list {port:?}, which is present: {said}"
+                );
+            }
+        }
+    }
+}
+
+/// The port `listen` opens, chosen from those listed, with every outcome reached without a MIDI
+/// system: a port named is the first whose name contains what was asked for, ignoring case on both
+/// sides; one not found is refused, naming it and listing what is present, whether or not anything
+/// is; and with nothing named, the first real keyboard is chosen, and an empty list is no MIDI
+/// input at all.
+#[test]
+fn the_port_opened_is_chosen_from_those_listed() {
+    let listed = [
+        "Midi Through:Midi Through Port-0 14:0".to_owned(),
+        "KOMPLETE KONTROL M32:KOMPLETE KONTROL M32 MIDI 1 28:0".to_owned(),
+    ];
+    assert_eq!(
+        choose_port(Some("Kontrol m32"), &listed).ok(),
+        Some(1),
+        "part of a name, in a case of its own, finds the port"
+    );
+    assert_eq!(
+        choose_port(Some("midi"), &listed).ok(),
+        Some(0),
+        "where two names contain what was asked for, the first is chosen"
+    );
+    assert_eq!(
+        choose_port(None, &listed).ok(),
+        Some(1),
+        "with nothing named, the first real keyboard is chosen, not the loopback"
+    );
+    let nothing = choose_port(None, &[]);
+    assert!(
+        matches!(nothing, Err(Error::NoPorts)),
+        "nothing named and nothing listed is no MIDI input, and it said {nothing:?}"
+    );
+
+    for present in [&listed[..], &[]] {
+        match choose_port(Some("Keystation"), present) {
+            Err(fault @ Error::NoSuchPort { .. }) => {
+                let said = fault.to_string();
+                assert!(
+                    said.contains("Keystation"),
+                    "it did not name the port: {said}"
+                );
+                for port in present {
                     assert!(
-                        said.contains("no keyboard has this name"),
-                        "it should name what was asked for: {said}"
+                        said.contains(port.as_str()),
+                        "it did not list {port:?}: {said}"
                     );
                 }
-                Error::WouldNotOpen { .. } => panic!("it should not have tried to open anything"),
             }
+            other => panic!("a port not listed must be refused by name, and gave {other:?}"),
         }
     }
 }
@@ -102,13 +149,30 @@ fn closing_the_connection_releases_the_port() {
 
 /// The faults tell the player what to act on: with no MIDI input found, to check the keyboard's
 /// connection; with a port that will not open, the port's name and what the MIDI system said,
-/// without guessing that another program holds it.
+/// without guessing that another program holds it; and with a port named where the MIDI system
+/// will not start, the port's name and what the MIDI system said. `listen` gives that fault only
+/// where there is no MIDI system, as on the continuous-integration runner, where
+/// `a_keyboard_name_that_does_not_exist_is_refused` drives it.
 #[test]
 fn every_fault_says_what_to_do_about_it() {
     let no_ports = Error::NoPorts.to_string();
     assert!(
         no_ports.contains("Check the keyboard is connected"),
         "the no-keyboard message should say to check the keyboard's connection: {no_ports}"
+    );
+
+    let no_midi = Error::NoMidi {
+        wanted: Some("the M32".to_owned()),
+        because: midir::InitError,
+    }
+    .to_string();
+    assert!(
+        no_midi.contains("the M32"),
+        "it did not name the port: {no_midi}"
+    );
+    assert!(
+        no_midi.contains(&midir::InitError.to_string()),
+        "it did not pass on what the MIDI system said: {no_midi}"
     );
 
     let refused = Error::WouldNotOpen {
