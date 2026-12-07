@@ -13,8 +13,8 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 8, 2026-11-14, Vel sens only reduces level; edition 7, the envelope's four levels read in decibels as Level does; edition 6, the Envelope group's All Ops switch; the rest as part of `CMP.UI` edition 27, from which this text was moved without a change to any guarantee; additions of 2026-11-21 |
-| Implemented | complete, in `crates/ui/src/show.rs`, `controls.rs`, `pitch.rs`, `envelope.rs` and `keyboard.rs`, the commands in `crates/ui/src/run/operator.rs`, `tuning.rs` and `level_scaling.rs`, and the page in `crates/ui/ui/` |
+| Human review | accepted: edition 8, 2026-11-14, Vel sens only reduces level; additions of 2026-11-21 |
+| Implemented | complete, in `crates/ui/` |
 | Tested | by machine, in part — every postcondition names the test that asserts it, or says that nothing does |
 
 **Current edition:** 8
@@ -132,8 +132,8 @@ The narrowed dials and the two switches (`CAP.ENGINE.WAVE.FOLD`):
   is reached by a control drawn in the Waveform group, by
   `the_patch_panel_holds_what_a_patch_saves`.
 
-The four are named for what they do. Their former names are listed because the engine's code and
-the patch file still call the Knot `interior`, and because the former names mean different things:
+The four are named for what they do. Their former names are listed because the patch file still
+calls the Knot `interior`, and because the former names mean different things:
 the new controls are a different set of coordinates on the same sphere, not renamed ones.
 `CAP.ENGINE.WAVE.SINE` owns the conversion and what it guarantees.
 
@@ -162,14 +162,14 @@ The modulation control is labelled `Modulation`.
 
 The four shape controls sit in a block of two by two with the two amounts beside them. The order
 the dials are drawn in is the screen's and is deliberately not the order the engine takes them in:
-the engine takes the four shape controls by position, and `buildWaveformSliders` names those
-positions rather than relying on the drawing order, so the two cannot be confused.
+the engine takes the four shape controls by position, and each dial names the position it sets
+rather than relying on the drawing order, so the two cannot be confused.
 
 Bearing wraps, and this is a guarantee about the value rather than about the drawing. It is
-taken as a full turn, so 0 and 1 are the same waveform: measured at the engine's own `sphere_point`
-map the two ends differ by 1.9 × 10⁻¹⁶, a rounding step, while Departure's two ends differ by 0.95.
-How a wrapping control is drawn is `CAP.UI.DIAL.DRAW`'s, and what a gesture does at either end is
-`CAP.UI.BAND`'s. Asserted by `an_angle_control_wraps_at_both_ends`.
+taken as a full turn, so 0 and 1 are the same waveform: measured at the engine's own map from the
+controls to the sphere, the two ends differ by 1.9 × 10⁻¹⁶, a rounding step, while Departure's two
+ends differ by 0.95. How a wrapping control is drawn is `CAP.UI.DIAL.DRAW`'s, and what a gesture
+does at either end is `CAP.UI.BAND`'s. Asserted by `an_angle_control_wraps_at_both_ends`.
 
 ### CAP.UI.OPERATOR.PITCH — one frequency, set by three bands, or fixed, with the imported detune beside it
 
@@ -430,8 +430,8 @@ provides = [
 # an operator's feedback amount.
 #
 # **One dependency is deliberately not listed, and its absence is a known gap.** The Detune either
-# side of an operator's ratio is worked out by `phaisor_engine::op::Detune`, this component's control
-# depends on it, and CMP.ENGINE.OP declares no capability for it at all, so there is nothing to name.
+# side of an operator's ratio is worked out in CMP.ENGINE.OP, this component's control depends on
+# it, and CMP.ENGINE.OP declares no capability for it at all, so there is nothing to name.
 # The code carries no `uses:` line for it either. Recording a dependency on a capability that is not
 # declared is a separate question, not settled here.
 "CAP.UI.OPERATOR.CONTROLS" = [
@@ -475,7 +475,12 @@ provides = [
 
 The rule `CMP.UI` sets holds here: every capability gets a test on its own and a test of it working
 with what it consumes. The envelope's and the keyboard level scaling's tests are named in their own
-postconditions above.
+postconditions above. The three screen tests named here, `every_tile_sits_on_the_grid`,
+`nothing_is_crowded_against_its_neighbour` and `the_patch_panel_holds_what_a_patch_saves`, need the
+release build of the instrument and a virtual display, so a plain `cargo test` skips them, as it
+does `every_sound_in_your_own_sound_directory_plays_the_same_on_the_narrowed_dials`, which reads the
+patch directory of whoever runs it; *Running the tests* in `README.md` gives the command that runs
+the three screen tests, and the fourth is run deliberately, by hand.
 
 - **`CAP.UI.OPERATOR.SHOW`, on its own.** `the_drawing_stays_inside_its_box` renders a waveform and
   asserts the outer row and column of the picture carry no ink, which measures 1.0 brightness when

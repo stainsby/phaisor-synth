@@ -6,7 +6,7 @@
     two nearby frequencies do. Nothing was built to make it happen and nothing could be built to stop
     it, so there is no want here to serve.
   - Criterion 3 asked that the screen show a detune a designer can write down and set again. That is
-    a property of the control, and `CAP.UI.OPERATOR.PITCH` already promises it.
+    a property of the control, and the control's specification already promises it.
   - The text below is kept so that a reader can see what was withdrawn.
 - **Earliest release that could fulfil it:** R19
 

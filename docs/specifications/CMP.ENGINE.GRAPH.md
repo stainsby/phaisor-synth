@@ -14,7 +14,7 @@
 |---|---|
 | Specified | complete |
 | Human review | accepted: edition 10, 2026-11-21, the carriers' sum is divided by the total of their Level settings, never by less than one carrier at full Level |
-| Implemented | complete, in `crates/engine/src/graph.rs` and the modules under `crates/engine/src/graph/` |
+| Implemented | complete, in `crates/engine/` |
 | Tested | complete |
 
 **Current edition:** 10
@@ -97,7 +97,7 @@ the routing, between notes and while they sound. Nothing here runs of its own ac
   phase modulation from the operators that modulate it, sums the carriers, and divides the sum by the
   total of the carriers' Level settings counted in carriers at full Level, or by one where that total
   is less than one carrier at full Level. Full Level is the top of the Level dial, the 0.0 dB the
-  player sees: `Level::LOUDEST`, the DX7's full output raised by what the highest Vel sens adds at
+  player sees: the DX7's full output raised by what the highest Vel sens adds at
   maximum velocity. So a single carrier anywhere on the dial is divided by one, and no part of the
   dial is dead. The reason: a quiet carrier barely changes a loud one, where dividing by the number
   of carriers would let a quiet second carrier halve the first; and no set of Level settings makes a
@@ -132,7 +132,7 @@ the routing, between notes and while they sound. Nothing here runs of its own ac
     operator too. Absent, nothing changes by a bit.
   - Which operators are to be computed, as one answer per operator. It is the caller's decision
     and this capability only obeys it; see *True before it is used* for what makes obeying it safe.
-  - The divisor for the carriers' sum, computed by `Divisor::of` from the algorithm, each
+  - The divisor for the carriers' sum, computed from the algorithm, each
     operator's Level setting and the Level of one carrier at full Level, which the renderer gives as
     the top of the Level dial. It is passed in rather than computed from the levels this capability
     receives, because those are the levels at each moment and already include the envelope and
@@ -159,25 +159,24 @@ the routing, between notes and while they sound. Nothing here runs of its own ac
   does not permit skipping an operator that feeds a feedback loop, even though such an operator can
   satisfy all three of its clauses.
 
-  Two helpers satisfy the precondition. `Algorithm::reaching` walks back from the carriers and
-  marks every operator that can reach one, given what each path carries: an operator whose
-  modulation amount is exactly zero sends nothing along its connections, and a carrier at a level of
-  exactly zero adds nothing to the output, so neither is a path. Reading the routing alone would not
-  be enough, because it skips nothing on an imported patch: every one of the thirty-two ready-made
-  algorithms connects all six operators to a carrier, so across the collection of 41 DX7 banks
-  (1,312 patches), all 7,872 operators would be computed at every sample, and 119 of them could not
-  alter one bit of the output.
-  Neither changes what this capability promises: the divisor is computed from the algorithm and
-  the Level settings, not from what is skipped, and a carrier at a Level of zero adds nothing to it,
-  so the divisor does not change and neither does the sound — asserted bit for bit by
-  `skipping_an_operator_that_cannot_be_heard_changes_no_sample` and
+  Two backward walks through the routing satisfy the precondition. The first walks back from the
+  carriers and marks every operator that can reach one, given what each path carries: an operator
+  whose modulation amount is exactly zero sends nothing along its connections, and a carrier at a
+  level of exactly zero adds nothing to the output, so neither is a path. Reading the routing alone
+  would not be enough, because it skips nothing on an imported patch: every one of the thirty-two
+  ready-made algorithms connects all six operators to a carrier, so across the collection of 41 DX7
+  banks (1,312 patches), all 7,872 operators would be computed at every sample, and 119 of them
+  could not alter one bit of the output. Neither changes what this capability promises: the divisor
+  is computed from the algorithm and the Level settings, not from what is skipped, and a carrier at
+  a Level of zero adds nothing to it, so the divisor does not change and neither does the sound —
+  asserted bit for bit by `skipping_an_operator_that_cannot_be_heard_changes_no_sample` and
   `treating_what_carries_nothing_as_no_route_changes_no_sample`.
 
-  The second is `Algorithm::feeding`, the same backward walk from a starting set the caller passes
-  in rather than from the carriers. It serves a walk from the operators with feedback, which are often
-  not carriers at all, so `reaching` finds nothing for them.
+  The second is the same backward walk from a starting set the caller passes in rather than from
+  the carriers. It serves a walk from the operators with feedback, which are often not carriers at
+  all, so the first finds nothing for them.
   `what_feeds_a_loop_is_found_even_when_the_loop_is_not_heard` asserts both halves, including the
-  wrong answer `reaching` gives there, which is the reason the second helper exists.
+  wrong answer the first walk gives there, which is the reason the second exists.
 - **Guaranteed afterwards:**
   - The same inputs and the same memory always give the same value, bit for bit, asserted by
     `the_same_algorithm_gives_the_same_value`. Where any operator has feedback, moments must be

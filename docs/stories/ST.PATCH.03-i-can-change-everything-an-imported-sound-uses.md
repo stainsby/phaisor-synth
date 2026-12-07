@@ -117,9 +117,11 @@ comparing images.
 Criterion 10 is a render with the parameter changed part-way through, examined for a step. Criterion
 11 is a save and a reload with the parameters compared.
 
-Criterion 12 keeps the rest true. `crates/ui/tests/what_is_reachable_on_screen.rs` reads the
-commands the interface registers and asserts the catalogue's two screen columns against them, so a
-control added or removed without the catalogue being updated fails.
+Criterion 12 is checked against the catalogue's two screen columns. A machine check compares the
+catalogue's Editable column with the parameters the interface's setting commands change, as the
+check lists them, and checks that the Shown and Editable totals are the sums of their rows. It
+does not check what is drawn on screen, so no row's Shown entry is checked; only the Shown totals
+are, as sums.
 
 ## What this story does not ask for
 

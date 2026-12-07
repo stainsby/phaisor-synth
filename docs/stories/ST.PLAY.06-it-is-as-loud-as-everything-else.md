@@ -43,9 +43,8 @@ The control is in the left-hand panel that holds the global settings.
    holds six keys together at the highest velocity a keyboard can send on any of HOME's patches,
    **then** nothing clips.
    - The mark is a safe line: the instrument opens at it, and the player turns up past it for more
-     level. `six_keys_at_the_opening_volume_stay_inside_the_range` asserts this on HOME's patches,
-     and `the_opening_volume_keeps_a_note_and_a_full_chord_inside_the_range` on the signal path's
-     own worst case, both without the output peak limiter acting.
+     level. This is checked by machine on HOME's patches, and on the signal path's own worst case
+     for a single note and for a full chord, both without the output peak limiter acting.
 4. **Given** the volume control at its lowest setting, **when** the player plays anything, **then**
    there is silence.
 5. **Given** a note already sounding, **when** the player moves the volume control as fast as it can
@@ -83,10 +82,10 @@ Criterion 7 is withdrawn, so nothing checks it.
 
 For criterion 1, patches whose carriers' Levels total more than the top of the Level dial depart in
 level by design. This instrument divides the carriers' sum by their total Level, counted in
-carriers at the dial's top and never less than one, as `CMP.ENGINE.GRAPH` records; the DX7 adds its
-carriers. Such a patch plays quieter here than on the DX7 by that total over the dial's top. Across
-the collection of 41 DX7 banks that is 836 of 1,312 patches, by a median of 3.1 dB, nine tenths
-within 6.8 dB, and at most 10.3 dB.
+carriers at the dial's top and never less than one; the DX7 adds its carriers. Such a patch plays
+quieter here than on the DX7 by that total over the dial's top. Across the collection of 41 DX7
+banks that is 836 of 1,312 patches, by a median of 3.1 dB, nine tenths within 6.8 dB, and at most
+10.3 dB.
 
 The default Volume is 0 dB, a gain of one, which is 9.5 dB below a gain of three; it sits there so
 that criterion 3 holds. At default settings every patch here is therefore 9.5 dB further below the

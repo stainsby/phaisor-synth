@@ -13,7 +13,7 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 5, 2026-11-14, the top of the operator's Level as the loudest an operator can be, and Feedback's range, given that Vel sens only reduces level; edition 4, the envelope levels in decibels on the Level dial's fader taper; edition 3, the operator's Level in decibels |
+| Human review | accepted: edition 5, 2026-11-14, the top of the operator's Level as the loudest an operator can be, and Feedback's range, given that Vel sens only reduces level |
 | Implemented | complete |
 | Tested | in part — five named tests and two lint rules assert five of the postconditions, wholly or in part; every postcondition says what asserts it, and those asserted by nothing are listed under *How it will be tested* |
 
@@ -27,22 +27,20 @@ below. It is set by dragging, by the mouse wheel, by double-clicking, or by typi
 It is the instrument's principal control: the four waveform controls, the eight envelope
 parameters, the operator's frequency, the master gain, the LFO's five dials, and the rest.
 
-It is a component, not part of one, because it is built by one function, `dial()` in
-`crates/ui/ui/js/dial.js`. It holds state of its own (which of its rings
+It is a component, not part of one, because every dial on the screen is the same control, built
+the same way. It holds state of its own (which of its rings
 is selected) and takes part in state the whole screen shares. It routes five gestures. It consumes
 two capabilities from elsewhere.
 
 It is not the gesture arithmetic: how far a drag moves a value, what Shift does to it, what a wheel
-notch is worth. That is `CAP.UI.BAND` in `crates/ui/src/band.rs`, which this consumes. The dial asks
+notch is worth. That is `CAP.UI.BAND`, which this consumes. The dial asks
 how far a movement should take a value and is told; it never computes it. A second copy of that
 arithmetic in the page is a known source of faults.
 
-**Where it lives.** `crates/ui/ui/js/dial.js`: the `dial()` function and the state of which ring
-on the screen is selected; `crates/ui/ui/js/bands.js` for the bands an ordinary dial is built from;
-`crates/ui/ui/js/dials.js` for the pitch conversions; and `crates/ui/ui/styles/dial.css` for its
-style rules. This departs from the project's rule that a
-child component is a module inside its parent crate, and the departure is recorded rather than
-worked around: that rule is written for Rust and this is not Rust.
+**Where it lives.** In the page's JavaScript and style rules in `crates/ui/`, not in a Rust module.
+This departs from the project's rule that a child component is a module inside its parent crate, and
+the departure is recorded rather than worked around: that rule is written for Rust and this is not
+Rust.
 
 ## What drives it
 
@@ -58,8 +56,6 @@ No drawing: every dial here is built, and the screen as built shows it.
 
 - It lays out on the grid and computes no size of its own. The tile, the padding and the scaling
   factor are `CAP.UI.LAYOUT`'s.
-- The content security policy silently drops a `style` attribute. A dial's size and its cell's
-  span are classes, never values written onto an element.
 - It must be legible at every scaling factor, so every length that styles it is multiplied by
   the factor. A border is the exception and does not scale.
 - The screen measurement must be able to see it. The instrument can be asked to render once and
@@ -100,7 +96,7 @@ No drawing: every dial here is built, and the screen as built shows it.
     is at least the ring's stroke width, or none are drawn. This is a rule rather than a number, and
     it is what leaves the pitch control with no marks without anything saying "no marks" for it.
     Asserted by nothing.
-  - A ring takes its family's colour from the class its cell carries, and amber where the
+  - A ring takes its family's colour from the family its cell is marked with, and amber where the
     control belongs to no family. Every control on the screen belongs to one of the four families,
     so the fallback is not reached at present; it stays because the next control
     added may need it. Asserted by nothing.
@@ -140,13 +136,13 @@ No drawing: every dial here is built, and the screen as built shows it.
     - The envelope's four levels read in decibels below full, to a tenth, or `off`, on the same
       fader taper as the operator's Level: the travel cubed is the amplitude asked for, so a
       quarter, a half and three quarters of the travel read as Level does there. The amplitude set
-      is the nearest of the DX7's envelope levels, through the same table the import uses
-      (`phaisor_patch::dx7::envelope_strength`), so the amplitudes a patch holds, and so every
-      patch, are unchanged by the reading, and every reading types back exactly. Those levels are
-      about 1.5 dB apart, so a wheel notch on either ring moves the level one of them up or down.
-      The lowest, about −89.9 dB, is where the engine's envelope gives silence, and reads `off`. A
-      level typed in decibels, with the unit or without it, sets the nearest; `off` sets the lowest.
-      Asserted by `the_envelope_level_dials_are_faders_in_decibels` and by the typed-back test.
+      is the nearest of the DX7's envelope levels, through the same table the import uses, so the
+      amplitudes a patch holds, and so every patch, are unchanged by the reading, and every reading
+      types back exactly. Those levels are about 1.5 dB apart, so a wheel notch on either ring moves
+      the level one of them up or down. The lowest, about −89.9 dB, is where the engine's envelope
+      gives silence, and reads `off`. A level typed in decibels, with the unit or without it, sets
+      the nearest; `off` sets the lowest. Asserted by
+      `the_envelope_level_dials_are_faders_in_decibels` and by the typed-back test.
     - A setting in a real unit reads in it: the pitch bend Range and Transpose in semitones,
       shown as `2 st` and read the same typed with the unit or without it, which the DX7 also has;
       and, where the DX7 has no such setting, the pitch control's detune ring in cents, a fixed
@@ -158,7 +154,7 @@ No drawing: every dial here is built, and the screen as built shows it.
       waveform's three angles in degrees — Departure (α) 0 to 90, Tilt (γ) 0 to 180, Bearing (β) 0
       to 360 — because the engine turns Departure and Tilt through half a turn and Bearing through a
       whole one, and Departure's dial stops a quarter turn from the sine, the narrowed dial of
-      `CAP.ENGINE.WAVE.FOLD` (`crates/ui/src/controls.rs`, `TOPS`).
+      `CAP.ENGINE.WAVE.FOLD`.
     - A setting with no real unit reads as a plain number that types back exactly: Feedback,
       0.0000 to 1.3000, the amount of its own output by which an operator's phase is modulated, at
       maximum velocity, the top set so that every imported DX7 feedback (at most 1.2976, raised by
@@ -278,6 +274,9 @@ Five named tests and two lint rules pass in the verification command. The two te
 virtual display, so they are marked ignored and the verification command runs them with
 `--ignored`; without either, each fails. The verification command builds the release binary
 first.
+`every_reading_from_the_dx7_collection_typed_back_gives_the_setting_it_was_read_from` needs a
+collection of DX7 banks, so a plain `cargo test` skips it too; *Running the tests* in
+`README.md` gives the command that runs it over a collection.
 
 | Postcondition | Test |
 |---|---|
@@ -307,5 +306,5 @@ a browser driving the page.
 - **Where a ring's tick marks are.** `CAP.UI.MARKS`.
 - **The grid.** `CAP.UI.LAYOUT`; a copy here would duplicate it.
 - **What any particular dial sets.** A dial does not know what it is a dial of.
-- **The split slider.** It is a native range input, not one of these, and making it a dial would
+- **The split slider.** It is a standard slider, not a dial, and making it a dial would
   change a control that is already settled.

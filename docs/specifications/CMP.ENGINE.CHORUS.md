@@ -13,8 +13,8 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 3, 2026-12-07, past the end of a shorter first buffer the second is silenced; edition 2, 2026-11-06, a block arriving with two channels |
-| Implemented | complete, in `crates/engine/src/chorus.rs` |
+| Human review | accepted: edition 3, 2026-12-07, past the end of a shorter first buffer the second is silenced |
+| Implemented | complete, in `crates/engine/` |
 | Tested | complete — eight unit tests, six integration tests in `CMP.IO`, and one cost measurement |
 
 **Current edition:** 3
@@ -58,8 +58,7 @@ on this path does.
 - Off is bypass, bit for bit. The block is not touched, no second channel is produced, and the
   signal path is exactly what it is without this component. This is `ST.PLAY.18`'s first criterion,
   and it protects every saved patch.
-- It runs on the audio thread and is allocation-free. Both delay lines are allocated once, sized
-  for the longest delay any setting uses at the granted sample rate.
+- It runs on the audio thread and is allocation-free.
   `producing_samples_asks_for_no_memory`, in `CMP.ENGINE.RENDER`, counts allocations through both
   ways of applying it and requires none.
 - Nothing steps. A change of setting moves the delay, and switching off removes the copy. Both
@@ -106,21 +105,19 @@ on this path does.
     faded out it no longer touches the block, and silence in gives silence out.
   - A block arriving with two channels is chorused channel by channel: each channel's delay is fed
     that channel's own input, two equal channels give bit for bit what one channel gives, and off and
-    faded out neither channel is touched — `two_sides_are_each_chorused_from_their_own`. This is the
-    second entry point, `apply_to_both`; the first takes one channel and copies it to both before the
-    same work.
-  - Every setting has a number, 0 for off, 1 for I and 2 for II, converted both ways by `TryFrom<u8>`
-    and `From<ChorusMode> for u8`, and a number past the end is refused rather than taken as another
-    setting — `every_setting_is_reachable_by_its_place`. A caller reading a stored or handed-over
-    number takes a refused one as off.
+    faded out neither channel is touched — `two_sides_are_each_chorused_from_their_own`.
+  - Every setting has a number, 0 for off, 1 for I and 2 for II, and a number past the end is
+    refused rather than taken as another setting — `every_setting_is_reachable_by_its_place`. A
+    caller reading a stored or handed-over number takes a refused one as off.
   - No setting shifts pitch by more than a quarter of a semitone —
     `no_setting_moves_the_pitch_further_than_a_chorus_should`. The test checks the arithmetic on
     sweep and rate rather than measuring the output, because that arithmetic is what nothing else
     checks.
 - **How it fails:** it does not. Where the two buffers differ in length, the chorus is applied as
-  far as the shorter goes. Past that point `apply`'s right-channel buffer is filled with silence, so
-  a caller never hears stale samples; any other remainder holds the signal as it stood. Nothing in
-  the instrument passes buffers of unequal length, and no test asserts this.
+  far as the shorter goes. Past that point, where the block arrived as one channel, the
+  right-channel buffer is filled with silence, so a caller never hears stale samples; any other
+  remainder holds the signal as it stood. Nothing in the instrument passes buffers of unequal
+  length, and no test asserts this.
 
 ## What it depends on
 

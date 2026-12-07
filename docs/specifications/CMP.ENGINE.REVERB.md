@@ -13,8 +13,8 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 3, 2026-12-01, an output peak limiter in `CMP.IO` keeps the output inside full scale; edition 2, 2026-11-06, the stereo reverb and its width |
-| Implemented | complete, in `crates/engine/src/reverb.rs` |
+| Human review | accepted: edition 3, 2026-12-01, an output peak limiter in `CMP.IO` keeps the output inside full scale |
+| Implemented | complete, in `crates/engine/` |
 | Tested | complete — fourteen unit tests, and two integration tests in `CMP.IO` that render a note through the audio path with the reverb bypassed and engaged and compare the output |
 
 **Current edition:** 3
@@ -27,20 +27,24 @@ to a patch. The dry signal is preserved and the reverb is summed with it.
 Eight parallel comb filters, each with a feedback gain and a one-pole lowpass in its feedback path,
 feed four allpass stages in series. The lowpass is the damping; the allpass stages diffuse the
 reflections. They are Freeverb's, which are not true allpass filters: each colours the magnitude
-response, between 1 and 5/3 at the feedback used. The comb and allpass counts are `COMBS` and
-`ALLPASSES` in `crates/engine/src/reverb.rs`; the delay lengths, feedback gains and damping
-coefficient are fixed there.
+response, between 1 and 5/3 at the feedback used. The delay lengths, the allpass feedback gain of
+0.5 and the damping coefficient are fixed; the comb feedback gain is set by Room size, from 0.70 to
+0.98.
 
-Stereo uses four reverberators (`Reverb`). The left channel goes through the left
-reverberator. The right channel goes through three: one with the left reverberator's own delays; one
-whose delays are each longer by the same few samples (`RIGHT_IS_LONGER_BY`, Freeverb's stereo
-spread), which decorrelates its tail while keeping the decay and colour; and one whose delays are
-each moved by an amount of its own (`WIDE_COMBS_MOVED_BY`, `WIDE_ALLPASSES_MOVED_BY`), which changes
-the echo pattern itself rather than delaying it. Width crossfades from the first to the second over
-its lower half and from the second to the third over its upper half. The third reverberator's delays
-were chosen by measurement, recorded beside them, so that no held note rings in it harder than in the
-left reverberator. With the chorus and keyboard spread off, `CMP.IO` feeds both channels the same
-signal.
+Each reverberator has Freeverb's eight comb filters, of 1116, 1188, 1277, 1356, 1422, 1491, 1557
+and 1617 samples, and four allpass filters, of 556, 441, 341 and 225 samples. Stereo uses four
+reverberators. The left channel goes through the left reverberator. The right
+channel goes through three: one with the left reverberator's own delays; one whose delays are each
+23 samples longer, about 0.52 ms (Freeverb's stereo spread), which decorrelates its tail while
+keeping the decay and colour; and one whose comb delays are moved, in that order, by −61, +79, −23,
++113, −97, +41, −71 and +53 samples and whose allpass delays by −37, +59, −27 and +43 samples,
+which changes the echo pattern itself rather than delaying it. Every delay and offset here is in
+samples at 44.1 kHz, scaled to the sample rate in use. Width crossfades from the first to the second
+over its lower half and from the second to the third over its upper half. The third reverberator's
+delays were chosen by measurement among five candidate sets: with a full-scale note held at the
+largest room size, at eight pitches from A2 to C5, the most it adds to the peak is 0.45 of full
+scale, against 0.84 through the left reverberator.
+With the chorus and keyboard spread off, `CMP.IO` feeds both channels the same signal.
 
 It is implemented here rather than taken from a dependency. The project takes numerical and
 linear-algebra code from existing Rust crates, and a reverb is neither: it is a synthesis feature,
@@ -63,16 +67,15 @@ width — belong to `CMP.UI`.
 ## Constraints it must hold under
 
 - It runs on the audio thread: allocation-free, lock-free, and with no operation that can fail.
-  The delay lines are allocated once when the player is constructed, sized from the granted sample
-  rate. `producing_samples_asks_for_no_memory`, in `CMP.ENGINE.RENDER`, counts allocations through
+  `producing_samples_asks_for_no_memory`, in `CMP.ENGINE.RENDER`, counts allocations through
   the stereo reverb and requires none.
 - A wet mix of zero is bypass, not attenuation. At the default setting the block is returned
   untouched, bit for bit, with no arithmetic performed on it. This makes the default free, and keeps
   every patch's output, while the reverb is off, bit for bit what it is without a reverb.
 - Three parameters and no more: the reverb is deliberately basic. Width is self-contained, so that
   it can be removed without touching the rest. Damping, diffusion, the input gain into the comb
-  bank, and the comb and allpass tunings are fixed in the component. Width opens at a half
-  (`OPENING_WIDTH`), the moderate width, and a saved reverb setting without a width is given it.
+  bank, and the comb and allpass tunings are fixed in the component. Width opens at a half,
+  the moderate width, and a saved reverb setting without a width is given it.
 
 ## Capabilities it owns
 
@@ -86,9 +89,9 @@ width — belong to `CMP.UI`.
 - **Gives back:** nothing. The two channels are modified in place.
 - **True before it is used:** nothing that the parameters' type does not already hold: the wet mix,
   room size and width are each held within 0 to 1 by their type. The conversions from a plain
-  number, `ReverbSettings::nearest` and `ReverbSettings::with_width`, accept any `f64`, NaN and
-  infinity included: each is clamped, a wet mix that is not a real number is bypass, a room size
-  that is not one is the middle of the range, and a width that is not one is the opening width.
+  number accept any number, NaN and infinity included: each is clamped, a wet mix that is not a real
+  number is bypass, a room size that is not one is the middle of the range, and a width that is not
+  one is the opening width.
 - **Guaranteed afterwards**, each postcondition naming the test that asserts it:
   - At a wet mix of zero both channels are returned unmodified, bit for bit —
     `nothing_is_changed_while_it_is_off`. The default setting rests on this postcondition, so it is

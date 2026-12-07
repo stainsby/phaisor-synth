@@ -45,9 +45,9 @@ tolerance of the others. No interface and no listener are needed.
 Criterion 4 is checked by machine against a bound set by listening. A machine confirms that the
 output is continuous — no sample missing, no sudden step in the waveform — and "sudden" is
 defined: the click bound is 0.01 of the tone's level. In a listening test the threshold lay between
-0.1, inaudible, and 0.3, audible, and the bound is set ten times below the inaudible step. It is
-enforced by `strength_moves_smoothly` and `the_easing_ramp_steps_within_the_click_bound` under the
-verification command. Nothing here waits on a further listening check.
+0.1, inaudible, and 0.3, audible, and the bound is set ten times below the inaudible step. Two
+machine checks enforce it under the verification command. Nothing here waits on a further listening
+check.
 
 How the bounds feel at the keyboard and the screen has not been measured, and is not judged on an
 impression.

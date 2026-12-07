@@ -14,7 +14,7 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 29, 2026-12-07, a HOME file holding only the start of HOME's own contents is written again rather than moved into MY SOUNDS, a directory whose name is not valid UTF-8 is not offered as a bank, and an import into a bank that cannot be read is refused before anything is written, unless replacing is asked for; edition 28, 2026-12-05, the patch file format is contents version 1, the only version read; edition 27, a field present in a patch file but not a value the instrument can use is refused rather than read as its default, and the guarantees name the tests as they now stand; 2026-12-02, HOME's presets carry the keys of the current contents version, renamed by the program, every value unaltered, and every save, rename and removal a player makes survives a power cut once it has returned, and an import once it has finished; additions of 2026-11-21, 2026-11-28 and 2026-11-29; edition 26, 2026-11-14, HOME loses nothing put into it by hand and asks nothing; edition 25, the same day, replacing a patch always asks first, and no bank is ever replaced wholesale |
+| Human review | accepted: edition 29, 2026-12-07, a HOME file holding only the start of HOME's own contents is written again rather than moved into MY SOUNDS, a directory whose name is not valid UTF-8 is not offered as a bank, and an import into a bank that cannot be read is refused before anything is written, unless replacing is asked for |
 | Implemented | complete, in `crates/patch/` |
 | Tested | complete |
 
@@ -341,9 +341,8 @@ reference renderer does not implement it, so no comparison against the reference
 - **Grouping.** Those items are grouped for a person by this capability, not by the command that
   prints them. The same handful of items recurs across a whole bank, so what a reader needs is each
   item once with every patch it affects named beside it, rather than thirty-two copies of five
-  sentences. That grouping lives here — `shared_across` and `affected_in_words` — because inside the
-  printing command it could not be tested; and a single-voice import never claims that its items
-  affect every patch in the bank. Asserted by
+  sentences. That grouping lives here because inside the printing command it could not be tested;
+  and a single-voice import never claims that its items affect every patch in the bank. Asserted by
   `a_single_sound_import_never_claims_to_speak_for_the_bank` and
   `every_item_is_gathered_once_with_the_sounds_it_affects`.
 
@@ -569,7 +568,7 @@ reference renderer does not implement it, so no comparison against the reference
     moving into or out of, removing and renaming are refused for HOME by the capabilities that do them.
     `ST.PATCH.12` criterion 2. Asserted by `no_write_through_this_component_reaches_home`.
   - HOME holds the maintainer's presets, the ones `ST.PATCH.12` names and no others, each built from
-    its own file in `crates/patch/home/`, at the current contents version, every value as the
+    its own preset file, at the current contents version, every value as the
     maintainer saved it from the instrument; and each file reads and writes back byte for byte.
     `ST.PATCH.12` criteria 1 and 4. Asserted by `home_holds_its_presets_as_given` and
     `every_home_file_reads_and_writes_back_byte_for_byte`. Anything in HOME that is not one of these
@@ -769,8 +768,8 @@ of the contract are a choice rather than a consequence.
 ## What it depends on
 
 **One capability of this project's.** Reading a DX7 voice turns its algorithm number into an
-algorithm, which is `CAP.ENGINE.GRAPH.CLASSIC`'s business and not this component's;
-`crates/patch/src/dx7.rs` calls it directly. Otherwise this component describes a setting, produces no
+algorithm, which is `CAP.ENGINE.GRAPH.CLASSIC`'s business and not this component's. Otherwise
+this component describes a setting, produces no
 sound and reaches no device.
 
 It uses one external component, `X.YAML-RUST2`, to read the text format back.
@@ -814,6 +813,11 @@ provides = [
 
 ## How it will be tested
 
+The six tests named here that read a collection of DX7 banks, each with `dx7_collection` in its
+name, need a collection named by the environment variable `PHAISOR_DX7_COLLECTION`, which the
+project does not supply, so a plain `cargo test` skips them; *Running the tests* in `README.md`
+gives the command that runs them.
+
 - **`a_saved_sound_loads_back_identical`** is the strongest test here and the one the whole component
   rests on. It builds a setting, saves it and loads it back, and compares every field exactly;
   `a_saved_sound_loads_back_identical_in_a_fresh_process` does the same with the load in a separate
@@ -850,10 +854,10 @@ provides = [
   `a_gathering_stopped_part_way_flushes_the_patch_directory_for_the_patches_that_left` does, through
   the same seam, what another instrument does at the flush of MY SOUNDS. Elsewhere in this
   component's own tests nothing is flushed, so that the thousands of saves the race tests make do
-  not each wait for the disk. The components that use this one build their own tests with its
-  `testing` feature, which flushes nothing, for the same reason; the instrument is never built
-  with it. No test here can confirm that a flushed file survives a real power cut; that rests on the
-  file system keeping the promise a flush makes.
+  not each wait for the disk. The tests of the components that use this one flush nothing
+  either, for the same reason; the instrument itself always flushes. No test here can confirm that a
+  flushed file survives a real power cut; that rests on the file system keeping the promise a flush
+  makes.
 - **`a_collection_reports_what_it_could_not_read`** puts one damaged patch among several good ones and
   asserts that the good ones are all listed and the damaged one is reported.
 - **Every message a person could see** is asserted to name the file and say what to do, in the same way

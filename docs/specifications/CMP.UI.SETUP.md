@@ -12,8 +12,8 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 3, 2026-11-13, a device that will not start is reported in this menu and by the Out reading, never on the status bar; the rest as part of `CMP.UI` edition 27, from which this text was moved without a change to any guarantee; additions of 2026-11-21 |
-| Implemented | complete, in `crates/ui/src/devices.rs`, `rates.rs` and `instrument.rs`, the commands in `crates/ui/src/run/setup.rs`, and the page in `crates/ui/ui/` |
+| Human review | accepted: edition 3, 2026-11-13, a device that will not start is reported in this menu and by the Out reading, never on the status bar; additions of 2026-11-21 |
+| Implemented | complete, in `crates/ui/` |
 | Tested | by machine, in part — every postcondition names the test that asserts it, or says that nothing does |
 
 **Current edition:** 3
@@ -168,11 +168,11 @@ runs on the audio thread or makes it wait. Where each control sits and how large
     `ST.PLAY.21`'s criterion 7 states the bar for this screen — started, driven and captured with
     nobody present — which is what those screenshots answer.
   - While the menu is open, a press anywhere outside it closes it and reaches nothing else, and
-    a wheel movement over a control behind it moves nothing: `ST.SCREEN.03`. The page listens for
-    presses before any control does, so a control that stops its own clicks cannot get in first.
-    Asserted by `a_press_behind_the_settings_popup_reaches_nothing`, which presses the algorithm
-    button behind the open menu and requires that nothing is left open. The wheel half is asserted
-    by nothing. The same rule covers every drop-down list, which `CMP.UI.CHOOSER` records.
+    a wheel movement over a control behind it moves nothing: `ST.SCREEN.03`. This holds for every
+    control behind the menu, including one that keeps its own clicks to itself. Asserted by
+    `a_press_behind_the_settings_popup_reaches_nothing`, which presses the algorithm button behind
+    the open menu and requires that nothing is left open. The wheel half is asserted by nothing. The
+    same rule covers every drop-down list, which `CMP.UI.CHOOSER` records.
   - All of the open menu is visible, cut off by no edge of the window and by nothing drawn over
     it (`ST.SCREEN.03` criterion 2). Asserted by `what_a_press_opens_can_actually_be_seen`, which
     opens the cog among the popups it measures against the window.
@@ -216,8 +216,8 @@ runs on the audio thread or makes it wait. Where each control sits and how large
   - With the switch on, a MIDI input that will not open does not stop the sound: the instrument
     starts with no MIDI input, through `CAP.IO.MIDI.LISTEN`'s no-input selection, and plays from the
     computer keyboard alone. No MIDI input is never remembered as the chosen MIDI input. Asserted by
-    `a_missing_midi_input_does_not_stop_the_computer_keyboard`, which drives what `start_playing`
-    does with a MIDI input name no machine has, switch off and on.
+    `a_missing_midi_input_does_not_stop_the_computer_keyboard`, which starts the instrument with a
+    MIDI input name no machine has, switch off and on.
   - The switch is remembered in the file `CAP.UI.REMEMBER` writes, as `computer keyboard`,
     asserted by `everything_it_was_left_set_to_comes_back`. A file without it reads as off and
     counts nothing as lost, so the file's version is unchanged, asserted by
@@ -333,7 +333,10 @@ provides = [
 
 The rule `CMP.UI` sets holds here: every capability gets a test on its own and a test of it working
 with what it consumes. The tests of the rates, the cog menu and Defaults are named in their own
-postconditions above.
+postconditions above. The nine screen tests named here, in
+`crates/tooling/tests/what_the_running_screen_shows/`, need the release build of the instrument and
+a virtual display, and two of them an audio output as well, so a plain `cargo test` skips them;
+*Running the tests* in `README.md` gives the command that runs them.
 
 - **`CAP.UI.SETUP.DEVICES.CHOOSE`, with `CMP.IO`.** Two tests, because the failing path and the
   working path are different guarantees.
@@ -343,9 +346,9 @@ postconditions above.
     instrument follows the choice and remembers it: criterion 5 of `ST.WAVEFORM.04` and criterion 2
     of `ST.PLAY.04`. This is the guarantee the capability exists for; testing only the failure would
     check the safeguard and not the function.
-  - Both drive what the `start_playing` command does, and open only ALSA's null output, which plays
-    nothing and which every Linux machine with ALSA has; where it will not open they fail rather
-    than pass. Opening any other output would take over the player's equipment, so the second
+  - Both start the instrument as pressing Play does, and open only ALSA's null output, which
+    plays nothing and which every Linux machine with ALSA has; where it will not open they fail
+    rather than pass. Opening any other output would take over the player's equipment, so the second
     choice names the null output in other words, and a switch between two real outputs, with the
     audio heard to come from the second, is checked by a person at the running instrument.
 

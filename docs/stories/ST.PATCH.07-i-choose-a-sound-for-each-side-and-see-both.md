@@ -56,8 +56,8 @@ All five can be checked without a person. The interface runs on a virtual displa
   what they say.
 - **Criterion 2** is checked by playing two notes through the audio path and comparing the output
   with the two chosen patches rendered separately.
-- **Criterion 5** is checked by writing the settings file, reading it back, and comparing, which is
-  what `every_split_point_survives_a_save_and_a_load` does for the split point.
+- **Criterion 5** is checked by writing the settings file, reading it back, and comparing. For the
+  split point this is done at both ends and at positions between them.
 
 Whether the layout reads naturally — the slider between the two lists, the choice of marks — cannot
 be settled by machine. It is judged by eye, by a person at the instrument.

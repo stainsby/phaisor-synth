@@ -109,22 +109,20 @@ half a tile out. With the image check unmet, only the first of those two blind s
 
 Criterion 7 is settled by driving the screen rather than by measuring it: the measuring run reports
 which controls are lit as well as where they are, so a machine selects every ring of every dial in
-turn and reads back that exactly one is lit at the end. `only_one_control_is_selected_at_a_time`
-asserts it.
+turn and reads back that exactly one is lit at the end.
 
 - **Criteria 1 and 2** are read straight off the page: each element's position, size and the gaps
   between them, compared with the tile size and the padding.
 - Criterion 6 is not checked by anything. No test asserts where a group's name sits or that the
-  two rules are drawn; `CAP.UI.LAYOUT` states the rule and says nothing asserts it. The two rules are
-  what the eye reads first, so this is a real gap.
+  two rules are drawn. The two rules are what the eye reads first, so this is a real gap.
 - **Criterion 3** compares the list of controls inside the patch panel with the parameters a saved
   patch actually holds, taken from the code that reads and writes a patch file rather than from a
   hand-typed list.
 - **Criterion 4** is checked by shrinking a group's width until its contents cannot fit and reading
-  where they land. `a_group_too_wide_for_its_panel_wraps_whole` does this.
+  where they land.
 - **Criterion 5** compares each button's text width with the button's own width.
 - **Criterion 8** plants a fault in one part and checks that the parts either side are still drawn
-  and the failing part is named: `one_part_failing_leaves_the_others_drawn`.
+  and the failing part is named.
 
 Whether the arrangement is a good one — whether these controls belong in this group, whether this
 group belongs in this panel, whether the screen reads well — cannot be settled by machine. It is

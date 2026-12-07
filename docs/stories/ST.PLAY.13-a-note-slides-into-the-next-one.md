@@ -65,7 +65,7 @@ judgement. Criterion 3's click is measured as every other click in this project 
 are bit-for-bit comparisons, because they say two things must be identical rather than close.
 
 Criterion 7 is checked by holding two keys, pressing a third an octave from each, and reading which
-pitch the new note starts from: `a_new_note_glides_from_the_newest_of_several_held`.
+pitch the new note starts from.
 
 Whether a glide sounds musical rather than mechanical is for the ear alone. It is not written as a
 criterion, because no test could settle it; it is checked by listening.

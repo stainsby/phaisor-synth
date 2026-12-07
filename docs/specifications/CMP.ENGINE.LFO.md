@@ -13,7 +13,7 @@
 |---|---|
 | Specified | complete |
 | Human review | accepted: edition 3, 2026-11-13, a pitch envelope per operator |
-| Implemented | complete, in `crates/engine/src/lfo.rs` and the modules under `crates/engine/src/lfo/`, `pitch_envelope.rs` among them |
+| Implemented | complete, in `crates/engine/` |
 | Tested | complete — forty-nine tests, thirty-six in `crates/engine/src/lfo/tests/` and eleven in `crates/engine/src/lfo/pitch_envelope/tests.rs`, and two on rendered notes in `crates/engine/src/render/tests/lfo_and_pitch.rs` |
 
 **Current edition:** 3
@@ -45,9 +45,8 @@ current phase and restarts neither the LFO nor its delay (`ST.TONE.07` criterion
 still releasing from an earlier phrase keeps that phrase's LFO, so a restart never moves the LFO
 under a note that can still be heard. Each side of a split modulates by its own patch's LFO
 settings, timed from the same phrase. This component holds none of that state: its caller, `CMP.IO`,
-keeps where the phrase began and records it with each note (`HeldNote::lfo_from` in
-`crates/io/src/notes.rs`), and gives each note how long the delay and the LFO have been running
-(`lfo_clock_at` in `crates/io/src/play/voice.rs`).
+keeps where the phrase began and records it with each note, and gives each note how long the delay
+and the LFO have been running.
 
 Both reach the signal as a phase offset, not as a frequency change. Phase is the integral of
 frequency, so a frequency scaled by a modulation factor is a phase offset by the integral of that
@@ -79,12 +78,12 @@ Nothing of this component directly. The LFO's five dials and the pitch envelope'
 
 - It runs on the audio thread: allocation-free, lock-free, and with nothing that can fail. Every
   value is arithmetic on numbers already in hand.
-- A patch using neither pays for neither. Each answers "does this modulate anything" with one
-  comparison, and a patch that uses neither renders bit for bit as it would without them.
-- No constant here is this project's own. Every one was read out of the reference instrument's
-  engine — `lfo.cc` and `dx7note.cc` — and expressed in seconds and hertz, so that this instrument's
-  sample rate never enters. The rate a modulation runs at is part of the patch, and it is the
-  reference's rate.
+- A patch using neither pays for neither, and a patch that uses neither renders bit for bit as it
+  would without them.
+- No constant here is this project's own except the 3 ms ramp below. Every other one was read out of
+  the reference instrument's engine — `lfo.cc` and `dx7note.cc` — and expressed in seconds and
+  hertz, so that this instrument's sample rate never enters. The rate a modulation runs at is part
+  of the patch, and it is the reference's rate.
 
 ## Capabilities it owns
 
@@ -94,7 +93,7 @@ Nothing of this component directly. The LFO's five dials and the pitch envelope'
   has faded in by then.
 - **Serves:** `ST.TONE.07`.
 - **Takes in:** the LFO settings; the moment; and how long the delay and the LFO had each been
-  running when the block began (`LfoClock`), which the caller computes as *What it is* describes.
+  running when the block began, which the caller computes as *What it is* describes.
 - **Gives back:** a phase from 0 to 1, and a delay fraction from 0 to 1.
 - **True before it is used:** nothing. Every setting is held inside its range on the way in, and a
   setting above the reference instrument's own range is refused rather than wrapped.
@@ -213,15 +212,15 @@ Nothing of this component directly. The LFO's five dials and the pitch envelope'
     and the larger of it and the patch's own delayed depth is used —
     `a_control_depth_comes_in_at_once_and_the_sounds_own_still_waits`, as for pitch.
   - A discontinuity in the LFO waveform does not click. The square, both saws and sample-and-hold
-    have discontinuities. The reduction crosses each one with a linear ramp over a fixed short time
-    after it, `EDGE` in `crates/engine/src/lfo/prepared.rs`, rather than between two samples, so an operator's
-    level never changes faster than the click bound, at the highest sensitivity, the greatest depth
-    and the fastest rate. Asserted on a rendered note by
-    `a_jumping_lfo_waveform_does_not_click_in_amplitude`, in `crates/engine/src/render/tests/lfo_and_pitch.rs`; that the
-    ramp meets the waveform at both ends and is the waveform itself everywhere else, by
+    have discontinuities. The reduction crosses each one with a linear ramp over 3 ms
+    after it, rather than between two samples, so an operator's level never changes faster than the
+    click bound, at the highest sensitivity, the greatest depth and the fastest rate. Asserted on a
+    rendered note by `a_jumping_lfo_waveform_does_not_click_in_amplitude`, in
+    `crates/engine/src/render/tests/lfo_and_pitch.rs`; that the ramp meets the waveform at both ends
+    and is the waveform itself everywhere else, by
     `each_jump_is_crossed_and_joins_the_shape_on_both_sides`. Pitch modulation is not ramped: a
-    discontinuity in pitch changes the frequency and not the value of any sample, as on the reference
-    instrument.
+    discontinuity in pitch changes the frequency and not the value of any sample, as on the
+    reference instrument.
 - **How it fails:** it does not.
 - **What it reaches.** The reduction applies to an operator's output as a carrier, as a modulator,
   and in its own feedback. Tremolo on a modulator therefore reduces its modulation as well as its
@@ -265,10 +264,9 @@ Nothing of this component directly. The LFO's five dials and the pitch envelope'
 
 ## What it depends on
 
-Nothing inside this project. It takes a moment and a set of settings and answers from them. It
-uses `CMP.ENGINE.OP`'s `Moment` as the type that carries a moment, which is a value rather than a
-behaviour and so is not a consumed capability; `CMP.ENGINE.REVERB` treats the sample rate it is given
-the same way.
+Nothing inside this project. It takes a moment and a set of settings and answers from them. The
+moment is in the form `CMP.ENGINE.OP` defines, which is a value rather than a behaviour and so is
+not a consumed capability; `CMP.ENGINE.REVERB` treats the sample rate it is given the same way.
 
 ## Wiring, in a form a program can read
 

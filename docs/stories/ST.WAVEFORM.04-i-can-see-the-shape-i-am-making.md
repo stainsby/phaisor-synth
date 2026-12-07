@@ -62,8 +62,7 @@ confirming that the audio follows is automatic; a machine with only one output c
 and the test reports itself as skipped rather than as a pass.
 
 Criterion 7 is measured by machine and judged by nobody. The time from an interaction to the drawing
-having caught up is measured by `CAP.TOOLING.BENCHMARK`, under load, on a named machine. No bound is
-set.
+having caught up is measured under load, on a named machine. No bound is set.
 
 Criterion 7 is therefore measured and recorded, not enforced, and `ST.PLAY.01`'s criterion 4 is
 treated the same way. It is a screen behaviour, and nothing reads an image of the screen for it, so

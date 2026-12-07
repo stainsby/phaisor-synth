@@ -13,8 +13,8 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 3, 2026-12-05, `CAP.TOOLING.DEMO.INSPECT` covers only which parts of an image are one flat colour, the one judgement of an image the product itself makes; the rest of the text as in edition 2 |
-| Implemented | complete, in `crates/tooling/src/soundfile.rs`, `capture.rs` and `inspect.rs` |
+| Human review | accepted: edition 3, 2026-12-05, `CAP.TOOLING.DEMO.INSPECT` covers only which parts of an image are one flat colour, the one judgement of an image the product itself makes |
+| Implemented | complete, in `crates/tooling/` |
 | Tested | complete |
 
 **Current edition:** 3
@@ -149,8 +149,7 @@ bear hardest here:
 
 - `CAP.UI.RUN`, from `CMP.UI`, for `CAP.TOOLING.DEMO.CAPTURE`: a capture starts the built
   interface and waits for what its `--drawn` option writes. This is a dependency on the built
-  program, not a build-time one: `crates/tooling` does not name `phaisor-ui` in its `Cargo.toml`
-  and should not, because it runs the program rather than linking it.
+  program, not a build-time one, because a capture runs the program rather than linking it.
 - Nothing else. In particular no library is adopted for writing an audio file or reading an image:
   both are short pieces of fixed formatting, specific to this component, and the project's rule is
   to reuse what fits rather than to take on a dependency for its own sake. If either needs more than
@@ -170,8 +169,8 @@ provides = [
 # A capture starts the built interface and waits for its `--drawn` report. **Starting another
 # component's built program counts as a dependency**: the capture stops working the moment the
 # interface changes what it reports, which is what a dependency means. **What is deliberately not
-# claimed is a build-time dependency**: `crates/tooling` does not name `phaisor-ui` in its
-# `Cargo.toml` and should not, because it runs the built program rather than linking it.
+# claimed is a build-time dependency**, because a capture runs the built program rather than
+# linking it.
 "CAP.TOOLING.DEMO.CAPTURE" = ["CAP.UI.RUN"]
 
 # Every capability here presents or checks. Each makes another component's delivery audible or
@@ -186,7 +185,10 @@ provides = [
 ## How it will be tested
 
 The rules `CMP.TOOLING` sets for testing all its parts apply here, including where the numbers the
-guarantees above depend on are kept.
+guarantees above depend on are kept. `capturing_leaves_nothing_running` needs Xvfb and xdotool, and
+`every_control_has_something_drawn_in_the_photograph` needs those, ImageMagick and the release build
+of the instrument, so a plain `cargo test` skips both; *Running the tests* in `README.md` gives the
+command that runs them.
 
 | Test | What it establishes |
 |---|---|

@@ -55,8 +55,7 @@ The pitch wheel is not the mod wheel, which sits beside it and is the subject of
    comes back.
    - The switch is this instrument's own; the DX7 has none. It is not the same as a range of zero:
      a range of zero does not stop a stepped bend, because a stepped bend ignores the range, and it
-     loses the range the player had. Asserted by
-     `a_switched_off_wheel_bends_nothing_and_forgets_nothing`.
+     loses the range the player had. This is checked by machine.
 7. **Given** an operator is in fixed-frequency mode rather than following the key, **when** the
    wheel moves, **then** that operator does not move. This is the unwanted case: bending a
    fixed-frequency operator would change the timbre rather than the pitch.

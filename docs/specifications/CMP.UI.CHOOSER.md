@@ -30,17 +30,17 @@ native `<select>`, because a native one draws its own popup outside the page, ca
 it, and cannot be inspected by the screen tests. And it holds screen-wide state: opening one closes
 every other, on a screen carrying several of them and a settings popup over the same layout.
 
-**Where it lives.** `crates/ui/ui/js/chooser.js`: the `chooser()` function; `caret()` in
-`crates/ui/ui/js/buttons.js`; their style rules in `crates/ui/ui/styles/chooser.css`; and
-`crates/ui/ui/js/popups.js`, which carries the screen-wide state of what is open. This
-departs from the project's rule that a child component is a module inside its parent crate, and
+**Where it lives.** In the page's JavaScript and style rules in `crates/ui/`, not in a Rust module.
+This departs from the project's rule that a child component is a module inside its parent crate, and
 the departure is recorded rather than worked around: that rule is written for Rust and this is not
 Rust.
 
 ## What drives it
 
-Called on demand, with one exception: a click anywhere on the screen closes every open list, so it
-also responds to a document-level handler rather than only to the capability that built it.
+Called on demand, and also by the page itself, which watches while a list is open: a press
+elsewhere on the screen closes the list and reaches nothing else, as *Guaranteed afterwards*
+states; Escape closes it and returns the keyboard focus to its button; and a turn of the mouse
+wheel elsewhere is held, so that it moves nothing behind the list, and leaves the list open.
 
 ## What the person will see
 

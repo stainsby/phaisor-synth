@@ -13,7 +13,7 @@
 |---|---|
 | Specified | complete |
 | Human review | accepted as part of `CMP.UI` edition 27, from which this text was moved without a change to any guarantee, with the additions of 2026-11-21 |
-| Implemented | complete, in `crates/ui/src/wire.rs` and `crates/ui/src/wire/draw.rs`, the commands in `crates/ui/src/run/algorithm.rs`, and the page in `crates/ui/ui/` |
+| Implemented | complete, in `crates/ui/` |
 | Tested | by machine, in part — every postcondition names the test that asserts it, or says that nothing does |
 
 **Current edition:** 1
@@ -235,7 +235,10 @@ provides = [
 The rule `CMP.UI` sets holds here: every capability gets a test on its own and a test of it working
 with what it consumes. Each is named in the postcondition it asserts, above.
 `the_wiring_drawn_is_the_wiring_played` is the test of `CAP.UI.ALGORITHM.WIRE` with the engine: it
-reads the picture as data and compares it against the graph the audio thread holds.
+reads the picture as data and compares it against the graph the audio thread holds. The five
+screen tests named here, in `crates/tooling/tests/what_the_running_screen_shows/`, need the release
+build of the instrument and a virtual display, so a plain `cargo test` skips them; *Running the
+tests* in `README.md` gives the command that runs them.
 
 ## What is deliberately not here
 

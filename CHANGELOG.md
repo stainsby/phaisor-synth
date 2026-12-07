@@ -24,6 +24,14 @@ release", below, and the changes listed here, made after those stages.
   1.5 ms of latency.
 - Keyboard and screen-reader access: every control has a role and an accessible name, dials and
   lists step with the arrow keys, and dialogs are announced as dialogs.
+- Rename and Delete beside Save, for the patch being edited. Delete asks first, then loads the first
+  patch in the bank, or HOME's Piano if the bank is left empty. New is green, Save and Rename blue
+  and Delete red.
+- Defaults in the Settings menu: after asking, it puts Oversampling, Polyphony, Concert tuning,
+  Computer keys and every Note cutoff setting back to a new instrument's, and leaves In, Out and
+  Window size as they are.
+- With several operators selected, Vel sens, LFO depth and each keyboard scaling control give every
+  selected operator that one setting, and each operator keeps its own other settings.
 - Third-party licence notices for everything the program is built from, in `THIRD-PARTY-NOTICES`.
 
 ### Changed
@@ -43,9 +51,16 @@ release", below, and the changes listed here, made after those stages.
 - The envelope graph holds still while notes play.
 - Patch files use plain names in the standard Linux folders.
 - Faster bank listing.
-- All Ops applies to both envelopes and to keyboard level scaling.
+- All Ops applies to both envelopes, and to keyboard level scaling together with Vel sens.
 - The screen uses the terms other synthesisers use.
 - Volume opens at its unity mark, 0.0 dB.
+- The carriers' sum is divided by their total Level, counted in carriers at full Level and never by
+  less than one, so no setting of the carriers' Levels, keyboard level scaling's raise aside, makes a
+  patch louder than one carrier at full Level. A DX7 patch whose carriers' Levels total more than
+  one carrier at full Level is quieter, against the other patches, than it is on the DX7, by a
+  factor of that total: 836 of the 1,312 patches in a collection of 41 DX7 banks, by a median of
+  3.1 dB and at most 10.3 dB.
+- An operator from New, Add op or Reset op starts at full Level, 0.0 dB, the top of its dial.
 
 ### Fixed
 

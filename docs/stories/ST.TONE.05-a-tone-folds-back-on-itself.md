@@ -45,8 +45,8 @@ note opens bright and settles as it decays, without the player doing anything.
 
 ## How this could be checked by machine
 
-All four criteria can be checked by machine, on the samples themselves, and each already has a test
-named in `docs/specifications/CMP.ENGINE.OP.md` beside the capability that serves this story.
+All four criteria can be checked by machine, on the samples themselves, and each already has a test,
+which the specification names.
 
 Criterion 1 is the strictest and the cheapest: with feedback at zero the samples must be bit for bit
 what the same operator produces with no feedback at all, so it is an equality check and not a

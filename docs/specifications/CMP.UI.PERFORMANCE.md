@@ -13,8 +13,8 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 3, 2026-11-13, the Pitch envelope group's All Ops switch; the rest as part of `CMP.UI` edition 27, from which this text was moved without a change to any guarantee |
-| Implemented | complete, in `crates/ui/src/instrument.rs`, the commands in `crates/ui/src/run/performance.rs` and `modulation.rs`, and the page in `crates/ui/ui/` |
+| Human review | accepted: edition 3, 2026-11-13, the Pitch envelope group's All Ops switch |
+| Implemented | complete, in `crates/ui/` |
 | Tested | by machine, in part — every postcondition names the test that asserts it, or says that nothing does |
 
 **Current edition:** 3
@@ -38,9 +38,8 @@ whole screen.
 
 1. The portamento control has five buttons, one for each of the instrument's five distinct modes:
    off; glide on every note; stepped glide on every note; and the two legato modes, which act only
-   when the next key goes down before the last comes up, one gliding and one stepped. They are
-   `GLIDE_CHOICES` in `crates/ui/src/instrument.rs`. The names of the two legato modes are
-   provisional; each must fit a half-tile button.
+   when the next key goes down before the last comes up, one gliding and one stepped. The names of
+   the two legato modes are provisional; each must fit a half-tile button.
 2. Neither the reverb nor the chorus has a Mix dial. The reverb is set by its three dials
    (detail 6) and the chorus by its run of switches.
 3. The order of the three mod wheel destinations is not fixed. LFO Pitch is shown first, but this
@@ -81,7 +80,7 @@ different reasons: how the instrument sounds against how it is played.
 - **Takes in:** which setting, and where a person put its control.
 - **Gives back:** the settings as they now stand, each as the whole number the reference instrument
   holds, together with the largest each may be and the value each opens on. The count is not stated
-  here, because a count in the text goes out of date as commands are added.
+  here, because a count in the text goes out of date as settings are added.
 - **True before it is used:** nothing. A value arriving from the screen may be any real number at
   all, including one that is not a number.
 - **Guaranteed afterwards**, each part asserted by a named test:
@@ -104,7 +103,7 @@ different reasons: how the instrument sounds against how it is played.
     comes back after a restart at the value it was left at —
     `the_interface_comes_back_set_the_way_it_was_left`. A Spread that is not a real number is off.
     So is the reverb's Width, at three widths, and it is kept when Reverb level or Room size is
-    moved, which is a different command; it comes back after a restart in the same test. The
+    moved; it comes back after a restart in the same test. The
     instrument opens with Spread at a third and Width at a half, asserted in the first.
   - A patch loaded from a file puts its own LFO and pitch envelope on the pane, and what the pane
     shows is what is played —
@@ -127,8 +126,7 @@ different reasons: how the instrument sounds against how it is played.
     `the_shift_is_held_inside_the_range_the_format_allows` — and survives a save and a reload onto
     the pane — `the_shift_is_saved_and_comes_back_onto_the_pane`. The range is the format's and is
     not written here, under this project's rule that a specification states the guarantee and the
-    test owns the number; the patch format and the player hold it in one type,
-    `phaisor_engine::op::Transpose`, whose range is held by
+    test owns the number; the patch format and the player share one range, held by
     `the_range_is_the_furthest_transpose_either_way` and
     `the_nearest_transpose_is_rounded_and_held_inside_the_range`.
   - The Pitch envelope group's All Ops switch, a lit switch in the
@@ -331,6 +329,9 @@ provides = [
 The rule `CMP.UI` sets holds here: every capability gets a test on its own and a test of it working
 with what it consumes. Each is named in the postcondition it asserts, above; the tests that render
 audio are the ones that test a setting with what it consumes.
+`nothing_in_the_dx7_collection_changes_while_every_control_is_at_rest` reads a collection of DX7
+banks, which the project does not supply, so a plain `cargo test` skips it; *Running the tests* in
+`README.md` gives the command that runs it.
 
 ## What is deliberately not here
 

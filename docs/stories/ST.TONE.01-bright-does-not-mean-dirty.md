@@ -52,9 +52,9 @@ musical option to make a test pass.
 
 The level is 30 dB below the note, set by listening. In listening tests at measured levels,
 aliasing was audible at 23.2 dB below the note and not at 25.0, consistently across two pitches;
-the bar sits one step of margin further down. Criterion 3 is enforced over the
-clean range by `folding_stays_below_the_bar_inside_the_clean_range`, whose checked-in membership
-list may grow as the engine improves but shrinks only with the maintainer's approval.
+the bar sits one step of margin further down. Criterion 3 is checked by machine over the clean
+range. The checked-in list of the cases inside that range may grow as the engine improves but
+shrinks only with the maintainer's approval.
 
 Criterion 5 excludes the roughest setting, because criterion 4 already states that it is a choice
 of character and not the bottom of a quality ramp, and criterion 5 would otherwise place it in the
@@ -71,7 +71,7 @@ length has been measured and ruled out as the cause.
 
 The high-pitch, heavy-modulation corner is a known limit of the instrument. Those corners are
 outside the stated range at any bar a listener would recognise. The measurements are in the aliasing
-table that `aliasing-table` prints.
+table the measuring tools print.
 
 Three ways to improve the corner are open:
 
@@ -94,10 +94,9 @@ note at a known pitch, measure how much energy sits at its harmonics and how muc
 compare the second with a stated level. The measurement is deterministic: the same settings give the
 same numbers every time, so it can be an automated test rather than a judgement.
 
-The measurement exists, in `CMP.TOOLING`, and the table it produces bounds criteria 3 and 5 above.
-Criterion 5 is asserted by the test `a_cleaner_setting_is_never_worse`. Criteria 1, 2 and 3 are
-asserted by `folding_stays_below_the_bar_inside_the_clean_range`, which enforces that level over
-the stated clean range.
+The measurement exists, and the table it produces bounds criteria 3 and 5 above. One machine check
+asserts criterion 5. Another asserts criteria 1, 2 and 3, enforcing that level over the stated
+clean range.
 
 Two things a machine cannot settle:
 

@@ -49,9 +49,7 @@ heard. That happens with the split point at one of its ends, and in no other cas
 ## How this could be checked by machine
 
 All five can be checked without a person, by driving the running interface on a virtual display and
-reading back what it holds. `either_side_can_be_edited_and_neither_loses_the_other_s_work` and
-`choosing_on_one_list_after_editing_the_other_puts_nothing_at_stake` already do this for criteria 1,
-2 and 5.
+reading back what it holds. Criteria 1, 2 and 5 are already checked this way.
 
 Criteria 3 and 4 are read off the running page: what each list shows, and what happens to the marked
 split when an unavailable name is pressed.

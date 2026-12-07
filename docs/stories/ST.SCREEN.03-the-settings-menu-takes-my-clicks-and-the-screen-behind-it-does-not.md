@@ -38,9 +38,8 @@ menu and missed.
 ## How this could be checked by machine
 
 All five can be. The route that drives and reads the running instrument can open the menu, be told
-where to press, and read back both what is lit and what every control holds; criterion 2 is what
-`what_a_press_opens_can_actually_be_seen` already measures, after every clip and after the window's
-own edges. Nothing here needs a person.
+where to press, and read back both what is lit and what every control holds; criterion 2 is already
+measured, after every clip and after the window's own edges. Nothing here needs a person.
 
 ## What this story does not ask for
 

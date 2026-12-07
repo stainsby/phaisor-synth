@@ -46,13 +46,11 @@ both.
 
 ## How this could be checked by machine
 
-Five of the six criteria are checked by machine, and the tests are named in
-`docs/specifications/CMP.IO.md` and `docs/specifications/CMP.UI.SETUP.md` beside the capabilities
-that serve this story. Asking what a machine has, and being answered with names rather than numbers,
-is criterion 1 at both the command line and the screen. Refusing a name that does not exist, rather
-than substituting another device, is criterion 4 at both. Criterion 6, an empty list where there is
-no device rather than an error, is checked by asking the question on a machine with nothing attached
-and requiring an answer.
+Five of the six criteria are checked by machine, and the specifications name the tests. Asking what
+a machine has, and being answered with names rather than numbers, is criterion 1 at both the command
+line and the screen. Refusing a name that does not exist, rather than substituting another device,
+is criterion 4 at both. Criterion 6, an empty list where there is no device rather than an error, is
+checked by asking the question on a machine with nothing attached and requiring an answer.
 
 Whether the names shown are the names a person would recognise on their own desk cannot be checked
 by machine. A test can confirm that a name is a name and not a number; only a person can confirm it

@@ -13,8 +13,8 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 10, 2026-12-01, an output peak limiter in `CMP.IO` keeps the output inside full scale; edition 9, 2026-11-21, the carriers' sum is divided by the total of their Level settings, never by less than one carrier at full Level; edition 8, 2026-11-13, a pitch envelope per operator |
-| Implemented | complete, in `crates/engine/src/render.rs` and the modules under `crates/engine/src/render/`, with the LFO in `crates/engine/src/lfo.rs` and `crates/engine/src/lfo/` |
+| Human review | accepted: edition 10, 2026-12-01, an output peak limiter in `CMP.IO` keeps the output inside full scale |
+| Implemented | complete, in `crates/engine/` |
 | Tested | complete — fourteen tests, plus one beyond them, six for keyboard spread and eight for the divisor. The three that measure which frequencies are present live among `CMP.TOOLING`'s cross-component tests, in `crates/tooling/tests/` |
 
 **Current edition:** 10
@@ -154,8 +154,8 @@ how a measurement can be taken without a sound card.
     bit.
   - The LFO depth the performance controls reach, and the phase offset the LFO's pitch modulation
     already owes for changes of that depth, or of the patch's own LFO, before this block, carried by
-    the caller from block to block as a glide's travel is. `lfo_phase_offset_change` gives the caller
-    what a change of either adds, so the phase continues from where it was when the mod wheel moves or
+    the caller from block to block as a glide's travel is. This component gives the caller what a
+    change of either adds, so the phase continues from where it was when the mod wheel moves or
     the LFO's rate, depth or sensitivity is changed. With no control depth and nothing owed, nothing
     changes by a bit.
 
@@ -172,7 +172,7 @@ how a measurement can be taken without a sound card.
   And the divisor for the carriers' sum, which this component computes once per block and passes
   to `CAP.ENGINE.GRAPH.VALUE`: the total of the carriers' Level settings over one carrier at full
   Level, never less than one, from the algorithm and each operator's Level. Full Level is the top of
-  the Level dial, `Level::LOUDEST`, the 0.0 dB the player sees. The Level settings and nothing
+  the Level dial, the 0.0 dB the player sees. The Level settings and nothing
   else: the level at each moment includes the envelope and velocity, and dividing by it would cancel
   the envelope wherever the total exceeded one, which
   `the_envelope_keeps_its_shape_when_the_carriers_total_more_than_one` asserts does not happen. The
@@ -264,7 +264,7 @@ how a measurement can be taken without a sound card.
   keyboard, from the lowest key at the left to the highest at the right, and keys beyond either end
   sit at that end. The amount, from zero to full width, scales every position together and sets how
   far the keyboard's ends sit from the centre: at one they are hard left and hard right. The
-  instrument opens at a third (`Spread::OPENS_AT`), the subtle setting.
+  instrument opens at a third, the subtle setting.
 - **Serves:** `ST.PLAY.26`. Consumed by `CAP.IO.PLAY`, which forms the two sums as it adds the notes.
 - **Takes in:** the mono sum, which becomes the left channel; a buffer for the right channel; the
   weighted sum; the amount as at the end of the previous block, and as at the end of this one.

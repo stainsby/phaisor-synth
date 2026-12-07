@@ -12,8 +12,8 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 11, 2026-11-14, HOME loses nothing put into it by hand, and an import names the first five files it could not read and counts the rest; edition 10, the same day, the save box offers the patch's name and its bank, replacing a patch and deleting any bank always ask first, and no bank is ever replaced wholesale; additions of 2026-11-21 |
-| Implemented | complete, in `crates/ui/src/patches.rs`, the commands in `crates/ui/src/run/splits.rs`, `library.rs`, `lists.rs`, `banks.rs` and `importing.rs`, and the page in `crates/ui/ui/` |
+| Human review | accepted: edition 11, 2026-11-14, HOME loses nothing put into it by hand, and an import names the first five files it could not read and counts the rest; additions of 2026-11-21 |
+| Implemented | complete, in `crates/ui/` |
 | Tested | by machine, in part — every postcondition names the test that asserts it, or says that nothing does |
 
 **Current edition:** 11
@@ -113,9 +113,8 @@ runs on the audio thread or makes it wait. Where each control sits and how large
   - The patch being edited is remembered by its file for the same reason. Its shown name and its
     file name are different strings for every imported patch, so remembering it by name could mark
     as loaded a row nobody chose.
-  - Every saved patch is in the list and can be scrolled to and chosen, however many there are;
-    the list draws only the rows in view, on a space as tall as the whole library, so its length
-    costs nothing to draw. `ST.PATCH.01` criterion 3. Asserted by nothing.
+  - Every saved patch is in the list and can be scrolled to and chosen, however many there are,
+    and the list's length costs nothing to draw. `ST.PATCH.01` criterion 3. Asserted by nothing.
   - Nothing unsaved is discarded without asking, and nothing is asked where there is nothing to
     lose: `ST.PATCH.06`. Asserted by
     `nothing_unsaved_is_thrown_away_without_asking`, which reads the running screen: it changes a
@@ -161,10 +160,6 @@ runs on the audio thread or makes it wait. Where each control sits and how large
     factor where a row is not a whole number of pixels tall. Both read the running screen. A list
     still scrolls to the patch being edited when that patch cannot be seen, which is what it is for,
     and a list that is already showing it does not move at all.
-    - A row's position is worked out from a measured row and not from a written-down height, and
-      the row it is measured from carries everything a real row carries. A strip measured without a
-      row's own padding puts every position in the list four scaled pixels out per row, so that the
-      top of a scrolled box behaves differently from the middle of it.
   - Where nothing has been remembered the instrument opens on the upper side: `ST.PATCH.09`
     criterion 2.
   - Either side can be edited and neither loses the other's work: `ST.PATCH.08`. Both sides may
@@ -453,7 +448,11 @@ provides = [
 ## How it will be tested
 
 The rule `CMP.UI` sets holds here: every capability gets a test on its own and a test of it working
-with what it consumes. Each is named in the postcondition it asserts, above.
+with what it consumes. Each is named in the postcondition it asserts, above. The sixteen screen
+tests named here, in `crates/tooling/tests/what_the_running_screen_shows/` and
+`crates/tooling/tests/the_list_of_sounds_keeps_its_place.rs`, need the release build of the
+instrument and a virtual display, so a plain `cargo test` skips them; *Running the tests* in
+`README.md` gives the command that runs them.
 
 - **`CAP.UI.LIBRARY.PATCHES`, choosing from the list.**
   `every_patch_in_the_list_loads_the_patch_in_its_own_row` builds a home holding a patch whose name

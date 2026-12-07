@@ -34,11 +34,10 @@ colour, and the transport button, the cog, the algorithm button and every switch
 run of buttons behaves as one control, deciding for itself whether to occupy one row or two. Neither
 is layout, and neither belongs to any panel.
 
-**Where it lives.** `crates/ui/ui/js/buttons.js`: `buttonRun()` and the lighting of a button;
-`crates/ui/ui/styles/controls.css` for the `.btn` rules; and the modules that build a run of
-buttons with it. This departs from the project's rule that a child component is a module
-inside its parent crate, and the departure is recorded rather than worked around: that rule is
-written for Rust and this is not Rust.
+**Where it lives.** In the page's JavaScript and style rules in `crates/ui/`, not in a Rust module.
+This departs from the project's rule that a child component is a module inside its parent crate, and
+the departure is recorded rather than worked around: that rule is written for Rust and this is not
+Rust.
 
 ## What drives it
 
@@ -53,11 +52,9 @@ No drawing, for the reason `CMP.UI.DIAL` gives under the same heading: every but
 
 - It lays out on the grid and computes no size of its own. A button is a whole number of
   half-tiles in each direction, which is `CAP.UI.LAYOUT`'s.
-- The content security policy silently drops a `style` attribute, so nothing here is sized by
-  writing a value onto an element.
 - An icon uses three stroke kinds and no more: a line, a filled shape, and a heavier line. An
   icon needing a fourth is a diagram and belongs elsewhere.
-- An icon or a caret on a lit button is drawn dark by rules of its own, beside the lit rule.
+- An icon or a caret on a lit button is drawn dark.
 
 ## Capabilities it owns
 
@@ -142,8 +139,8 @@ No drawing, for the reason `CMP.UI.DIAL` gives under the same heading: every but
     - That test guards the single definition and not the appearance. It reads no colour and
       counts no layer: it would pass unchanged if a lit button were filled black. The two are stated
       separately so that neither is read as guarded by the other.
-  - A control joins a family by carrying one class, and that class sets both the ring colour a
-    dial reads and the fill a lit button reads. The four families and their exact colour values are
+  - A control belongs to a family by one marking, and that marking sets both the ring colour a
+    dial shows and the fill a lit button shows. The four families and their exact colour values are
     a design choice: the waveform controls, level, rate, and pitch/modulation/feedback.
     Asserted by nothing.
   - The stop colour is not a family. It means "this stops the instrument" or "this closes
@@ -151,10 +148,8 @@ No drawing, for the reason `CMP.UI.DIAL` gives under the same heading: every but
     is sounding, since red on a silent instrument would offer to stop something that is not
     happening. The cog and the algorithm button wear it only while what they open is showing.
     Asserted by nothing.
-  - An icon on a lit button, and a caret on one, are drawn dark against the fill, by their own
-    rules beside the lit rule: `.btn.on .icon`, and `.btn.on .arrow` with the cog's caret named
-    alongside. The page has a second set of rules for the icon; the icon does not inherit the
-    button's colour. Asserted by nothing.
+  - An icon on a lit button, and a caret on one, the cog's included, are drawn dark against the
+    fill; the icon does not take the button's colour. Asserted by nothing.
 - **How it fails:** it does not. A button in no family lights amber, which is an answer rather than
   an omission.
 
@@ -206,8 +201,8 @@ first, with `cargo build --release -p phaisor-ui`.
 **What is asserted by nothing**: that a button centres its contents; that a lone button nearly fills
 its tile, the same in a table cell; that a button in a run is half a tile; that a long run wraps
 rather than shrinking; that a disabled button cannot be pressed and is greyed out; that a lit button
-takes its family's colour and glow; that one class joins a control to a family; what the stop colour
-means and when it is worn; and that an icon or caret on a lit button is drawn dark.
+takes its family's colour and glow; that one marking joins a control to a family; what the stop
+colour means and when it is worn; and that an icon or caret on a lit button is drawn dark.
 
 Each is reachable from what the screen measurement already reports. It returns every button's box,
 and it could be asked for computed colours as readily as for positions. None is built because the

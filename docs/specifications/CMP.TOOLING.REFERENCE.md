@@ -13,8 +13,8 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 3, 2026-12-07, `CAP.TOOLING.REFERENCE.CHARACTER` states what it refuses; `CAP.TOOLING.REFERENCE.SWEEP` refuses a sweep that cannot measure a sound its baseline measured, refuses a baseline before measuring, refuses a baseline measured at other notes, release time, render length or velocity, names unreadable folders; edition 2 judges each band on a perceptual weighting curve, with the text moved here from `CMP.TOOLING` without a change to any guarantee |
-| Implemented | complete, in `crates/tooling/src/compare.rs`, `character.rs` and `sweep.rs` (with `sweep/figures.rs` and `sweep/reference.rs`), and the commands `compare-with-reference`, `calibrate-feedback`, `compare-spectra`, `compare-character`, `sweep-corpus`, `closeness-check` and `which-sound-sounded`, with the plain measurements in `measures.rs` |
+| Human review | accepted: edition 3, 2026-12-07, `CAP.TOOLING.REFERENCE.CHARACTER` states what it refuses; `CAP.TOOLING.REFERENCE.SWEEP` refuses a sweep that cannot measure a sound its baseline measured, refuses a baseline before measuring, refuses a baseline measured at other notes, release time, render length or velocity, names unreadable folders |
+| Implemented | complete, in `crates/tooling/`, as the commands `compare-with-reference`, `calibrate-feedback`, `compare-spectra`, `compare-character`, `sweep-corpus`, `closeness-check` and `which-sound-sounded` |
 | Tested | complete |
 
 **Current edition:** 3
@@ -32,7 +32,7 @@ from third-party source kept outside this project's tree and described in
 `docs/reference/dx7-reference-renderer.md`. This component consumes its output as it would any
 other audio file. It is called with a bank, a voice, a note, a velocity, the time the key is held
 and the length of the render, and writes a 32-bit floating-point mono WAV file at 44,100 Hz;
-`crates/tooling/src/sweep/reference.rs` states the call exactly.
+*Running it* in that document states the call exactly.
 
 It is a component because a reader looking for how close this instrument is to the one it follows
 has no reason to read how a spectrum is computed or how a screenshot is judged, and the

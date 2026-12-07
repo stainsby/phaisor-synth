@@ -14,7 +14,7 @@
 |---|---|
 | Specified | complete |
 | Human review | accepted: edition 3, 2026-11-04 |
-| Implemented | complete, in `crates/engine/src/wave.rs` and the modules under `crates/engine/src/wave/` |
+| Implemented | complete, in `crates/engine/` |
 | Tested | complete — every postcondition names its test, all under the project's one verification command |
 
 **Current edition:** 3
@@ -192,11 +192,10 @@ produces, with no operator and no sound device involved.
   - The result varies continuously with the blend position, so a change of shape does not interrupt
     the sound. At the two ends, where a path could jump to the exact setting, this is asserted by
     `a_move_arrives_where_it_was_heading`, with and without the switches.
-  - With the two switches (`morph_oriented`): the morph is the one above between the two
-    waveforms actually played, and every point of it lands on the narrowed dials of
-    `CAP.ENGINE.WAVE.FOLD` with the switches that play it; the ends are the two settings given,
-    exactly, and the RMS level holds all along it. Asserted by
-    `the_switches_keep_morph_and_distance_correct`.
+  - With the two switches: the morph is the one above between the two waveforms actually played, and
+    every point of it lands on the narrowed dials of `CAP.ENGINE.WAVE.FOLD` with the switches that
+    play it; the ends are the two settings given, exactly, and the RMS level holds all along it.
+    Asserted by `the_switches_keep_morph_and_distance_correct`.
 - **What it does not guarantee.** Story `ST.WAVEFORM.01`'s fourth criterion asks that a very fast
   move produce no click, thump or gap. This capability does not deliver that, and no test here
   checks it. The guarantee above is about control values varying continuously with the blend
@@ -225,11 +224,10 @@ produces, with no operator and no sound device involved.
   - Only the controls that need it use it. Departure, Bearing and Tilt are even by arithmetic —
     each is a walk along a circle on which every point has the same RMS level — so laying them out
     would be 512 measurements each for no change. The Knot is the one that needs it.
-  - The Knot's narrowed travel (`Travel::along_the_narrowed_knot`) is the same walk over the
-    first half of the cycle, the Knot's part of the narrowed dials: the handle's whole sweep runs from
-    the start of the cycle to its middle, the far end giving the middle exactly, and a handle position
-    turned into a Knot and back returns where it was. Asserted by
-    `the_narrowed_knot_ends_at_the_middle_of_the_cycle`.
+  - The Knot's narrowed travel is the same walk over the first half of the cycle, the Knot's part of
+    the narrowed dials: the handle's whole sweep runs from the start of the cycle to its middle, the
+    far end giving the middle exactly, and a handle position turned into a Knot and back returns
+    where it was. Asserted by `the_narrowed_knot_ends_at_the_middle_of_the_cycle`.
 - **How it fails:** it returns no error. Asked with the other three controls outside their valid
   values, it is outside its precondition, and the fault is the caller's.
 
@@ -255,10 +253,10 @@ produces, with no operator and no sound device involved.
     control distance and waveform distance is exact only at a fixed setting of the first control, not
     across it. The inherited design document's claim is easily read as applying to all four controls;
     it does not.
-  - With the two switches (`distance_oriented`, and `distance_between` for two prepared shapes):
-    the distance is between the waveforms actually played, so a shape and its inversion are twice its
-    RMS level apart, and a setting with switches is the same distance from another as the two settings
-    over the whole travel that play them. Asserted by `the_switches_keep_morph_and_distance_correct`.
+  - With the two switches, given as settings or as two prepared shapes: the distance is between the
+    waveforms actually played, so a shape and its inversion are twice its RMS level apart, and a
+    setting with switches is the same distance from another as the two settings over the whole
+    travel that play them. Asserted by `the_switches_keep_morph_and_distance_correct`.
 - **How it fails:** it does not fail.
 
 ### CAP.ENGINE.WAVE.SINE — the shape controls, measured from a sine
@@ -345,8 +343,8 @@ produces, with no operator and no sound device involved.
   Departure where it was and mirror the Knot. Asserted, away from the two ends of the Departure where
   Bearing and Tilt mean nothing, by `each_shape_is_on_the_narrowed_dials_exactly_once`.
 - **The narrowed dials**, a structural choice: the Knot over the first half of the cycle, from its
-  start to its middle (`KNOT_REACH`), and the Departure over its first quarter turn, from the sine
-  to the waveform with no energy at the fundamental (`DEPARTURE_REACH`); Bearing and Tilt keep their
+  start to its middle, and the Departure over its first quarter turn, from the sine to the waveform
+  with no energy at the fundamental; Bearing and Tilt keep their
   whole travel. The Departure's near half removes the two copies that mirror it, and the Knot's first
   half removes the third. Chosen over a half of Tilt or of Bearing, which would remove the same
   copy, because a player can see what each half means: the join early in the cycle, and a waveform no
@@ -386,8 +384,8 @@ depends on it and it depends on none of them.
 
 Outside this project: `nalgebra` 0.35.0. The mathematics needs a Cholesky factorisation of
 a four-by-four matrix and one back-substitution, and nothing else: about twenty lines of arithmetic on
-a matrix of known constants. `nalgebra` is used for exactly that, inside `CAP.ENGINE.WAVE.PREPARE`,
-with default features off. Nothing else in the layer uses it, and no numerical library of this
+a matrix of known constants. `nalgebra` is used for exactly that, inside `CAP.ENGINE.WAVE.PREPARE`.
+Nothing else in the layer uses it, and no numerical library of this
 project's own was written. Versions checked at the public package registry by querying it rather than
 recalling: nalgebra 0.35.0, ndarray 0.17.2, glam 0.33.3, approx 0.5.1.
 
@@ -404,8 +402,7 @@ provides = [
     "CAP.ENGINE.WAVE.SINE",
     "CAP.ENGINE.WAVE.ORIENT",
     "CAP.ENGINE.WAVE.FOLD",
-    # Implemented in `wave/travel.rs` and used by the interface's dials to lay out the Knot, which is not
-    # even on its own.
+    # Used by the interface's dials to lay out the Knot, which is not even on its own.
     "CAP.ENGINE.WAVE.TRAVEL",
 ]
 

@@ -14,7 +14,7 @@
 |---|---|
 | Specified | complete |
 | Human review | accepted: edition 11: Vel sens only reduces level (2026-11-14); detune depends on the key played; a stage between two equal levels takes time |
-| Implemented | complete, in `crates/engine/src/op.rs` and the modules under `crates/engine/src/op/` |
+| Implemented | complete, in `crates/engine/` |
 | Tested | complete — 46 named tests, every one listed under *How it will be tested* |
 
 **Current edition:** 11
@@ -92,7 +92,7 @@ renderer and by nothing else.
   acceptance criterion, and citing a story here would be a claim its own contract does not back.
 - **Takes in:** a prepared waveform from `CAP.ENGINE.WAVE.PREPARE`; a frequency in hertz, greater
   than zero; a starting phase from 0 up to but not including 1; a moment in time in seconds, not
-  negative; and the phase modulation input — called the disturbance in the code and its tests — a
+  negative; and the phase modulation input — called the disturbance in this component's tests — a
   number added to the phase before the waveform is evaluated, zero when the operator is not
   modulated.
 - **Gives back:** the operator's value at that moment, as a 64-bit floating-point number.
@@ -223,8 +223,7 @@ renderer and by nothing else.
 > It produces no sound. It is kept because it is the exact answer the stepped loop must converge to
 > wherever a loop settles at all, and the test that says so is the only check anywhere that the loop
 > is numerically right rather than merely plausible. Without it the low feedback settings would rest
-> on a comparison with a recording rather than with the mathematics. Since its only consumer is a
-> test, it is compiled only into the test build.
+> on a comparison with a recording rather than with the mathematics.
 
 - **What it does:** gives the value that is consistent with itself at a moment — the `v` satisfying
   `v = waveform(phase + amount × v)` — with no history.
@@ -262,7 +261,7 @@ renderer and by nothing else.
 > and it costs speed at the top of the rate range: nine of the hundred settings are slowed, and the
 > fastest full decay takes 15.0 ms where the reference instrument takes 6.2 ms, as
 > `a_setting_faster_than_the_floor_is_played_as_the_floor` prints. For illustration, the click bound
-> is 0.015 62 of full strength (`CLICK_BOUND` in `crates/engine/src/op/envelope.rs`): the DX7's own
+> is 0.015 62 of full strength: the DX7's own
 > steepest envelope step, and about a sixth of the largest step judged inaudible in listening
 > tests.
 
@@ -308,12 +307,12 @@ renderer and by nothing else.
     one. It is the reference instrument's gain at the velocity played divided by its gain at maximum
     velocity: that instrument stores a patch as a firm strike plays it, about four fifths of the way
     up, and adds up to 224 of its level steps, about 5.3 dB, above that at the highest setting. What
-    it adds at maximum velocity is kept as the reference's own rule (`VelocitySensitivity::dx7_gain_at`),
-    because a patch written for the reference is raised by exactly that when it is read, so it plays
-    as it did at every velocity (`CAP.PATCH.IMPORT`, `CAP.PATCH.LOAD`). Asserted by
-    `velocity_only_takes_level_away`; that the reference's rule gives the reference's own figures,
-    worked from its own source and written into the test rather than taken from the table the code
-    holds, by `the_dx7s_velocity_rule_gives_its_own_figures`.
+    it adds at maximum velocity is kept as the reference's own rule, because a patch written for the
+    reference is raised by exactly that when it is read, so it plays as it did at every velocity
+    (`CAP.PATCH.IMPORT`, `CAP.PATCH.LOAD`). Asserted by `velocity_only_takes_level_away`; that the
+    reference's rule gives the reference's own figures, worked from its own source and written into
+    the test rather than taken from the table the code holds, by
+    `the_dx7s_velocity_rule_gives_its_own_figures`.
   - What the click bound costs rate scaling. The guarantee below about steps still takes
     precedence, so an envelope sped up by rate scaling that would step harder than the click bound is
     stretched exactly as any other is. From a fast setting this removes the rate scaling altogether:

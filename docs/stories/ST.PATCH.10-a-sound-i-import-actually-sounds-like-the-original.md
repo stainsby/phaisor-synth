@@ -26,7 +26,7 @@ every patch.
    bit for bit. A patch that is close on average and different each time is not close.
 3. **Given** a change is made anywhere in the instrument, **when** the whole library is compared
    against the baseline in force, **then** no patch has moved further from its original. The baseline
-   is the report of an earlier whole-library sweep (`CAP.TOOLING.REFERENCE.SWEEP`).
+   is the report of an earlier whole-library sweep.
 4. **Given** a patch the instrument cannot reproduce, **when** it is imported, **then** the designer
    is told what about it could not be brought over, rather than being given a near miss without
    comment. This is the unwanted case.

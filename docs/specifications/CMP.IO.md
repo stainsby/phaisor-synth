@@ -13,7 +13,7 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 23, 2026-12-01, an output peak limiter keeps the output inside full scale; edition 22, 2026-11-21, the carriers' sum is divided by the total of their Level settings, never by less than one carrier at full Level; edition 21, 2026-11-14, the make-up gain at the output is removed |
+| Human review | accepted: edition 23, 2026-12-01, an output peak limiter keeps the output inside full scale |
 | Implemented | complete, in `crates/io/` |
 | Tested | complete |
 
@@ -84,9 +84,11 @@ against both.
   block, the first moment this component's code runs on it, before it fills that block. That
   request, made once, is the only system call this component makes on the audio thread besides
   waking a render thread, and a refusal allocates the error it is reported with, once. On Linux it is
-  `SCHED_FIFO`, which the system grants to a process holding `CAP_SYS_NICE` or an `RLIMIT_RTPRIO`
-  above zero. Where it refuses, the thread runs on at ordinary priority and the refusal is counted
-  with the output's faults (`OutputFaults::refused_priority`); nothing is shown on the screen.
+  `SCHED_FIFO` at priority 10, which the system grants only to a process holding `CAP_SYS_NICE` or
+  with an `RLIMIT_RTPRIO` of at least 10, such as an `rtprio` entry in `/etc/security/limits.d`.
+  Where it refuses, the
+  thread runs on at ordinary priority and the refusal is counted with the output's faults; nothing
+  is shown on the screen.
   Priority decides when a block is ready, never what it holds, so every sample is the same either
   way. Rendering that is not filling a device's blocks asks for no priority. No thread of a stream
   on ALSA's null output asks, and none is counted, because that output requests blocks as fast as
@@ -100,15 +102,15 @@ against both.
   null output; by `on_the_null_output_no_thread_asks_for_real_time_priority`, which requires every
   thread of a null-output stream at ordinary priority and none counted; and by
   `the_null_output_is_given_no_deadline_and_every_other_output_one`, the decision alone. The two
-  that open an output run where one exists. Each shows whichever outcome the machine running it
-  gives.
+  that open an output are skipped by a plain `cargo test` and run with `--ignored` where the output
+  exists. Each shows whichever outcome the machine running it gives.
 - **Nothing left running.** Nothing may be left running after the program stops. An audio stream
   can outlive the program that started it. Stopping the stream is part of the component's contract,
   not a courtesy, and the test asserts that the device is released.
 - **Note start and end.** A note may not start or end with a step. The two halves of this
   requirement are not symmetrical.
   - Starting is safe at phase zero. Every prepared waveform is exactly zero at the start of its
-    cycle by construction — stated in `crates/engine/src/wave.rs`, and a consequence of how the two
+    cycle by construction — as `CMP.ENGINE.WAVE` sets out, and a consequence of how the two
     pieces are fitted — so a note beginning there rises from silence with no jump. This
     specification therefore requires a note to start at phase zero while oscillator key sync is on,
     without which the guarantee would be accidental rather than designed. With oscillator key sync
@@ -205,15 +207,15 @@ against both.
   asserted by `closing_the_stream_releases_the_device`.
 - **Latency.** The block size decides whether the instrument feels playable. A key pressed just
   after a block was handed over cannot be heard until the following one, so the latency from key to
-  sound is at least one block and at most two, plus the output peak limiter's lookahead
-  (`LOOKAHEAD_MILLISECONDS` in `crates/io/src/play/limiter.rs`), plus whatever the operating system
-  adds. At 48,000 samples per second a block of 512 samples is about 11 milliseconds and a block of
-  2,048 is about 43. Those two figures are illustration, from arithmetic, not promises. The latency
-  is measured and reported, and the acceptable figure is a matter of playing the instrument.
-  `the_delay_from_message_to_sound_is_measured` records the number of samples between a message
-  arriving and the first sample affected by it. It enforces nothing, because no bar is set: this is
-  criterion 4 of `ST.PLAY.01`, which sets no bound. Aliasing, by contrast, has a bar, set by ear and
-  enforced by `folding_stays_below_the_bar_inside_the_clean_range`.
+  sound is at least one block and at most two, plus the output peak limiter's lookahead of 1.5 ms,
+  plus whatever the operating system adds. At 48,000 samples per second a block of 512 samples is
+  about 11 milliseconds and a block of 2,048 is about 43. Those two figures are illustration, from
+  arithmetic, not promises. The latency is measured and reported, and the acceptable figure is a
+  matter of playing the instrument. `the_delay_from_message_to_sound_is_measured` records the number
+  of samples between a message arriving and the first sample affected by it. It enforces nothing,
+  because no bar is set: this is criterion 4 of `ST.PLAY.01`, which sets no bound. Aliasing, by
+  contrast, has a bar, set by ear and enforced by
+  `folding_stays_below_the_bar_inside_the_clean_range`.
 - **How it fails:** it returns an error naming the device and the reason. No audio device, a device
   held by another program, and an unsupported sample rate are all ordinary outcomes, not faults: a
   machine's outputs come and go.
@@ -260,13 +262,13 @@ against both.
   their sum, which can exceed what a single note reaches; a sample past full scale is clipped by the
   device into distortion. Two stages keep the output inside full scale.
 
-  - **Headroom.** Every note is scaled by a fixed factor, `HEADROOM` in `crates/io/src/play.rs`, so
-    that a full chord at the opening polyphony, briefly held, stays below full scale without the
-    limiter acting, asserted by `many_notes_together_stay_in_range`. Dividing by the number of notes
-    would make a chord quieter than one note, which a player would notice and dislike, and is not
-    done.
+  - **Headroom.** Every note is scaled by a fixed factor, 0.4, so that a full chord at the opening
+    polyphony, briefly held, stays below full scale without the limiter acting, asserted by
+    `many_notes_together_stay_in_range`. Dividing by the number of notes would make a chord quieter
+    than one note, which a player would notice and dislike, and is not done.
   - **The output peak limiter.** The last stage, after the volume and the
-    reverb: a brick-wall lookahead limiter, both channels taking one gain, its ceiling at full scale.
+    reverb: a brick-wall limiter with a 1.5 ms lookahead, both channels taking one gain, its
+    ceiling at full scale.
     It holds what headroom does not catch: a chord held for seconds while its notes drift into phase,
     more notes than the opening polyphony, Level at the top of its dial, the Volume above its mark,
     and the reverb at its largest on a resonant pitch. No sample leaves it above full scale, asserted
@@ -279,8 +281,8 @@ against both.
     window's share of full gain a sample, `the_gain_ramps_down_rather_than_stepping`, and brings the
     loudest peak of a passage to full scale and no lower,
     `a_peak_is_brought_to_full_scale_and_no_lower`; a quieter peak close before a louder one, or
-    during the release, leaves below full scale. It releases at `RELEASE_MILLISECONDS` in
-    `crates/io/src/play/limiter.rs`, asserted by `after_the_peaks_it_returns_to_a_plain_delay`.
+    during the release, leaves below full scale. Its release is exponential, with a time constant of
+    150 ms, asserted by `after_the_peaks_it_returns_to_a_plain_delay`.
   - **Below full scale the limiter changes nothing but the timing.** The output is its input delayed
     by the lookahead, bit for bit, asserted by `below_full_scale_it_is_only_a_delay`; after a peak, it
     returns to exactly that once its release has run out. So every guarantee here that says the
@@ -302,11 +304,11 @@ against both.
   settings, six carriers in unison at the DX7's full output, which total more than one carrier at
   the dial's top and play as one there, fits within full scale on one note and on a full chord at
   the opening volume, by `the_opening_volume_keeps_a_note_and_a_full_chord_inside_the_range`. The
-  opening volume, the mark on the Volume dial, is where six keys held at maximum velocity stay
-  within what an audio device accepts on every one of HOME's patches, asserted by
-  `six_keys_at_the_opening_volume_stay_inside_the_range` in `CMP.TOOLING`'s tests; it is
-  `Volume::OPENS_AT` in `crates/io/src/sound.rs`. Both assert that the limiter did not act. Above
-  the mark a chord would exceed full scale, and the limiter holds it there.
+  opening volume, the mark on the Volume dial, is 0 dB, a gain of one: where six keys held at
+  maximum velocity stay within what an audio device accepts on every one of HOME's patches,
+  asserted by `six_keys_at_the_opening_volume_stay_inside_the_range` in `CMP.TOOLING`'s tests. Both assert that
+  the limiter did not act. Above the mark a chord would exceed full scale, and the limiter holds it
+  there.
 
   **Why the fade is applied here rather than in the renderer.** The renderer holds no state of its
   own: everything a block needs, a note's feedback memory included, is passed in by the caller,
@@ -484,11 +486,11 @@ the outcome a person can act on.
     Asserted by `several_keys_each_sound_at_their_own_pitch` and by
     `letting_one_key_go_stops_only_that_note`. This is criterion 6 of `ST.PLAY.01`.
     - The polyphony is a player setting, chosen from 1, 2, 3, 4, 6, 8, 12, 16, 20, 24, 32, 64 and
-      128, and a new instrument opens at 16 (`Polyphony` in `crates/io/src/notes/polyphony.rs`). Room for 128
-      notes is reserved when the instrument starts, so a choice changes how many notes sound and
-      never asks for memory while sound is being produced. Raising it disturbs nothing; lowering it
-      below what is sounding stops the oldest notes through the same fade a released key uses.
-      Asserted by `the_instrument_holds_the_number_of_notes_chosen_and_no_more`,
+      128, and a new instrument opens at 16. Room for 128 notes is reserved when the instrument
+      starts, so a choice changes how many notes sound and never asks for memory while sound is
+      being produced. Raising it disturbs nothing; lowering it below what is sounding stops the
+      oldest notes through the same fade a released key uses. Asserted by
+      `the_instrument_holds_the_number_of_notes_chosen_and_no_more`,
       `lowering_the_choice_while_playing_comes_down_to_it_without_cutting_anything_off`,
       `raising_the_choice_while_playing_disturbs_nothing`,
       `at_one_note_a_new_key_takes_over_from_the_one_before` and
@@ -522,10 +524,9 @@ the outcome a person can act on.
     setting for both, which is `ST.PLAY.14` against `ST.PLAY.13`. Asserted by
     `running_steps_through_the_notes_and_gliding_does_not`. That a glissando holds each semitone
     rather than sliding between them, and steps without a click, is asserted in the engine, where
-    the glide's phase offset is integrated (`PitchGlide`, in `crates/engine/src/render/glide.rs`),
-    by `glissando_holds_each_semitone_at_every_glide_time` and `a_glissando_makes_no_click`, and as
-    the player carries the glide from block to block by `a_glide_makes_no_click`, which glides with
-    glissando off and on.
+    the glide's phase offset is integrated, by `glissando_holds_each_semitone_at_every_glide_time`
+    and `a_glissando_makes_no_click`, and as the player carries the glide from block to block by
+    `a_glide_makes_no_click`, which glides with glissando off and on.
   - A third key turns the glide towards it from wherever the pitch had reached, asserted by
     `a_third_key_turns_the_glide_from_where_it_had_reached`.
   - Set to glide only when notes overlap, a note whose key went down after the last one came up starts
@@ -647,12 +648,6 @@ other test above.
 - **What it does:** watches each note the player has released, and when it has fallen a stated number
   of decibels below its own peak — or, if the second trigger is on, below everything sounding — ends
   it with a ramp instead of rendering it all the way down to silence.
-- **Where it lives.** It is not one function but three pieces, each carrying its own marker in the
-  code: tracking a note's peak, deciding whether it has finished, and the ramp's shape. They are
-  called from inside `CAP.IO.PLAY`'s block filling, because a note's level and the total output are
-  both known only while a block is being filled. It declares its own entry points rather than sharing
-  `CAP.IO.PLAY`'s, because one list of dependencies above two capabilities satisfies both at once, so
-  neither could be checked against the code.
 - **Serves:** ST.PLAY.02, whose criteria 6, 7 and 8 are this capability's three promises — that nothing
   changes at rest, that the ending cannot be heard, and that fewer notes are alive at once; and
   ST.PLAY.21, note cutoff settings, whose subject is the person choosing where the trade sits.
@@ -680,8 +675,8 @@ other test above.
       because note cutoff opens on. No test inside this tree can compare against the instrument as
       it was before note cutoff existed: there is no build without the cutoff to compare against.
       What guards it is the sweep of a whole collection of DX7 banks against a baseline, an earlier
-      sweep's report (`CAP.TOOLING.REFERENCE.SWEEP`), together with
-      `Cutoff::changes_nothing()` gating every piece of the bookkeeping structurally. This is stated
+      sweep's report (`CAP.TOOLING.REFERENCE.SWEEP`), together with none of the bookkeeping being
+      done at all while note cutoff is off. This is stated
       here because this list is the natural place to look for it, and it is not in it.
   - A note ended early ends without a step, at every threshold the control offers and under every
     curve — `note_cutoff_adds_no_step_at_any_threshold_or_curve`, against the click bound the
@@ -780,13 +775,10 @@ that must never fail. The two alternatives were the standard library alone and a
 block written here.
 
 `X.AUDIO-THREAD-PRIORITY` is Mozilla's, under the Mozilla Public License 2.0, used unmodified.
-`cpal` can raise its own audio thread with the same library, through its `realtime` feature; that
-feature is off, and this component raises the audio thread itself, because the feature asks for an
-older version of the library, and the program would then carry two. The library's default
-features are off. With them, on Linux it asks rtkit over D-Bus, and first sets the whole process's `RLIMIT_RTTIME` to
-one block's duration: a thread busy for longer than that without blocking would draw `SIGXCPU`,
-whose default action ends the program. Without them it sets `SCHED_FIFO` directly, needs nothing
-beyond `libc`, and sets no limit.
+Real-time priority is asked of the system directly, not through rtkit, so it is granted only where
+the player's account or the program is allowed it, as *Constraints it must hold under* states. The
+instrument sets no limit of its own on how long a thread may run at that priority, so it never
+itself arranges for a slow block to end the program.
 
 ## Wiring, in a form a program can read
 
@@ -870,6 +862,17 @@ machine, and what is left needs a person once.
   asserts that opening a port another program holds fails: through ALSA's sequencer it does not. The
   tests that open a real device need one and are left out of an ordinary test run (`#[ignore]`, with
   the device named); run where the device exists, they fail rather than pass when it is missing.
+  `cargo test -p phaisor-io -- --ignored --skip what_the_chorus_costs` runs every test in this
+  component that needs a device, these and those of the other capabilities alike, and leaves out
+  only the two timed chorus measurements. Together they need a machine with an audio output other
+  than ALSA's null output, ALSA's null output itself, and a MIDI input other than ALSA's Midi
+  Through port.
+- **The tests over the DX7 collection.**
+  `a_released_note_from_the_dx7_collection_falls_silent_within_its_own_tail`,
+  `no_sound_comes_out_of_the_dx7_collection_while_no_key_has_been_pressed` and
+  `nothing_in_the_dx7_collection_changes_while_every_control_is_at_rest`, in
+  `crates/ui/src/run/tests/whole_banks.rs`, need a collection of DX7 banks, so a plain `cargo test` skips them; *Running the tests* in `README.md` gives the command
+  that runs them over a collection.
 - **CAP.IO.RUN.** By machine for shutdown, where an audio output and a MIDI input exist
   (`stopping_releases_every_device_it_opened`), and by a person for sound: that a note is actually
   audible is the one thing no machine here can judge, and it is confirmed by playing the instrument

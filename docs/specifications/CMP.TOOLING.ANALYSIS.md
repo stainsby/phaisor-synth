@@ -14,7 +14,7 @@
 |---|---|
 | Specified | complete |
 | Human review | accepted as part of `CMP.TOOLING`, from which this text was moved without a change to any guarantee |
-| Implemented | complete, in `crates/tooling/src/spectrum.rs`, `aliasing.rs` and `reproduce.rs` |
+| Implemented | complete, in `crates/tooling/` |
 | Tested | complete |
 
 **Current edition:** 1
@@ -48,9 +48,9 @@ engines measures that leakage as a difference between them. As an illustration, 
 without one.
 
 What uses no window, and this is checked rather than assumed. The aliasing measurement chooses
-its own test pitches and `Spectrum::note_at` refuses a pitch that does not land exactly on a bin, so
-those blocks hold a whole number of cycles and join their own repetition smoothly. `reproduce` sets
-its sample rate from the pitch for the same purpose.
+its own test pitches and the spectrum refuses a note's pitch that does not land exactly on a bin, so
+those blocks hold a whole number of cycles and join their own repetition smoothly.
+`CAP.TOOLING.ANALYSIS.REPRODUCE` sets its sample rate from the pitch for the same purpose.
 
 ## What drives it
 

@@ -22,7 +22,7 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 34, 2026-11-29, the factor `--scale` sets is saved when the window closes and kept for later starts, which the help paragraph under `CAP.UI.RUN` records; edition 33, 2026-11-21, `CAP.UI.WORDS`, recording what was built for `ST.SCREEN.05`; edition 32, 2026-11-14, `--help` and `-h` print the usage and exit without opening anything; edition 27, with the additions of 2026-11-21 |
+| Human review | accepted: edition 34, 2026-11-29, the factor `--scale` sets is saved when the window closes and kept for later starts, which the help paragraph under `CAP.UI.RUN` records |
 | Implemented | complete. The whole screen is on the grid, fits its window without scrolling, and scales as one; the settings popup is on the same grid and the scaling factor can be set from it |
 | Tested | by machine, in part — every test named here is built; the guarantees asserted by nothing say so where they stand |
 
@@ -62,8 +62,8 @@ Every control whose setting is saved in a patch is in one rectangular panel. Whi
 belongs in is therefore checkable, not a matter of taste.
 
 - The Patch panel holds every setting a saved patch carries and nothing else. What that is comes
-  from `Patch` in `crates/patch/src/lib.rs`, not from how the screen is arranged. This makes
-  `ST.SCREEN.01`'s third criterion checkable by machine, and
+  from what a saved patch carries, as `CMP.PATCH` defines it, not from how the screen is arranged.
+  This makes `ST.SCREEN.01`'s third criterion checkable by machine, and
   `the_patch_panel_holds_what_a_patch_saves` is the test that checks it.
 - The Instrument panel holds the settings that belong to the whole instrument rather than to one
   patch; which they are is `CMP.UI.PERFORMANCE`'s.
@@ -284,28 +284,21 @@ centring would take a run of half-tile buttons off the grid, which happens with 
 them: staying on the grid takes precedence over centring, so such a group starts at its cell's edge
 and its name goes with it.
 
-The group box is invisible, not removed, and this is the first thing to know before changing the
-layout. Every group's width is a whole number of tiles plus two pixels, and those two pixels are its
-two borders; removing them moves every control inside the group by two pixels and puts the whole
-screen off the grid.
+The group box is invisible, not removed. Every group's width is a whole number of tiles plus two
+pixels, and those two pixels are its two borders; removing them moves every control inside the group
+by two pixels and puts the whole screen off the grid.
 
-Padding scales with the factor and a border does not. A layout that adds them as one scaled number
-is correct at a factor of 1 and wrong at every other factor, and the failure is not subtle: the last
-column of a panel wraps and the panel runs off the bottom of the window. The error takes several
-forms — a group's padding counted inside its own tiles, a group's border counted inside its own
-width, a panel measured including its border, and a button run measured against a tile's content box
-rather than its outer edge — and shows in a screenshot rather than in the markup.
+Padding scales with the factor and a border does not.
 - **True before it is used:** nothing.
 - **Guaranteed afterwards:**
   - The window is a fixed size and refuses to be resized — `the_window_refuses_to_be_resized`,
     which asks the running window whether it can be resized and fails if it says yes. It does not
     drag an edge, because the virtual display this project tests on runs no window manager and there
     is no edge to drag; asking the window stands in for the drag. It is
-    not a reading of the setting: `crates/ui/tauri.conf.json` carries `"resizable": false`, and this
-    test asks the window on the screen, because a setting that says a window is fixed and a window
-    that is fixed are two different facts. In full screen every control stays reachable and
-    nothing is cut off (`ST.SCREEN.02` criterion 1's second half): confirmed by hand, as the story
-    records, and asserted by no test.
+    not a reading of the window's configuration: this test asks the window on the screen, because a
+    setting that says a window is fixed and a window that is fixed are two different facts. In full
+    screen every control stays reachable and nothing is cut off (`ST.SCREEN.02` criterion 1's second
+    half): confirmed by hand, as the story records, and asserted by no test.
   - A run of n tiles measures exactly n tile-widths, the tile's padding being inside it, so
     nothing is ever added between tiles or subtracted from a run — `every_tile_sits_on_the_grid`.
   - Every element's position and size is a whole number of half-tiles in each direction —
@@ -329,11 +322,11 @@ rather than its outer edge — and shows in a screenshot rather than in the mark
   - A group that cannot fit its contents across its panel wraps them to the next row, whole,
     rather than clipping or shrinking them — `a_group_too_wide_for_its_panel_wraps_whole`. Nothing
     on the screen is too wide, so the measuring run takes one column away from the Performance
-    group (`narrow:` in its list of presses, which changes only the two classes a group's width is
-    written with), and the test reads that every tile kept its size, lies inside the group and the
-    panel, and that the group reached the next row down. With the wrapping rule removed it fails.
-    The story singles out this criterion as deciding whether the layout is a layout at all: a layout
-    that works only when everything happens to fit is not a layout.
+    group (`narrow:` in its list of presses, which changes only that group's width), and the test
+    reads that every tile kept its size, lies inside the group and the panel, and that the group
+    reached the next row down. With the wrapping rule removed it fails. The story singles out this
+    criterion as deciding whether the layout is a layout at all: a layout that works only when
+    everything happens to fit is not a layout.
   - One control on the whole screen is in the selected state at a time — `CAP.UI.DIAL.CHOOSE`'s,
     not written here. It is what a dial does when a ring is pressed, not a property of the grid.
     Its test is `only_one_control_is_selected_at_a_time`, which is built and passes.
@@ -344,9 +337,9 @@ rather than its outer edge — and shows in a screenshot rather than in the mark
     asserts a group rule, border or title. Only a person's eye checks it.
   - Changing the scaling factor from the cog menu redraws the whole screen at the new size,
     without restarting the instrument — `ST.SCREEN.02`'s third criterion. Asserted by nothing. The
-    behaviour is built, in `set_scaling` in `crates/ui/src/run/layout.rs`, which resizes the window and
-    lets the page redraw. The half of that criterion about a sounding note not being interrupted is
-    not established either way: it has not been checked with an audio device open.
+    behaviour is built: the window is resized and the screen redrawn. The half of that criterion
+    about a sounding note not being interrupted is not established either way: it has not been
+    checked with an audio device open.
   - The instrument opens at a factor of 1 where nothing has been remembered, and comes back at
     whatever it was last left set to — `ST.SCREEN.02`'s fourth and sixth criteria. Asserted by
     `the_screen_opens_at_a_factor_of_one` and the command-line tests in
@@ -488,7 +481,7 @@ rather than its outer edge — and shows in a screenshot rather than in the mark
   `~/.local/state/phaisor-synth/`). The saved patches are `CMP.PATCH`'s, in the data folder. A
   variable that is empty or names a relative path is ignored, as the XDG specification says.
   Asserted by `a_setting_saved_into_two_folders_comes_back_from_them`,
-  `the_files_have_their_names_in_the_standard_folders` and the three tests of `Places` in
+  `the_files_have_their_names_in_the_standard_folders` and the three tests in
   `crates/patch/src/places/tests.rs`.
 - **Takes in:** what the instrument is set to, and a directory.
 - **Gives back:** what it was left set to, and what of it could not be read.
@@ -521,9 +514,7 @@ rather than its outer edge — and shows in a screenshot rather than in the mark
 `the_interface_comes_back_set_the_way_it_was_left` and
 `a_settings_file_it_cannot_use_is_kept_for_the_settings_menu_to_say`.
 
-This text records what was built, in
-`crates/ui/src/settings.rs`, `crates/ui/src/run/remembering.rs`, `crates/ui/src/run/start.rs` and
-the page in `crates/ui/ui/`.
+This text records what was built, in `crates/ui/`.
 
 ### CAP.UI.WORDS — the words the screen uses
 
@@ -609,13 +600,13 @@ This text records what was built for `ST.SCREEN.05`.
 - External, one: Tauri 2.12.5, the framework that provides the native window and draws its
   contents with web technology. It is this project's interface technology; the version is the one
   `Cargo.lock` holds.
-- External, two: `X.GEIST` 1.7.2, the typeface the whole interface is set in, bundled at
-  `crates/ui/ui/fonts/Geist-Variable.woff2` and loaded by the running page. Adopted under the SIL
+- External, two: `X.GEIST` 1.7.2, the typeface the whole interface is set in, bundled with the
+  instrument. Adopted under the SIL
   Open Font License 1.1, which costs nothing.
-  - It is bundled rather than taken from the machine because `system-ui` differs from one machine
-    to the next: the machine the screen tests run on carries only the DejaVu family, so a screen
-    measured or captured there in the system font would be in a font nobody using the instrument
-    would see.
+  - It is bundled rather than taken from the machine because the system's own font differs from one
+    machine to the next: the machine the screen tests run on carries only the DejaVu family, so a
+    screen measured or captured there in the system font would be in a font nobody using the
+    instrument would see.
   - Its publisher offers no checksum, so the pin is the hash measured at download. That detects
     a later alteration and does not verify the first download, which departs from the project's
     rule that a download is checked against a checksum its producer publishes.
@@ -675,7 +666,13 @@ provides = [
 
 Every capability gets a test on its own and a test of it working with what it consumes. The split
 that keeps the verification command inside its budget: producing a screenshot is work for a program
-run deliberately, at about 9 seconds; checking one is test work, at milliseconds.
+run deliberately, at about 9 seconds; checking one is test work, at milliseconds. A plain
+`cargo test` skips the tests named here that start the instrument, those in
+`crates/tooling/tests/what_the_running_screen_shows/` other than
+`a_run_that_stopped_short_is_not_read`, and `closing_the_window_gives_back_every_device`, because
+they need the release build of the instrument and a virtual display, the last an audio output and a
+MIDI input as well; it skips `the_interface_does_not_delay_the_sound` too, because a timed test runs
+alone; *Running the tests* in `README.md` gives the commands that run them.
 
 - **`CAP.UI.LAYOUT`, on its own.** Four of the five here are built and the one that is not says so
   beside itself. Every one of them reads the position and size the running page reports for each of
@@ -702,7 +699,8 @@ run deliberately, at about 9 seconds; checking one is test work, at milliseconds
     that no row claims.
   - `a_silly_scaling_factor_is_refused` starts the instrument at zero, at a negative number, at an
     enormous one and at something that is not a number, and asserts a usable window each time. Not
-    built as an end-to-end test; what a refused factor does is covered by `scaling`'s own tests.
+    built as an end-to-end test; what a refused factor does is covered by the tests in
+    `crates/ui/src/scaling/tests.rs`.
     That the page reports a refused factor in the setup menu, and that the report is still there
     once the instrument has opened, is asserted by
     `a_refused_scaling_factor_stays_said_in_the_setup_menu`.

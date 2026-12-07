@@ -64,8 +64,8 @@ Criteria 2 to 6 can be checked by machine here, because the interface runs on a 
 unattended. Criterion 1 cannot, for the reason below.
 
 - Criterion 1 is confirmed by hand on a desktop. What the machine can do here is ask the running
-  window whether it can be resized — `the_window_refuses_to_be_resized` — which is weaker than a
-  drag, but checks the window on the screen rather than the setting in `crates/ui/tauri.conf.json`.
+  window whether it can be resized, which is weaker than a drag, but checks the window on the
+  screen rather than the setting the program is built with.
 - **Criterion 2** starts the instrument at each factor, reads the position and size of every element
   from the running page, and checks that the second set is the first multiplied by two. The tolerance
   exists because a browser lays text out in whole pixels and a doubled layout will not agree to the
