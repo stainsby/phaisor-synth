@@ -75,20 +75,43 @@ fn a_report_is_written_in_the_form_a_later_sweep_reads() {
 ///
 /// A guard whose baseline silently reads as zero passes everything, which is worse than no guard
 /// because it reports success. Each case here is a way a baseline can be wrong: not a sweep report
-/// at all, a report missing one of its rows, and a row whose figure is not a number.
+/// at all, a report missing one of its rows or the whole distribution of shape, and a row whose
+/// figure is not a number. Without the distribution of shape, a sweep whose notes grew and faded
+/// further from the reference would be compared on tone alone.
 #[test]
 fn a_baseline_that_cannot_be_read_is_refused() {
     let complete = report_of(&sweep_of(&[0.1, 0.5, 2.0]));
 
-    assert!(
-        Figures::read_from("# Something else entirely\n\nnothing here.\n", &usual()).is_err(),
-        "a document that is not a sweep report is refused"
+    assert_eq!(
+        Figures::read_from("# Something else entirely\n\nnothing here.\n", &usual()),
+        Err(BaselineError::NotAReport),
+        "a document that is not a sweep report is refused as one"
     );
 
     let missing = complete.replace("| best quarter | 0.5 dB |\n", "");
     assert!(
         Figures::read_from(&missing, &usual()).is_err(),
         "a report missing one of its rows is refused"
+    );
+
+    // The shape section alone taken out, from its heading to the next.
+    let (before, shape) = complete
+        .split_once("## The distribution of shape")
+        .expect("the premise: a report carries the distribution of shape");
+    let after = shape.split_once("\n## ").map_or("", |(_, after)| after);
+    let shapeless = format!("{before}## {after}");
+    assert!(
+        shapeless.contains("## The distribution of tone")
+            && shapeless.contains("## The sounds furthest from the reference"),
+        "the premise: only the shape section was taken out:\n{shapeless}"
+    );
+    let refused = Figures::read_from(&shapeless, &usual())
+        .expect_err("a report without the distribution of shape is refused");
+    assert_eq!(refused, BaselineError::NoShape);
+    let said = refused.to_string();
+    assert!(
+        said.contains("no distribution of shape") && said.contains("Retake the baseline"),
+        "the refusal says what is missing and what to do about it: {said}"
     );
 
     let unreadable = complete.replace("| best tenth | 0.1 dB |", "| best tenth | most of it |");
@@ -477,47 +500,6 @@ fn getting_worse_only_in_how_notes_grow_and_fade_is_still_refused() {
             .iter()
             .any(|one| !one.what.contains("in shape") && !one.refused),
         "the tone figures must still be reported, and reported as unmoved"
-    );
-}
-
-/// A baseline that carries no shape figures guards tone alone, and says so.
-///
-/// The absence of shape figures must not read as agreement. Such a report is still a usable
-/// baseline for tone; what would be wrong is comparing against one and reporting that nothing
-/// moved, when the amplitude envelopes were never compared.
-#[test]
-fn an_older_baseline_guards_tone_alone_rather_than_passing_shape_silently() {
-    let sweep = sweep_of_shapes(&[0.1, 0.5, 2.0], &[0.1, 0.2, 0.3]);
-    let figures = Figures::of(&sweep);
-    let tone_alone = report_of(&sweep)
-        .split("## The distribution of shape")
-        .next()
-        .expect("the tone half of the report")
-        .to_owned();
-
-    let baseline = Figures::read_from(&tone_alone, &usual())
-        .expect("a report without shape is still a baseline");
-    assert!(
-        !baseline.compares_shape(),
-        "a baseline with no shape section must say it cannot compare shape"
-    );
-    assert!(
-        figures.compares_shape(),
-        "a sweep taken today always carries shape"
-    );
-
-    // Amplitude envelopes far further off, against a baseline that cannot see it.
-    let drifted = Figures::of(&sweep_of_shapes(&[0.1, 0.5, 2.0], &[9.1, 9.2, 9.3]));
-    let moved = drifted
-        .against(&baseline)
-        .expect("the tone rows still line up");
-    assert!(
-        moved.iter().all(|one| !one.what.contains("in shape")),
-        "no shape figure may be reported against a baseline that has none: {moved:?}"
-    );
-    assert!(
-        moved.iter().all(|one| !one.refused),
-        "and the comparison stands on tone, which did not move"
     );
 }
 

@@ -111,11 +111,7 @@ pub struct Figures {
     /// The timbre distances.
     tone: Distribution,
     /// The amplitude-envelope distances.
-    ///
-    /// `None` where a baseline report has no envelope section. Such a report is still a usable
-    /// baseline for timbre, and the comparison states that the envelope was not compared rather
-    /// than passing it silently.
-    shape: Option<Distribution>,
+    shape: Distribution,
     /// Every sound the sweep could not measure, at any of its notes, each once.
     ///
     /// Carried because the distributions cannot show it: a sound that cannot be measured leaves
@@ -166,6 +162,8 @@ pub struct Movement {
 pub enum BaselineError {
     /// The document has no distribution of tone, so it is not a sweep report.
     NotAReport,
+    /// The report has no distribution of shape, so how notes grow and fade cannot be held to it.
+    NoShape,
     /// A quantile row is missing under a heading that is present.
     NoQuantile {
         /// The row's label.
@@ -223,8 +221,8 @@ pub enum BaselineError {
     },
     /// One of the two was a sweep that measured nothing, so it has no distribution to compare.
     NothingMeasured,
-    /// The two do not hold the same rows: these figures carry no distribution of shape and the
-    /// baseline's do, or a distribution of one lacks a row of the other's or holds it elsewhere.
+    /// The two do not hold the same rows: a distribution of one lacks a row of the other's or holds
+    /// it elsewhere.
     OtherRows,
     /// The baseline does not say how many measurements it could not make.
     NoUnmeasuredCount,
@@ -245,6 +243,10 @@ impl fmt::Display for BaselineError {
         match self {
             Self::NotAReport => out.write_str(
                 "this does not look like a sweep report: it has no distribution of tone",
+            ),
+            Self::NoShape => out.write_str(
+                "the baseline has no distribution of shape, so how notes grow and fade could not be \
+                 held to it. Retake the baseline from this sweep before guarding against it.",
             ),
             Self::NoQuantile { label, heading } => write!(
                 out,
@@ -447,7 +449,7 @@ impl Figures {
     pub fn of(sweep: &Sweep) -> Self {
         Self {
             tone: Distribution::of(sweep, Aspect::Tone),
-            shape: Some(Distribution::of(sweep, Aspect::Shape)),
+            shape: Distribution::of(sweep, Aspect::Shape),
             unmeasured: sweep
                 .refusals
                 .iter()
@@ -475,7 +477,8 @@ impl Figures {
     ///
     /// # Errors
     ///
-    /// [`BaselineError::NotAReport`] if the tone heading is missing, [`BaselineError::OtherTaper`]
+    /// [`BaselineError::NotAReport`] if the tone heading is missing, [`BaselineError::NoShape`] if
+    /// the shape heading is, [`BaselineError::OtherTaper`]
     /// or [`BaselineError::OtherHearing`] if the report does not state that it was measured as a
     /// sweep measures, [`BaselineError::NoSettings`] or [`BaselineError::Settings`] if it does not
     /// state the settings it was measured at, [`BaselineError::OtherSettings`] if they are not
@@ -485,10 +488,8 @@ impl Figures {
     pub fn read_from(report: &str, at: &MeasuredAt) -> Result<Self, BaselineError> {
         let tone =
             report::read_section(report, report::TONE_HEADING)?.ok_or(BaselineError::NotAReport)?;
-        // A report with no envelope section is still a usable baseline for timbre; what must not
-        // happen is the envelope passing silently, and the comparison states which figures it
-        // actually compared.
-        let shape = report::read_section(report, report::SHAPE_HEADING)?;
+        let shape =
+            report::read_section(report, report::SHAPE_HEADING)?.ok_or(BaselineError::NoShape)?;
         // Refused rather than compared. Changing the taper, how the bands are counted, or any of
         // the settings moves every figure in the library at once, so a comparison across any of
         // them would report a change in the measurement as a change in the instrument.
@@ -550,21 +551,14 @@ impl Figures {
         if self.tone.quantiles.is_empty() || baseline.tone.quantiles.is_empty() {
             return Err(BaselineError::NothingMeasured);
         }
-        // Timbre first, then the amplitude envelope. The envelope is compared only where the
-        // baseline has it: a baseline with none is still usable for timbre. The caller must not
-        // read its silence as agreement, which is why [`Figures::compares_shape`] exists and the
-        // report prints it.
+        // Timbre first, then the amplitude envelope.
         let aspects = [
-            ("", Some(&self.tone), Some(&baseline.tone)),
-            (" in shape", self.shape.as_ref(), baseline.shape.as_ref()),
+            ("", &self.tone, &baseline.tone),
+            (" in shape", &self.shape, &baseline.shape),
         ];
         let mut by_quantile = Vec::new();
         let mut by_share = Vec::new();
         for (what, mine, theirs) in aspects {
-            let Some(theirs) = theirs else {
-                continue;
-            };
-            let mine = mine.ok_or(BaselineError::OtherRows)?;
             if !mine.rows_match(theirs) {
                 return Err(BaselineError::OtherRows);
             }
@@ -576,15 +570,5 @@ impl Figures {
         moved.extend(by_share);
         moved.sort_by(|a, b| b.worse_by.total_cmp(&a.worse_by));
         Ok(moved)
-    }
-
-    /// Whether these figures include the envelope distribution.
-    ///
-    /// A baseline without an envelope section does not, and a comparison against one guards timbre
-    /// only. The report states this explicitly rather than leaving a reader to assume both were
-    /// checked.
-    #[must_use]
-    pub const fn compares_shape(&self) -> bool {
-        self.shape.is_some()
     }
 }

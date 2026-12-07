@@ -118,8 +118,6 @@ struct Against<'a> {
     moved: Result<Vec<Movement>, BaselineError>,
     /// The sounds the baseline measured that this sweep could not.
     newly_unmeasured: Vec<Unmeasured>,
-    /// Whether the earlier report carries the distribution of shape.
-    compares_shape: bool,
 }
 
 /// A baseline that cannot be held to.
@@ -227,7 +225,6 @@ fn run(line: &CommandLine) -> Result<(), Failure> {
         baseline: path,
         moved: figures.against(&earlier),
         newly_unmeasured: figures.newly_unmeasured(&earlier),
-        compares_shape: earlier.compares_shape(),
     });
 
     // Written before anything is refused, so that hours of measuring are never thrown away.
@@ -378,13 +375,6 @@ fn against_section(out: &mut String, against: &Against<'_>) {
          first.**\n\n",
         against.baseline.display()
     );
-    if !against.compares_shape {
-        out.push_str(
-            "**Tone only. This baseline carries no distribution of shape**, so how the notes \
-             grow and fade was not compared at all and nothing below says anything about it. \
-             Re-take the baseline to guard both.\n\n",
-        );
-    }
     out.push_str("| Figure | Baseline | This sweep | Moved | Verdict |\n|---|---|---|---|---|\n");
     for one in moved {
         let direction = if one.worse_by > 0.0 {

@@ -172,9 +172,7 @@ impl Figures {
         let _ = write!(out, "{TONE_HEADING}\n\n{TONE_PROSE}");
         self.tone.write_tables(out);
         let _ = write!(out, "{SHAPE_HEADING}\n\n{SHAPE_PROSE}");
-        if let Some(shape) = &self.shape {
-            shape.write_tables(out);
-        }
+        self.shape.write_tables(out);
     }
 }
 

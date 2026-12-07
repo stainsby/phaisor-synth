@@ -13,7 +13,7 @@
 | Stage | Status |
 |---|---|
 | Specified | complete |
-| Human review | accepted: edition 3, 2026-12-07, `CAP.TOOLING.REFERENCE.CHARACTER` states what it refuses; `CAP.TOOLING.REFERENCE.SWEEP` refuses a sweep that cannot measure a sound its baseline measured, refuses a baseline before measuring, refuses a baseline measured at other notes, release time, render length or velocity, names unreadable folders |
+| Human review | accepted: edition 3, 2026-12-07, a baseline without shape figures is refused; `CAP.TOOLING.REFERENCE.CHARACTER` states what it refuses; `CAP.TOOLING.REFERENCE.SWEEP` refuses a sweep that cannot measure a sound its baseline measured, refuses a baseline before measuring, refuses a baseline measured at other notes, release time, render length or velocity, names unreadable folders |
 | Implemented | complete, in `crates/tooling/`, as the commands `compare-with-reference`, `calibrate-feedback`, `compare-spectra`, `compare-character`, `sweep-corpus`, `closeness-check` and `which-sound-sounded` |
 | Tested | complete |
 
@@ -171,8 +171,8 @@ bear hardest here:
   - The bands cover the audible range and meet exactly, so no energy falls between two of them.
     Asserted by `every_band_meets_the_next_and_the_audible_range_is_covered`.
   - What the ear barely hears counts for little, and what it cannot hear is not compared. A band
-    is compared only if it is within sixty decibels of the loudest band as the ear hears it, and it
-    counts by its loudness to the ear. Asserted by `a_band_the_ear_cannot_hear_is_not_compared` and
+    is compared only if, as the ear hears it, either render in it is within sixty decibels of the
+    reference's loudest band, and it counts by its loudness to the ear. Asserted by `a_band_the_ear_cannot_hear_is_not_compared` and
     `a_difference_the_ear_barely_hears_does_not_carry_the_figure`, both seen to fail on the measure
     they replace. A report says which way it counted, and a baseline counted the other way is
     refused — `a_baseline_counted_as_a_meter_reads_is_refused`.
@@ -192,8 +192,10 @@ bear hardest here:
   figure.
 - It says what it cannot distinguish, and the report prints it. Two sounds with the same
   distribution and different structure; anything inside one third-octave band; whether the two are
-  in tune with each other; and phase entirely, which is deliberate, phase being what the reference
-  instrument does not reproduce for itself. This is text the command prints, not only a remark in
+  in tune with each other; energy this instrument adds where the reference has little, which moves
+  the timbre figure almost only through the share of the whole it takes from the other bands, and
+  which the figure counting every band equally counts in full; and phase entirely, which is
+  deliberate, phase being what the reference instrument does not reproduce for itself. This is text the command prints, not only a remark in
   this document, so that whoever reads a figure sees the limitation.
 - **What it does not settle.** Whether a difference matters is a question for the ear. A good figure
   here means the sound is of the same kind; it does not mean it is the same sound, and it never
@@ -295,9 +297,7 @@ bear hardest here:
     and 5.4 in envelope at note 84 (an illustration, measured by `sweep-corpus` on 2026-12-05): the
     right timbre with the wrong movement. Shape is the
     weaker half of the match: 52.1% of measurements within a decibel against 71.2% for timbre. A
-    baseline carrying no shape figures remains a usable baseline for timbre, the comparison says in
-    the report that shape was not compared, and shape is never passed silently, asserted by
-    `an_older_baseline_guards_tone_alone_rather_than_passing_shape_silently`.
+    baseline carrying no shape figures is refused when it is read, as one missing any other row is.
 - **How it fails:** it does not stop for a bank or a patch. A file that is not a bank, a folder that
   cannot be read, or a patch that cannot be measured is counted and named in the report. It stops
   before measuring anything, writing no report, where no bank is found at all, naming every folder
@@ -428,7 +428,7 @@ guarantees above depend on are kept.
 | `the_reference_alone_decides_which_bands_are_compared` | A band the reference has is never dropped from the comparison because of what this instrument does, and the reference's own level in it does not move |
 | `a_report_reads_back_as_the_figures_that_wrote_it` | A sweep's own report, read back, recovers the figures that wrote it, which is what makes a baseline from an earlier day comparable at all |
 | `a_report_is_written_in_the_form_a_later_sweep_reads` | The lines a later sweep reads (the count, the settings, taper and hearing lines, both distribution headings, both tables' columns and rows, the unmeasured table and "all of it") are pinned as text, so a change made to the writer and the reader together, which the round trip cannot see, fails rather than turning every earlier report into one that cannot be read |
-| `a_baseline_that_cannot_be_read_is_refused` | A document that is not a sweep report, one missing a row, and a row that is not a number are each refused rather than read as nothing to beat |
+| `a_baseline_that_cannot_be_read_is_refused` | A document that is not a sweep report, one missing a row or the whole shape distribution, and a row that is not a number are each refused rather than read as nothing to beat |
 | `a_baseline_measured_differently_cannot_be_compared` | A baseline taken at other notes, another release time, another render length or another velocity than the sweep is refused, naming the difference; one that does not record its settings, or records them in a form that cannot be read, is refused; the same notes listed in another order are the same settings. Every row is found by its label, so a baseline missing a row, or with a share counted within another bound, is refused naming the row, and one with its rows in another order is compared row by row; the comparison itself refuses two sets of figures whose rows differ in number, label or order, so it never compares position by position |
 | `drifting_further_from_the_reference_is_refused_and_improving_is_not` | Both directions: a sweep no further away than its baseline is accepted, an improvement is reported as one, and a sweep that has drifted is refused with the figure named |
 | `a_movement_inside_the_allowance_is_reported_but_does_not_refuse` | A movement of one printed step is reported and allowed; two steps is refused. Without the second half the first would pass for a guard that never refuses a share at all |
@@ -443,7 +443,6 @@ guarantees above depend on are kept.
 | `a_baseline_that_does_not_name_all_it_could_not_measure_is_refused` | A baseline that counts more refusals than it names is refused when read, because a guard against it would miss the ones it does not name |
 | `the_allowances_are_what_they_are_recorded_as` | The two allowances are pinned, so changing either is a deliberate act with a failing test in front of it |
 | `getting_worse_only_in_how_notes_grow_and_fade_is_still_refused` | Identical timbre figures with every envelope further from the reference must still refuse the sweep, the case `WATER GDN` shows is possible |
-| `an_older_baseline_guards_tone_alone_rather_than_passing_shape_silently` | A baseline without shape figures guards timbre alone, reports no shape movement, and says so rather than reading its own silence as agreement |
 
 **What stands in for what no machine can judge.** Whether a difference matters is a question for
 the ear, and each capability above says so in its report. Nothing here replaces listening.
