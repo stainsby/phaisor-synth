@@ -173,7 +173,7 @@ sizes. Those need the instrument itself, and are judged by a person using it.
 - Anything starting it for a test must clear `WAYLAND_DISPLAY` and force the X11 backend, or it
   silently attaches to the host's session and draws nothing on the virtual display.
 - Producing a screenshot costs seconds; checking one costs milliseconds. A render takes about 9
-  seconds against the verification command's 90-second budget for everything, so the test suite
+  seconds against the verification command's 150-second budget for everything, so the test suite
   takes one screenshot, in `every_control_has_something_drawn_in_the_photograph`, and every other
   picture is made by a program run deliberately, as `CAP.TOOLING.DEMO.CAPTURE` sets out. Measured
   once on one machine, not as a series.

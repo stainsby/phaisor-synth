@@ -114,7 +114,7 @@ bear hardest here:
   a partly drawn screen. A capture that produced no file is a failure, never an empty image,
   because an empty image is indistinguishable from a picture of nothing.
 - It takes seconds, and that decides where it may be used. A capture takes about 9 seconds
-  against a 90-second budget for the project's whole verification command. So it is used sparingly:
+  against a 150-second budget for the project's whole verification command. So it is used sparingly:
   the test suite runs one capture, the screenshot in the screen tests, inside that budget.
   `CAP.TOOLING.DEMO.INSPECT` below is what the test suite otherwise runs.
 

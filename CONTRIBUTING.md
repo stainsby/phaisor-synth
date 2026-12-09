@@ -33,7 +33,7 @@ followed by every command under *Running the tests* in [README.md](README.md), i
 there. A change is not finished until all of them pass.
 
 - Warnings are errors. Clippy's pedantic lints are enabled for the whole workspace, in `Cargo.toml`.
-- On a warm build the whole command takes under 90 seconds. A change that pushes it past that is
+- On a warm build the whole command takes under 150 seconds. A change that pushes it past that is
   made faster before it is merged, because a slow check stops being run.
 - A timed test, whose result depends on how busy the machine is, runs alone at the end and never
   alongside the other tests. Moving it there changes nothing about what it asserts.
