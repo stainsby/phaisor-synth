@@ -5,6 +5,10 @@ operators connected by an algorithm, and it imports DX7 voice banks. Each operat
 shaped by four controls, from a near-sine to other smooth waveforms. You play it from a MIDI
 keyboard or from the computer keyboard.
 
+[![Demo video on YouTube: Phaisor Synth, basic sounds](https://img.youtube.com/vi/4UTvv4TaAfU/maxresdefault.jpg)](https://www.youtube.com/watch?v=4UTvv4TaAfU)
+
+Demo video on YouTube: [Phaisor Synth – Basic Sounds](https://www.youtube.com/watch?v=4UTvv4TaAfU).
+
 - **Free and open source: MIT or Apache-2.0, with nine files Apache-2.0 only (see Licence).**
 - **Native on Linux: Debian and Ubuntu.**
 - **Imports and plays DX7 patches.**
